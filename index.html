@@ -5,12 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arda Güven Portfolio</title>
 <meta name="description" content="Arda Güven, finance student in Wrocław. Excel VBA automation, Power BI, R and SQL projects with interactive previews.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://argu-12.github.io/">
+<meta property="og:title" content="Arda Güven: Finance &amp; Automation Portfolio">
+<meta property="og:description" content="Finance student in Wrocław. Interactive Excel VBA, AI agent, Power BI, R and SQL projects you can try in the browser.">
+<meta property="og:image" content="https://argu-12.github.io/files/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arda Güven, finance and automation portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arda Güven: Finance &amp; Automation Portfolio">
+<meta name="twitter:description" content="Interactive Excel VBA, AI agent, Power BI, R and SQL projects you can try in the browser.">
+<meta name="twitter:image" content="https://argu-12.github.io/files/og-card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%232f47ff%22/%3E%3Ctext x=%2232%22 y=%2241%22 font-family=%22Arial%22 font-size=%2226%22 fill=%22white%22 text-anchor=%22middle%22%3EAG%3C/text%3E%3C/svg%3E">
 <style>
-/* Layout: light-first agency page. Grey hero with scroll-reactive name marquee → statement → cobalt numbers band →
-   work index whose rows open into full case studies with live demos → more work grid → experience/skills → cobalt contact footer */
 :root{
   --bg:#f6f7f9; --surface:#ffffff; --hero:#e6e8ee; --soft:#eef0f5; --ink:#121317; --muted:#656975; --rule:#dcdfe6;
   --accent:#2f47ff; --accent-deep:#1d30d9; --on-accent:#ffffff; --coral:#ff5b3a; --sun:#ffb31f; --mint:#10b383; --sky:#5ab0ff;
@@ -573,8 +583,8 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
         <button class="row" aria-expanded="false" aria-controls="gdp-p"><h3>GDP model</h3><span class="tag"><span class="kind uni">University project</span>R · OLS regression</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="gdp-p"><div><div class="case">
           <div class="case-top">
-            <p class="lead">What explains the wealth gap between Turkish provinces? I modeled GDP per capita with education level and vehicle density for 53 provinces, found the outliers that broke the model's assumptions, and tested the final model fully.</p>
-            <dl class="meta"><dt>Tools</dt><dd>R, car, lmtest</dd><dt>Model</dt><dd>GDP per capita = β₀ + β₁·education + β₂·vehicles per 100 people</dd><dt>Tests</dt><dd>Shapiro-Wilk, VIF 2.55, Durbin-Watson 1.882, Breusch-Pagan p = 0.236</dd></dl>
+            <p class="lead">What explains the wealth gap between Turkish provinces? I modeled GDP per capita with car ownership and the share of university graduates for 53 provinces, found the outliers that broke the model's assumptions, and tested the final model fully.</p>
+            <dl class="meta"><dt>Tools</dt><dd>R, car, lmtest</dd><dt>Model</dt><dd>GDP per capita = β₀ + β₁·cars per 1,000 people + β₂·higher-education share (%)</dd><dt>Tests</dt><dd>Shapiro-Wilk, VIF 2.55, Durbin-Watson 1.882, Breusch-Pagan p = 0.236</dd></dl>
           </div>
           <div class="demo">
             <div class="demo-head">
@@ -886,13 +896,13 @@ function ols(rows){const n=rows.length,X=rows.map(r=>[1,r[2],r[3]]),y=rows.map(r
 const gdpV=seg("gdpView",()=>drawGdp());
 $("#gdpOut").addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));b.textContent=b.getAttribute("aria-pressed")==="true"?"Put outliers back":"Remove 3 outliers";drawGdp()});
 function drawGdp(){const drop=$("#gdpOut").getAttribute("aria-pressed")==="true",rows=PROV.filter(r=>!drop||!OUT.has(r[0])),m=ols(rows),c=C(),fit=gdpV()==="fit";
-  $("#gdpKpis").innerHTML=[["R²",m.r2.toFixed(3)],["Adjusted R²",m.adj.toFixed(3)],["Education effect",(m.beta[1]>=0?"+":"")+m.beta[1].toFixed(2)+" TL"],["Vehicles effect",(m.beta[2]>=0?"+":"")+fmt(m.beta[2],0)+" TL"],["Provinces",m.n]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+  $("#gdpKpis").innerHTML=[["R²",m.r2.toFixed(3)],["Adjusted R²",m.adj.toFixed(3)],["Per extra car / 1,000",(m.beta[1]>=0?"+":"")+m.beta[1].toFixed(2)+" TL"],["Per +1 pt education",(m.beta[2]>=0?"+":"")+fmt(m.beta[2],0)+" TL"],["Provinces",m.n]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
   $("#gdpStat").textContent=drop?"Without the 3 outliers the model explains 81% of the variation in GDP per capita.":"With all 53 provinces R² is only 0.68 and the residuals fail the normality test.";
-  const pts=rows.map((r,i)=>({x:fit?m.fit[i]:r[2],y:r[1],name:r[0]})),ds=[{data:pts,backgroundColor:pts.map(p=>OUT.has(p.name)?c.coral:alpha(c.accent,.7)),pointRadius:pts.map(p=>OUT.has(p.name)?7:5),pointHoverRadius:8}];
+  const pts=rows.map((r,i)=>({x:fit?m.fit[i]:r[3],y:r[1],name:r[0]})),ds=[{data:pts,backgroundColor:pts.map(p=>OUT.has(p.name)?c.coral:alpha(c.accent,.7)),pointRadius:pts.map(p=>OUT.has(p.name)?7:5),pointHoverRadius:8}];
   if(fit){const v=pts.flatMap(p=>[p.x,p.y]),lo=Math.min(...v),hi=Math.max(...v);ds.push({type:"line",data:[{x:lo,y:lo},{x:hi,y:hi}],borderColor:c.muted,borderDash:[6,5],borderWidth:1.5,pointRadius:0})}
-  else{const xs=rows.map(r=>r[2]),a=Math.min(...xs),z=Math.max(...xs),mv=rows.reduce((s,r)=>s+r[3],0)/rows.length,f=x=>m.beta[0]+m.beta[1]*x+m.beta[2]*mv;ds.push({type:"line",data:[{x:a,y:f(a)},{x:z,y:f(z)}],borderColor:c.ink,borderWidth:2,pointRadius:0})}
-  mk("cGdp",{type:"scatter",data:{datasets:ds},options:{plugins:{legend:{display:false},tooltip:{filter:x=>x.datasetIndex===0,callbacks:{label:x=>`${x.raw.name}: ${fmt(x.raw.y)} TL`+(fit?` (model: ${fmt(Math.round(x.raw.x))})`:`, education ${x.raw.x}`)}}},
-    scales:{x:{title:{display:true,text:fit?"Model prediction (TL)":"Education indicator"},ticks:{callback:v=>fit?pln(v):v}},y:{title:{display:true,text:"Actual GDP per capita (TL)"},ticks:{callback:v=>pln(v)}}}}})}
+  else{const xs=rows.map(r=>r[3]),a=Math.min(...xs),z=Math.max(...xs),mv=rows.reduce((s,r)=>s+r[2],0)/rows.length,f=x=>m.beta[0]+m.beta[1]*mv+m.beta[2]*x;ds.push({type:"line",data:[{x:a,y:f(a)},{x:z,y:f(z)}],borderColor:c.ink,borderWidth:2,pointRadius:0})}
+  mk("cGdp",{type:"scatter",data:{datasets:ds},options:{plugins:{legend:{display:false},tooltip:{filter:x=>x.datasetIndex===0,callbacks:{label:x=>`${x.raw.name}: ${fmt(x.raw.y)} TL`+(fit?` (model: ${fmt(Math.round(x.raw.x))})`:`, ${x.raw.x}% university graduates`)}}},
+    scales:{x:{title:{display:true,text:fit?"Model prediction (TL)":"Higher-education share (%)"},ticks:{callback:v=>fit?pln(v):v}},y:{title:{display:true,text:"Actual GDP per capita (TL)"},ticks:{callback:v=>pln(v)}}}}})}
 
 /* SQL playground over the course database's sample rows */
 const DB={veh:[[1,"Toyota","Corolla",2022,25000,"In Stock"],[2,"Honda","Civic",2021,23000,"Sold Out"],[3,"Ford","F-150",2023,45000,"In Stock"],[4,"Tesla","Model 3",2024,55000,"In Stock"],[5,"BMW","X5",2022,60000,"Sold Out"]],
