@@ -62,10 +62,15 @@ nav.top a:hover::after{transform:translateX(-50%) scale(1)}
 /* intro */
 section.block{padding-block:clamp(72px,11vw,150px)}
 .intro{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:start}
-.statement{font:400 clamp(1.6rem,3.2vw,2.6rem)/1.28 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.statement{font:400 clamp(1.6rem,3.2vw,2.6rem)/1.28 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance;position:sticky;top:40px}
 .statement .w{display:inline-block;transform:translateY(.25em);opacity:.12;transition:transform .8s cubic-bezier(.2,.7,.1,1),opacity .8s}
 .statement.on .w{transform:none;opacity:1}
 .side{font-size:15px;color:var(--muted);max-width:36ch;margin:0}
+.aside{display:flex;flex-direction:column;gap:22px}
+.aside .circle{margin-top:6px}
+.portrait{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--hero);max-width:360px;position:relative}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.portrait:hover img{transform:scale(1.04)}
 .circle{--s:clamp(136px,13vw,172px);width:var(--s);height:var(--s);border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;border:0;cursor:pointer;
   font:400 15px var(--display);text-decoration:none;position:relative;overflow:hidden;margin-top:44px;transition:transform .35s cubic-bezier(.2,.8,.2,1);flex:none}
 .circle::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.2,1)}
@@ -255,6 +260,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
   <ul>
     <li class="hide"><a href="#work">Work</a></li>
     <li class="hide"><a href="#experience">About</a></li>
+    <li class="hide"><a href="files/Arda-Guven-CV.pdf" target="_blank" rel="noopener">CV</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Dark</button></li>
   </ul>
@@ -264,7 +270,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
   <div class="in hero-top">
     <div>
       <div class="pill">Based in<br>Wrocław, Poland<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></i></div>
-      <div class="status"><i></i>Open to a part-time Financial Analyst internship</div>
+      <div class="status"><i></i>Open to internships in finance, analysis and risk</div>
     </div>
     <div class="role"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 8v11H8"/></svg>Finance student<br>&amp; automation builder</div>
   </div>
@@ -275,9 +281,10 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
   <section class="block in" id="about">
     <div class="intro">
       <p class="statement" id="statement">I turn slow, manual finance work into tools that run in minutes. At Gates Corporation my VBA tools cut a vendor reconciliation from about an hour to five minutes. Every project below can be opened and tried right here.</p>
-      <div>
-        <p class="side">Finance student, Fintech specialization at Wrocław University of Economics (graduating 2027). I work in Excel/VBA, SQL, R, Power BI and SAP, and I care about numbers that hold up when someone checks them.</p>
-        <a class="circle" href="#work"><span>Open the work</span></a>
+      <div class="aside">
+        <figure class="portrait"><img src="files/arda-guven.jpg" alt="Portrait of Arda Güven" width="569" height="854" loading="eager"></figure>
+        <p class="side">Finance student, Fintech specialization at Wrocław University of Economics (graduating 2027). I'm looking for roles in financial analysis, risk, reporting and finance operations. I work in Excel/VBA, SQL, R, Power BI and SAP, and I care about numbers that hold up when someone checks them.</p>
+        <a class="circle" href="files/Arda-Guven-CV.pdf" target="_blank" rel="noopener"><span>Download CV</span></a>
       </div>
     </div>
   </section>
@@ -533,6 +540,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
   <div class="fmid">
     <button class="circle" id="copyBtn" type="button"><span>Copy email</span></button>
     <span class="fpill" id="email">aguven1212@gmail.com</span>
+    <a class="fpill" href="files/Arda-Guven-CV.pdf" target="_blank" rel="noopener">Download CV</a>
     <a class="fpill" href="https://linkedin.com/in/arda-guven-890879271" target="_blank" rel="noopener">LinkedIn</a>
     <a class="fpill" href="https://github.com/ARGU-12" target="_blank" rel="noopener">GitHub</a>
     <span class="copied" id="copied" aria-live="polite"></span>
