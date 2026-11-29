@@ -183,6 +183,19 @@ tr.flash{background:color-mix(in srgb,var(--accent) 9%,transparent)}
 pre.sql{margin:0;background:#15171c;color:#eef0f4;border-radius:12px;padding:14px 16px;font:400 12.5px/1.6 var(--mono);overflow-x:auto;white-space:pre}
 pre.sql .k{color:#8fc3ff}
 
+.kind{display:inline-block;margin-right:10px;padding:3px 10px;border-radius:999px;font:500 10.5px/1.5 var(--display);text-transform:uppercase;letter-spacing:.08em;vertical-align:2px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.kind.pro{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.card .kind{align-self:flex-start;margin:-4px 0 0}
+.srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.src{background:var(--soft);border-radius:14px;padding:12px;min-width:0}
+.src h5{margin:0 0 8px;font:500 12px var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.src .tbl-wrap{border-radius:10px}
+.src table{font-size:12.5px}
+.src th,.src td{padding:7px 9px}
+td.hl{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+@media (max-width:860px){.srcs{grid-template-columns:minmax(0,1fr)}}
+.aglog{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;font:400 13px var(--mono);color:var(--muted)}.aglog li{padding-left:18px;position:relative}.aglog li::before{content:"›";position:absolute;left:4px;color:var(--accent)}.aglog li.warn{color:var(--coral)}.aglog li.done{color:var(--mint)}
+.mailgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-bottom:16px}.inbox{list-style:none;margin:0;padding:0;display:grid;gap:6px}.inbox li{background:var(--surface);border-radius:10px;padding:9px 11px;display:grid;gap:2px;font-size:13px;border-left:3px solid var(--accent);transition:opacity .3s,border-color .3s}.inbox li span{color:var(--muted);font-size:12.5px}.inbox li.read{opacity:.6;border-left-color:var(--rule)}.props{display:grid;gap:10px;margin-bottom:14px}.prop{border:1px solid var(--rule);border-radius:14px;padding:14px;background:var(--surface);animation:pin .35s ease both}.prop .ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 12.5px var(--mono);color:var(--muted)}.prop .pb{margin:10px 0;font-size:14px;line-height:1.55}.prop .pf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.prop .acts{display:flex;gap:8px;flex-wrap:wrap}@keyframes pin{from{opacity:0;transform:translateY(6px)}}.wgroup{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:34px 0 12px;border-bottom:1px solid var(--rule)}.wgroup:first-child{padding-top:0}.wgroup span{font:500 12px var(--display);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}.wgroup b{font:500 15px var(--display);color:var(--muted)}@media (max-width:860px){.mailgrid{grid-template-columns:minmax(0,1fr)}}
 /* flow */
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .node{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;font:400 13px var(--display);background:var(--surface);color:var(--muted);transition:all .35s}
@@ -307,8 +320,10 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
 
     <div class="work" id="workList">
 
+      <div class="wgroup"><span>Gates Corporation</span><b>AP automation &amp; AI agents, real work</b></div>
+
       <article class="item open" id="ap" data-peek="−92%" data-peeksub="reconciliation time, 1 hour → 5 minutes">
-        <button class="row" aria-expanded="true" aria-controls="ap-p"><h3>AP automation</h3><span class="tag">Excel VBA · SAP · Gates Corporation</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="true" aria-controls="ap-p"><h3>AP automation</h3><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP · Gates</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="ap-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">The Accounts Payable team checked vendor statements against the ledger by hand, line by line. I built VBA tools that run the checks, flag every exception by color and put each invoice's data in one view.</p>
@@ -316,8 +331,8 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
           </div>
           <div class="kpis">
             <div class="kpi hl"><b>−92%</b><span>reconciliation time, ~1 h → ~5 min in testing</span></div>
-            <div class="kpi"><b>−71%</b><span>per invoice, ~7 → ~2 min (estimated)</span></div>
-            <div class="kpi"><b>≈5.8 h</b><span>saved per day across ~70 invoices</span></div>
+            <div class="kpi"><b>~1 h → ~5 min</b><span>per vendor reconciliation, tested against manual checks</span></div>
+            <div class="kpi"><b>Adopted</b><span>presented to the AP team, written recognition from the AP Project Manager</span></div>
             <div class="kpi"><b>1 view</b><span>for all open GRNI items, instead of PO-by-PO checks in SAP</span></div>
           </div>
           <div class="demo">
@@ -330,8 +345,8 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
           </div>
           <div class="grid3">
             <div class="demo">
-              <div class="demo-head"><h4>Time per task</h4>
-                <div class="seg" data-seg="vba"><button type="button" aria-pressed="true" data-v="0">Reconciliation</button><button type="button" aria-pressed="false" data-v="1">Per invoice</button><button type="button" aria-pressed="false" data-v="2">Per day</button></div>
+              <div class="demo-head"><h4>Minutes per vendor reconciliation</h4>
+                
               </div>
               <div class="cbox sm"><canvas id="cVba" aria-label="Minutes before and after automation"></canvas></div>
             </div>
@@ -339,7 +354,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
               <h4 style="margin:0 0 16px;font:500 17px var(--display)">What I built</h4>
               <ul class="steps" style="grid-template-columns:minmax(0,1fr)">
                 <li><b>Vendor reconciliation</b>Data checks, paid/unpaid status, duplicates, cross-source comparison, color-coded exceptions.</li>
-                <li><b>Daily invoice file</b>Merges open goods-receipt data with a company-wide dataset. I refresh and clean it weekly.</li>
+                <li><b>Open GR checker</b>A daily sheet that shows which invoices have an open goods receipt. Followed by an AI agent. Both are case studies below.</li>
                 <li><b>GRNI pivot</b>A custom SAP layout (built with IT) that one macro turns into a formatted pivot with visuals.</li>
               </ul>
             </div>
@@ -347,8 +362,114 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         </div></div></div>
       </article>
 
+      <article class="item" id="gr" data-peek="8 → 2–3 min" data-peeksub="per invoice check">
+        <button class="row" aria-expanded="false" aria-controls="gr-p"><h3>Open GR checker</h3><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP · Basware</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <div class="panel" id="gr-p"><div><div class="case">
+          <div class="case-top">
+            <p class="lead">Before an invoice could be processed, someone had to copy its number from Basware, look up the purchase order in SAP for an open goods receipt, open another screen for quantities, then check a separate Excel file. I combined all three sources into one daily sheet that shows, for every invoice, whether there is an open goods receipt and everything needed to process it.</p>
+            <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Sources</dt><dd>Basware invoices, SAP goods-receipt data, a company-wide Excel dataset</dd><dt>Tools</dt><dd>Excel VBA, SAP, Basware</dd><dt>Upkeep</dt><dd>I refresh and clean the source data weekly as its structure changes</dd></dl>
+          </div>
+          <div class="kpis">
+            <div class="kpi hl"><b>8 → 2–3 min</b><span>per invoice check, roughly</span></div>
+            <div class="kpi"><b>~70</b><span>invoices a day go through the sheet</span></div>
+            <div class="kpi"><b>1 sheet</b><span>instead of an SAP lookup for every invoice</span></div>
+          </div>
+          <div class="demo">
+            <div class="demo-head">
+              <div><h4>See how the sheet is built</h4><p>Made-up invoices, POs and owners. No Gates, SAP or Basware data.</p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="grRun" type="button">Combine sources</button><button class="btn ghost" id="grReset" type="button">Reset</button></div>
+            </div>
+            <div class="srcs">
+              <div class="src"><h5>Basware <span>invoices</span></h5><div class="tbl-wrap"><table id="grB"></table></div></div>
+              <div class="src"><h5>SAP <span>goods receipts</span></h5><div class="tbl-wrap"><table id="grS"></table></div></div>
+              <div class="src"><h5>Excel <span>PO owners</span></h5><div class="tbl-wrap"><table id="grE"></table></div></div>
+            </div>
+            <div class="tbl-wrap"><table id="grOut"><thead><tr><th>Invoice</th><th>Vendor</th><th>PO</th><th class="r">Invoice qty</th><th class="r">Open GR qty</th><th>Owner</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+            <div class="summary" id="grSum"><span class="note">Press <b>Combine sources</b> to join the three tables on the PO number and flag each invoice.</span></div>
+          </div>
+          <ol class="steps">
+            <li><b>Join</b>Invoices from Basware are matched to SAP goods receipts and the company dataset by PO number.</li>
+            <li><b>Flag</b>Open GR quantity (received minus already invoiced) is compared with each invoice, so the sheet shows which invoices can be posted.</li>
+            <li><b>Act</b>Invoices without an open GR go straight to the right owner, instead of being found one SAP transaction at a time.</li>
+          </ol>
+        </div></div></div>
+      </article>
+
+      <article class="item" id="agent" data-peek="~2 min" data-peeksub="per invoice, from one invoice number">
+        <button class="row" aria-expanded="false" aria-controls="agent-p"><h3>Invoice AI agent</h3><span class="tag"><span class="kind pro">Professional</span>AI agent · Excel · Gates</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <div class="panel" id="agent-p"><div><div class="case">
+          <div class="case-top">
+            <p class="lead">My latest step at Gates. You give the agent an invoice number. It fills the rows needed for an Excel template that can be imported straight into the system, and at the same time checks that the data is correct against the other sources. The person processing the invoice only reviews what the agent flags.</p>
+            <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Input</dt><dd>One invoice number</dd><dt>Output</dt><dd>Filled rows in an importable Excel template</dd><dt>Checks</dt><dd>Cross-checks the data against the other sources and flags mismatches</dd></dl>
+          </div>
+          <div class="kpis">
+            <div class="kpi hl"><b>~2 min</b><span>per invoice, down from about 8 done by hand</span></div>
+            <div class="kpi"><b>1 input</b><span>an invoice number is all it needs</span></div>
+            <div class="kpi"><b>Import-ready</b><span>rows land in the template format, no retyping</span></div>
+            <div class="kpi"><b>Checked</b><span>data correctness is verified while it fills</span></div>
+          </div>
+          <div class="demo">
+            <div class="demo-head">
+              <div><h4>Try the agent</h4><p>A simulation on made-up invoices. No Gates data, and no real AI call.</p></div>
+            </div>
+            <div class="controls" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">
+              <label class="field" for="agInv" style="flex:1 1 180px">Invoice number<input id="agInv" type="text" value="INV-24017" autocomplete="off" spellcheck="false"></label>
+              <button class="btn" id="agRun" type="button">Run agent</button>
+            </div>
+            <div class="chips" id="agChips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"></div>
+            <ol class="aglog" id="agLog" aria-live="polite"></ol>
+            <div class="tbl-wrap"><table id="agOut"><thead><tr><th>Invoice</th><th>Vendor</th><th>PO</th><th>Item</th><th class="r">Qty</th><th class="r">Unit price</th><th>Cost center</th><th>Check</th></tr></thead><tbody><tr><td colspan="8" class="note">The template is empty. Run the agent to fill it.</td></tr></tbody></table></div>
+            <div class="summary" id="agSum"><span class="note">Try the three sample numbers. One is clean, one has a price that differs from the PO, one has more quantity than was received.</span></div>
+          </div>
+          <div class="demo">
+            <div class="demo-head"><h4>Minutes per invoice at Gates</h4></div>
+            <div class="cbox sm"><canvas id="cGates" aria-label="Minutes per invoice: by hand about 8, with the open GR checker 2 to 3, with the AI agent about 2"></canvas></div>
+          </div>
+          <ol class="steps">
+            <li><b>Look up</b>The agent finds the invoice, its PO and the goods receipt from the invoice number.</li>
+            <li><b>Fill</b>It writes each invoice line into the import template with the fields the system expects.</li>
+            <li><b>Check</b>Prices and quantities are compared with the PO and the goods receipt, and anything that does not match is flagged for a person.</li>
+          </ol>
+        </div></div></div>
+      </article>
+
+      <article class="item" id="mail" data-peek="You approve" data-peeksub="the agent drafts every payment-reference reply">
+        <button class="row" aria-expanded="false" aria-controls="mail-p"><h3>Vendor email agent</h3><span class="tag"><span class="kind pro">Professional</span>AI agent · Email · Excel</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <div class="panel" id="mail-p"><div><div class="case">
+          <div class="case-top">
+            <p class="lead">Every week vendors email to ask for the payment reference of an invoice. Answering meant opening a shared Excel file and checking every detail by hand. Now an AI agent reads those emails each morning, finds the matching payment in the shared file, and gives me a proposed reply with its reference. Nothing is sent until I approve it.</p>
+            <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Runs</dt><dd>Every morning, on the recurring vendor emails</dd><dt>Source</dt><dd>The team's shared payments Excel file</dd><dt>Control</dt><dd>Human in the loop: I approve each reply before it goes out</dd></dl>
+          </div>
+          <div class="kpis">
+            <div class="kpi hl"><b>Every morning</b><span>the recurring emails are already answered in draft</span></div>
+            <div class="kpi"><b>With sources</b><span>each proposal shows the Excel row it came from</span></div>
+            <div class="kpi"><b>Approve to send</b><span>no email leaves without my yes</span></div>
+            <div class="kpi"><b>No manual search</b><span>in the shared file for each vendor</span></div>
+          </div>
+          <div class="demo">
+            <div class="demo-head">
+              <div><h4>Run a morning check</h4><p>Made-up vendors, invoices and references. Nothing is really sent.</p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="mlRun" type="button">Run morning check</button><button class="btn ghost" id="mlReset" type="button">Reset</button></div>
+            </div>
+            <div class="mailgrid">
+              <div class="src"><h5>Inbox <span id="mlCount">3 new</span></h5><ul class="inbox" id="mlInbox"></ul></div>
+              <div class="src"><h5>Shared Excel <span>payments</span></h5><div class="tbl-wrap"><table id="mlPay"></table></div></div>
+            </div>
+            <div class="props" id="mlProps"></div>
+            <div class="summary" id="mlSum"><span class="note">Press <b>Run morning check</b>. The agent drafts a reply for each email and waits for you.</span></div>
+          </div>
+          <ol class="steps">
+            <li><b>Read</b>Each morning the agent picks out the vendor emails that ask for a payment reference.</li>
+            <li><b>Match</b>It looks up the vendor and invoice in the shared payments file and pulls the date, amount and reference.</li>
+            <li><b>Propose</b>I get a ready reply with the reference and its source row. I approve it and it is sent, or I edit or skip it.</li>
+          </ol>
+        </div></div></div>
+      </article>
+
+      <div class="wgroup"><span>Studies</span><b>University and practice projects</b></div>
+
       <article class="item" id="sales" data-peek="4.35M" data-peeksub="PLN revenue across 48 deals, in Power BI">
-        <button class="row" aria-expanded="false" aria-controls="sales-p"><h3>Sales dashboard</h3><span class="tag">Power BI · DAX · Data modeling</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="sales-p"><h3>Sales dashboard</h3><span class="tag"><span class="kind uni">Practice project</span>Power BI · DAX</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="sales-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">A 2025 sales performance report for a Wrocław hardware sales office: which reps, regions and product lines bring the revenue and the margin. Below is the same report rebuilt in the browser from the file's data model.</p>
@@ -379,7 +500,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
       </article>
 
       <article class="item" id="banks" data-peek="21" data-peeksub="European banks ranked with TOPSIS in R">
-        <button class="row" aria-expanded="false" aria-controls="banks-p"><h3>Bank ranking</h3><span class="tag">R · TOPSIS · Multi-criteria analysis</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="banks-p"><h3>Bank ranking</h3><span class="tag"><span class="kind uni">University project</span>R · TOPSIS</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="banks-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">Which large European banks were the strongest in 2023? I collected six ratios for 21 banks from their 2023 results and Pillar 3 reports, then ranked them twice: with the clusterSim pattern method and with a TOPSIS I wrote from scratch in base R.</p>
@@ -414,7 +535,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
       </article>
 
       <article class="item" id="boombit" data-peek="5.55%" data-peeksub="BoomBit ROE in 2024, down from 22.47%">
-        <button class="row" aria-expanded="false" aria-controls="boom-p"><h3>BoomBit S.A.</h3><span class="tag">Corporate finance · Ratio analysis</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="boom-p"><h3>BoomBit S.A.</h3><span class="tag"><span class="kind uni">University project</span>Corporate finance</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="boom-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">A five-year financial analysis (2020–2024) of a mobile game publisher listed on the Warsaw Stock Exchange, benchmarked against PlayWay, 11 Bit Studios and Ten Square Games. The question: is BoomBit's capital allocation still working?</p>
@@ -446,7 +567,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
       </article>
 
       <article class="item" id="gdp" data-peek="R² 0.81" data-peeksub="GDP per capita across 53 Turkish provinces">
-        <button class="row" aria-expanded="false" aria-controls="gdp-p"><h3>GDP model</h3><span class="tag">R · OLS regression · Diagnostics</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="gdp-p"><h3>GDP model</h3><span class="tag"><span class="kind uni">University project</span>R · OLS regression</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="gdp-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">What explains the wealth gap between Turkish provinces? I modeled GDP per capita with education level and vehicle density for 53 provinces, found the outliers that broke the model's assumptions, and tested the final model fully.</p>
@@ -478,7 +599,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
     <p class="eyebrow">More work</p>
     <div class="more">
       <div class="card wide">
-        <span class="tg">SQL · MS Access</span>
+        <span class="tg">SQL · MS Access</span><span class="kind uni">University project</span>
         <h3>Car dealership database</h3>
         <p>A normalized five-table database (customers, employees, vehicles, suppliers, sales) with referential integrity, four data-entry forms and two reports. Run the queries:</p>
         <div class="seg" data-seg="sql" style="align-self:flex-start"><button type="button" aria-pressed="true" data-v="0">In stock</button><button type="button" aria-pressed="false" data-v="1">2022 models sold</button><button type="button" aria-pressed="false" data-v="2">Big early sales</button><button type="button" aria-pressed="false" data-v="3">Monthly revenue</button></div>
@@ -487,7 +608,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         <p class="note">Sample data from the course database. SQL rewritten from the saved Access queries.</p>
       </div>
       <div class="card">
-        <span class="tg">Power Automate · SharePoint</span>
+        <span class="tg">Power Automate · SharePoint</span><span class="kind uni">University project</span>
         <h3>Expense approval flow</h3>
         <p>Each request gets a number and a total (quantity × unit price). Above the category threshold it needs a second approver. Try it:</p>
         <div class="controls" style="margin:0">
@@ -499,19 +620,19 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         <p class="note" id="paNote"></p>
       </div>
       <div class="card">
-        <span class="tg">Excel VBA · Coursework</span>
+        <span class="tg">Excel VBA</span><span class="kind uni">University project</span>
         <h3>Macro reporting tool</h3>
         <p>Macros that apply advanced filters to a sales log, build a category pivot table on a new sheet and export the filtered data to a new workbook.</p>
         <div class="big">1 click<small>from raw sales log to pivot report</small></div>
       </div>
       <div class="card">
-        <span class="tg">R · tidyquant</span>
+        <span class="tg">R · tidyquant</span><span class="kind uni">University project</span>
         <h3>Market data in R</h3>
         <p>Pulled live prices for MSFT, TSLA, AAPL, NVDA and more. Built candlestick charts, log-return histograms, moving averages and a buy-and-hold P&amp;L.</p>
         <div class="big">10<small>stocks analyzed</small></div>
       </div>
       <div class="card">
-        <span class="tg">Credit analysis · Team</span>
+        <span class="tg">Credit analysis · Team</span><span class="kind uni">University project</span>
         <h3>Bank loan case study</h3>
         <p>Ratio analysis of a coat manufacturer against industry norms, to decide on a $3M bank loan. Strong liquidity, conservative leverage, weak profitability.</p>
         <div class="big">2.1%<small>ROA vs an 8.4% industry norm</small></div>
@@ -619,7 +740,73 @@ $("#recRun").addEventListener("click",()=>{const res=recCheck();recRender();cons
     if(i===res.length-1){const n=k=>res.filter(x=>x[0]===k).length;$("#recRun").disabled=false;
       $("#recSum").innerHTML=`<span class="badge b-ok">${n("ok")} matched, paid</span><span class="badge b-open">${n("open")} open</span><span class="badge b-bad">${n("bad")} to investigate</span><span class="badge b-dup">${n("dup")} duplicate</span><span class="timer">${res.length} lines checked in ${((performance.now()-t0)/1000).toFixed(1)} s</span>`}},reduce?0:i*130))});
 $("#recReset").addEventListener("click",()=>{recRender();$("#recSum").innerHTML='<span class="note">Reset. Press <b>Run reconciliation</b> to check every line again.</span>'});
-const VBA=[[60,5],[7,2],[490,140]],vbaV=seg("vba",()=>drawVba());
+/* Invoice AI agent simulation (made-up data) */
+const AGI={"INV-24017":["Northwind Parts","4500123",[["Drive belt kit",20,41.5],["Pulley set",10,88]]],
+  "INV-24022":["Odra Metals","4500131",[["Steel bracket",12,15.2],["Bolt pack M8",40,2.35]]],
+  "INV-24031":["Silesia Packaging","4500152",[["Carton 40×30",300,1.1]]]};
+const AGP={"4500123":{cc:"Plant 1 · Maintenance",items:{"Drive belt kit":[41.5,20],"Pulley set":[86,10]}},
+  "4500131":{cc:"Plant 2 · Production",items:{"Steel bracket":[15.2,12],"Bolt pack M8":[2.35,40]}},
+  "4500152":{cc:"Plant 1 · Packaging",items:{"Carton 40×30":[1.1,150]}}};
+$("#agChips").innerHTML=Object.keys(AGI).map(k=>`<button class="chip" type="button" data-i="${k}" aria-pressed="false">${k}</button>`).join("");
+$("#agChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#agInv").value=b.dataset.i;agRun()});
+$("#agInv").addEventListener("keydown",e=>{if(e.key==="Enter")agRun()});
+$("#agRun").addEventListener("click",()=>agRun());
+let agT=[];
+function agRun(){agT.forEach(clearTimeout);agT=[];const id=$("#agInv").value.trim().toUpperCase(),inv=AGI[id],log=$("#agLog"),body=$("#agOut tbody"),d=reduce?0:420;
+  $$("#agChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.i===id));log.innerHTML="";body.innerHTML="";
+  const say=(t,k,cls)=>agT.push(setTimeout(()=>{const li=document.createElement("li");li.className=cls||"";li.textContent=t;log.appendChild(li)},k*d));
+  if(!inv){say(`Looking up ${id||"(empty)"}…`,0);say("Not found in the invoice export. Nothing was filled.",1,"warn");agT.push(setTimeout(()=>{body.innerHTML='<tr><td colspan="8" class="note">No rows. Try INV-24017, INV-24022 or INV-24031.</td></tr>';$("#agSum").innerHTML='<span class="badge b-bad">Invoice not found</span>'},d));return}
+  const [ven,po,lines]=inv,p=AGP[po];let flags=0;
+  say(`Found ${id} from ${ven}, PO ${po}`,0);say(`Read ${lines.length} invoice line${lines.length>1?"s":""} and the goods receipt`,1);say("Filling the import template…",2);
+  lines.forEach((l,i)=>{const [pp,gr]=p.items[l[0]];let ck=["ok","Matches PO and GR"];
+    if(l[2]!==pp)ck=["bad",`Price ${l[2].toFixed(2)} vs PO ${pp.toFixed(2)}`];else if(l[1]>gr)ck=["open",`Qty ${l[1]} vs ${gr} received`];
+    if(ck[0]!=="ok")flags++;
+    agT.push(setTimeout(()=>{const tr=document.createElement("tr");tr.className="flash";tr.innerHTML=`<td>${id}</td><td>${ven}</td><td>${po}</td><td>${l[0]}</td><td class="r">${l[1]}</td><td class="r">${l[2].toFixed(2)}</td><td>${p.cc}</td><td><span class="badge ${CLS[ck[0]]}">${ck[1]}</span></td>`;body.appendChild(tr);setTimeout(()=>tr.classList.remove("flash"),450)},(3+i)*d))});
+  const end=3+lines.length;say(flags?`Cross-check done: ${flags} line${flags>1?"s":""} flagged for review`:"Cross-check done: everything matches",end,flags?"warn":"done");
+  agT.push(setTimeout(()=>{$("#agSum").innerHTML=`<span class="badge b-ok">${lines.length-flags} ready to import</span>${flags?`<span class="badge b-bad">${flags} to review</span>`:""}<span class="timer">Template filled from 1 invoice number</span>`},end*d))}
+function drawGates(){const c=C();mk("cGates",{type:"bar",data:{labels:["By hand","Open GR checker","AI agent"],datasets:[{data:[8,2.5,2],backgroundColor:[c.rule,alpha(c.accent,.55),c.accent],borderRadius:8,barThickness:34}]},
+  options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>["~8 min","2–3 min","~2 min"][x.dataIndex]}}},scales:{x:{beginAtZero:true,max:9,ticks:{callback:v=>v+" min"}},y:{grid:{display:false},ticks:{color:c.ink,font:{size:13}}}}}})}
+/* Vendor email agent simulation (made-up data) */
+const MLI=[["Odra Metals","accounts@odra-metals.example","Payment reference for invoice OM-8812?","OM-8812"],
+  ["Baltic Logistics","billing@baltic-log.example","Remittance details, invoice BL-2290","BL-2290"],
+  ["Karkonosze Tools","finance@k-tools.example","Has invoice KT-0457 been paid?","KT-0457"]];
+const MLP=[["Northwind Parts","NW-1033","12 400.00 EUR","18 Nov","PAY-11-0418"],["Odra Metals","OM-8812","3 182.40 EUR","20 Nov","PAY-11-0452"],["Silesia Packaging","SP-7710","920.00 EUR","21 Nov","PAY-11-0467"],["Baltic Logistics","BL-2290","1 450.00 EUR","24 Nov","PAY-11-0491"]];
+function mlInit(){$("#mlInbox").innerHTML=MLI.map((m,i)=>`<li data-i="${i}"><b>${m[0]}</b><span>${m[2]}</span></li>`).join("");$("#mlCount").textContent=MLI.length+" new";
+  $("#mlPay").innerHTML="<thead><tr><th>Vendor</th><th>Invoice</th><th class=\"r\">Amount</th><th>Paid</th><th>Reference</th></tr></thead><tbody>"+MLP.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")+"</tbody>";
+  $("#mlProps").innerHTML="";$("#mlRun").disabled=false}
+mlInit();
+let mlT=[];
+function mlSummary(){const c=$$("#mlProps .prop"),n=s=>c.filter(x=>x.dataset.s===s).length;if(!c.length)return;
+  $("#mlSum").innerHTML=`<span class="badge b-ok">${n("sent")} sent</span><span class="badge b-open">${n("wait")} waiting for you</span>${n("person")?`<span class="badge b-bad">${n("person")} left for a person</span>`:""}${n("skip")?`<span class="badge">${n("skip")} skipped</span>`:""}`}
+$("#mlRun").addEventListener("click",()=>{mlInit();$("#mlRun").disabled=true;const d=reduce?0:500,rows=$$("#mlPay tbody tr");
+  MLI.forEach((m,i)=>mlT.push(setTimeout(()=>{const k=MLP.findIndex(r=>r[0]===m[0]&&r[1]===m[3]),li=$$("#mlInbox li")[i],box=document.createElement("div");li.classList.add("read");
+    if(k>=0){const r=MLP[k];rows[k].classList.add("flash");rows[k].children[4].classList.add("hl");setTimeout(()=>rows[k].classList.remove("flash"),600);
+      box.className="prop";box.dataset.s="wait";box.innerHTML=`<div class="ph"><span>To ${m[1]}</span><span class="badge b-ok">Match found</span></div><p class="pb">Hello,<br>invoice ${r[1]} (${r[2]}) was paid on ${r[3]} with payment reference <b>${r[4]}</b>.<br>Kind regards</p><div class="pf"><span class="timer">Source: shared payments file, row ${k+2}</span><span class="acts"><button class="btn" type="button" data-a="send">Approve &amp; send</button><button class="btn ghost" type="button" data-a="skip">Skip</button></span></div>`}
+    else{box.className="prop";box.dataset.s="person";box.innerHTML=`<div class="ph"><span>From ${m[0]}</span><span class="badge b-bad">No payment found</span></div><p class="pb">Invoice ${m[3]} is not in the shared payments file yet, so the agent drafted nothing and left this email for a person to check.</p>`}
+    $("#mlProps").appendChild(box);if(i===MLI.length-1)$("#mlRun").disabled=false;mlSummary()},(i+1)*d)))});
+$("#mlProps").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const p=b.closest(".prop"),sent=b.dataset.a==="send";p.dataset.s=sent?"sent":"skip";
+  p.querySelector(".acts").innerHTML=`<span class="badge ${sent?"b-ok":""}">${sent?"Sent after your approval":"Skipped"}</span>`;mlSummary()});
+$("#mlReset").addEventListener("click",()=>{mlT.forEach(clearTimeout);mlT=[];mlInit();$("#mlSum").innerHTML='<span class="note">Reset. Press <b>Run morning check</b> to run it again.</span>'});
+/* Open GR checker demo (made-up data) */
+const GRB=[["B-5501","Northwind Parts","4500123",40],["B-5502","Odra Metals","4500131",12],["B-5503","Baltic Logistics","4500140",1],["B-5504","Silesia Packaging","4500152",300],["B-5505","Karkonosze Tools","4500167",25],["B-5506","Northwind Parts","4500123",10]];
+const GRS={"4500123":[60,10],"4500131":[0,0],"4500140":[1,0],"4500152":[150,0],"4500167":[25,25]};
+const GRE={"4500123":"Plant 1 · Maintenance","4500131":"Plant 2 · Production","4500140":"Logistics","4500152":"Plant 1 · Packaging","4500167":"Plant 2 · Tooling"};
+function grTables(){const t=(h,rows)=>"<thead><tr>"+h.map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(v=>`<td>${v}</td>`).join("")+"</tr>").join("")+"</tbody>";
+  $("#grB").innerHTML=t(["Invoice","PO","Qty"],GRB.map(r=>[r[0],r[2],r[3]]));
+  $("#grS").innerHTML=t(["PO","Received","Invoiced"],Object.entries(GRS).map(([k,v])=>[k,v[0],v[1]]));
+  $("#grE").innerHTML=t(["PO","Owner"],Object.entries(GRE));
+  $("#grOut tbody").innerHTML=GRB.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="r">${r[3]}</td><td class="r">—</td><td>—</td><td><span class="badge">Not checked</span></td></tr>`).join("")}
+grTables();
+$("#grRun").addEventListener("click",()=>{grTables();const open={};Object.entries(GRS).forEach(([k,v])=>open[k]=v[0]-v[1]);const rows=$$("#grOut tbody tr"),res=[];$("#grRun").disabled=true;
+  GRB.forEach((r,i)=>{const o=open[r[2]];let st;
+    if(o<=0)st=["bad","No open GR, check with "+GRE[r[2]].split(" · ").pop()];
+    else if(o>=r[3]){st=["ok","Open GR, ready to post"];open[r[2]]-=r[3]}
+    else{st=["open",`Partial GR, ${o} of ${r[3]} received`];open[r[2]]=0}
+    res.push(st[0]);
+    setTimeout(()=>{const c=rows[i].children;c[4].textContent=o;c[4].classList.add("hl");c[5].textContent=GRE[r[2]];c[6].innerHTML=`<span class="badge ${CLS[st[0]]}">${st[1]}</span>`;rows[i].classList.add("flash");setTimeout(()=>rows[i].classList.remove("flash"),450);
+      if(i===GRB.length-1){const n=k=>res.filter(x=>x===k).length;$("#grRun").disabled=false;$("#grSum").innerHTML=`<span class="badge b-ok">${n("ok")} ready to post</span><span class="badge b-open">${n("open")} partial</span><span class="badge b-bad">${n("bad")} no open GR</span><span class="timer">0 SAP lookups needed</span>`}},reduce?0:i*160)})});
+$("#grReset").addEventListener("click",()=>{grTables();$("#grSum").innerHTML='<span class="note">Reset. Press <b>Combine sources</b> to run it again.</span>'});
+const VBA=[[60,5]],vbaV=()=>0;
 function drawVba(){const d=VBA[+vbaV()],c=C();mk("cVba",{type:"bar",data:{labels:["Manual","With my VBA tool"],datasets:[{data:d,backgroundColor:[c.rule,c.accent],borderRadius:8,barThickness:40}]},
   options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.raw+" min"}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>v+" min"}},y:{grid:{display:false},ticks:{color:c.ink,font:{size:13}}}}}})}
 
@@ -713,7 +900,7 @@ function runFlow(){const th=+$("#paCat").value,tot=Math.max(0,+$("#paQty").value
 ["#paCat","#paQty","#paPrice"].forEach(s=>$(s).addEventListener("input",runFlow));runFlow();
 
 /* accordion */
-const drawers={ap:drawVba,sales:drawSales,banks:()=>{drawBanks();bankTable()},boombit:drawBoom,gdp:drawGdp};
+const drawers={mail:()=>{},agent:drawGates,gr:()=>{},ap:drawVba,sales:drawSales,banks:()=>{drawBanks();bankTable()},boombit:drawBoom,gdp:drawGdp};
 bankTable();
 $$(".item .row").forEach(row=>row.addEventListener("click",()=>{const it=row.closest(".item"),open=!it.classList.contains("open");it.classList.toggle("open",open);row.setAttribute("aria-expanded",String(open));if(open)drawers[it.id]()}));
 function redrawOpen(){$$(".item.open").forEach(it=>drawers[it.id]())}
