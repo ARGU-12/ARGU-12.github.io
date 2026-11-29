@@ -308,7 +308,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
     <p class="eyebrow">In numbers</p>
     <div class="nums">
       <div><b data-to="12" data-suf="×">12×</b><span>faster vendor reconciliation with my VBA workflow (tested)</span></div>
-      <div><b data-to="70">70</b><span>invoices a day, each now ~8 → ~2 min with my tools</span></div>
+      <div><b data-to="70">70</b><span>invoices a day, each now ~7 → ~2 min with my tools</span></div>
       <div><b data-to="90" data-suf="%">90%</b><span>lead conversion as Customer Support Intern, 10+ clients a month</span></div>
       <div><b data-to="21">21</b><span>European banks ranked with two TOPSIS methods in R</span></div>
     </div>
@@ -364,7 +364,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         </div></div></div>
       </article>
 
-      <article class="item" id="gr" data-peek="~8 → 2–3 min" data-peeksub="per invoice check">
+      <article class="item" id="gr" data-peek="~7 → 2–3 min" data-peeksub="per invoice check">
         <button class="row" aria-expanded="false" aria-controls="gr-p"><h3>Open GR checker</h3><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="gr-p"><div><div class="case">
           <div class="case-top">
@@ -372,7 +372,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
             <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Sources</dt><dd>Invoices from the invoice processing platform, SAP goods-receipt data, a company-wide Excel dataset</dd><dt>Tools</dt><dd>Excel VBA, SAP</dd><dt>Upkeep</dt><dd>I refresh and clean the source data weekly as its structure changes</dd></dl>
           </div>
           <div class="kpis">
-            <div class="kpi hl"><b>~8 → 2–3 min</b><span>per invoice check with the sheet</span></div>
+            <div class="kpi hl"><b>~7 → 2–3 min</b><span>per invoice check with the sheet</span></div>
             <div class="kpi"><b>~70</b><span>invoices a day go through the sheet</span></div>
             <div class="kpi"><b>1 sheet</b><span>instead of an SAP lookup for every invoice</span></div>
           </div>
@@ -405,7 +405,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
             <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Input</dt><dd>One invoice number</dd><dt>Output</dt><dd>Filled rows in an importable Excel template</dd><dt>Checks</dt><dd>Cross-checks the data against the other sources and flags mismatches</dd></dl>
           </div>
           <div class="kpis">
-            <div class="kpi hl"><b>~8 → ~2 min</b><span>per invoice overall: 2–3 with the GR checker, ~2 with the agent</span></div>
+            <div class="kpi hl"><b>~7 → ~2 min</b><span>per invoice overall: 2–3 with the GR checker, ~2 with the agent</span></div>
             <div class="kpi"><b>1 input</b><span>an invoice number is all it needs</span></div>
             <div class="kpi"><b>Import-ready</b><span>rows land in the template format, no retyping</span></div>
             <div class="kpi"><b>Checked</b><span>data correctness is verified while it fills</span></div>
@@ -425,7 +425,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
           </div>
           <div class="demo">
             <div class="demo-head"><h4>Minutes per invoice at Gates</h4></div>
-            <div class="cbox sm"><canvas id="cGates" aria-label="Minutes per invoice: by hand about 8, with the open GR checker 2 to 3, with the AI agent about 2"></canvas></div>
+            <div class="cbox sm"><canvas id="cGates" aria-label="Minutes per invoice: by hand about 7, with the open GR checker 2 to 3, with the AI agent about 2"></canvas></div>
           </div>
           <ol class="steps">
             <li><b>Look up</b>The agent finds the invoice, its PO and the goods receipt from the invoice number.</li>
@@ -782,8 +782,8 @@ function agRun(){agT.forEach(clearTimeout);agT=[];const id=$("#agInv").value.tri
     agT.push(setTimeout(()=>{const tr=document.createElement("tr");tr.className="flash";tr.innerHTML=`<td>${id}</td><td>${ven}</td><td>${po}</td><td>${l[0]}</td><td class="r">${l[1]}</td><td class="r">${l[2].toFixed(2)}</td><td>${p.cc}</td><td><span class="badge ${CLS[ck[0]]}">${ck[1]}</span></td>`;body.appendChild(tr);setTimeout(()=>tr.classList.remove("flash"),450)},(3+i)*d))});
   const end=3+lines.length;say(flags?`Cross-check done: ${flags} line${flags>1?"s":""} flagged for review`:"Cross-check done: everything matches",end,flags?"warn":"done");
   agT.push(setTimeout(()=>{$("#agSum").innerHTML=`<span class="badge b-ok">${lines.length-flags} ready to import</span>${flags?`<span class="badge b-bad">${flags} to review</span>`:""}<span class="timer">Template filled from 1 invoice number</span>`},end*d))}
-function drawGates(){const c=C();mk("cGates",{type:"bar",data:{labels:["By hand","Open GR checker","AI agent"],datasets:[{data:[8,2.5,2],backgroundColor:[c.rule,alpha(c.accent,.55),c.accent],borderRadius:8,barThickness:34}]},
-  options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>["~8 min","2–3 min","~2 min"][x.dataIndex]}}},scales:{x:{beginAtZero:true,max:9,ticks:{callback:v=>v+" min"}},y:{grid:{display:false},ticks:{color:c.ink,font:{size:13}}}}}})}
+function drawGates(){const c=C();mk("cGates",{type:"bar",data:{labels:["By hand","Open GR checker","AI agent"],datasets:[{data:[7,2.5,2],backgroundColor:[c.rule,alpha(c.accent,.55),c.accent],borderRadius:8,barThickness:34}]},
+  options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>["~7 min","2–3 min","~2 min"][x.dataIndex]}}},scales:{x:{beginAtZero:true,max:8,ticks:{callback:v=>v+" min"}},y:{grid:{display:false},ticks:{color:c.ink,font:{size:13}}}}}})}
 /* Vendor email agent simulation (made-up data) */
 const MLI=[["Odra Metals","accounts@odra-metals.example","Payment reference for invoice OM-8812?","OM-8812"],
   ["Baltic Logistics","billing@baltic-log.example","Remittance details, invoice BL-2290","BL-2290"],
