@@ -363,11 +363,11 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
       </article>
 
       <article class="item" id="gr" data-peek="8 → 2–3 min" data-peeksub="per invoice check">
-        <button class="row" aria-expanded="false" aria-controls="gr-p"><h3>Open GR checker</h3><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP · Basware</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="gr-p"><h3>Open GR checker</h3><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="gr-p"><div><div class="case">
           <div class="case-top">
-            <p class="lead">Before an invoice could be processed, someone had to copy its number from Basware, look up the purchase order in SAP for an open goods receipt, open another screen for quantities, then check a separate Excel file. I combined all three sources into one daily sheet that shows, for every invoice, whether there is an open goods receipt and everything needed to process it.</p>
-            <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Sources</dt><dd>Basware invoices, SAP goods-receipt data, a company-wide Excel dataset</dd><dt>Tools</dt><dd>Excel VBA, SAP, Basware</dd><dt>Upkeep</dt><dd>I refresh and clean the source data weekly as its structure changes</dd></dl>
+            <p class="lead">Before an invoice could be processed, someone had to copy its number from the invoice processing platform, look up the purchase order in SAP for an open goods receipt, open another screen for quantities, then check a separate Excel file. I combined all three sources into one daily sheet that shows, for every invoice, whether there is an open goods receipt and everything needed to process it.</p>
+            <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Sources</dt><dd>Invoices from the invoice processing platform, SAP goods-receipt data, a company-wide Excel dataset</dd><dt>Tools</dt><dd>Excel VBA, SAP</dd><dt>Upkeep</dt><dd>I refresh and clean the source data weekly as its structure changes</dd></dl>
           </div>
           <div class="kpis">
             <div class="kpi hl"><b>8 → 2–3 min</b><span>per invoice check, roughly</span></div>
@@ -376,11 +376,11 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
           </div>
           <div class="demo">
             <div class="demo-head">
-              <div><h4>See how the sheet is built</h4><p>Made-up invoices, POs and owners. No Gates, SAP or Basware data.</p></div>
+              <div><h4>See how the sheet is built</h4><p>Made-up invoices, POs and owners. No real company data.</p></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="grRun" type="button">Combine sources</button><button class="btn ghost" id="grReset" type="button">Reset</button></div>
             </div>
             <div class="srcs">
-              <div class="src"><h5>Basware <span>invoices</span></h5><div class="tbl-wrap"><table id="grB"></table></div></div>
+              <div class="src"><h5>Invoices <span>platform export</span></h5><div class="tbl-wrap"><table id="grB"></table></div></div>
               <div class="src"><h5>SAP <span>goods receipts</span></h5><div class="tbl-wrap"><table id="grS"></table></div></div>
               <div class="src"><h5>Excel <span>PO owners</span></h5><div class="tbl-wrap"><table id="grE"></table></div></div>
             </div>
@@ -388,7 +388,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
             <div class="summary" id="grSum"><span class="note">Press <b>Combine sources</b> to join the three tables on the PO number and flag each invoice.</span></div>
           </div>
           <ol class="steps">
-            <li><b>Join</b>Invoices from Basware are matched to SAP goods receipts and the company dataset by PO number.</li>
+            <li><b>Join</b>Invoices from the processing platform are matched to SAP goods receipts and the company dataset by PO number.</li>
             <li><b>Flag</b>Open GR quantity (received minus already invoiced) is compared with each invoice, so the sheet shows which invoices can be posted.</li>
             <li><b>Act</b>Invoices without an open GR go straight to the right owner, instead of being found one SAP transaction at a time.</li>
           </ol>
