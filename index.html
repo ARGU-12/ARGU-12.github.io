@@ -36,7 +36,7 @@ nav.top ul{display:flex;gap:clamp(14px,3vw,34px);list-style:none;margin:0;paddin
 nav.top a{text-decoration:none;position:relative}
 nav.top a::after{content:"";position:absolute;left:50%;bottom:-8px;width:5px;height:5px;border-radius:50%;background:currentColor;transform:translateX(-50%) scale(0);transition:transform .3s}
 nav.top a:hover::after{transform:translateX(-50%) scale(1)}
-.brand{display:inline-flex;gap:6px}
+.brand{display:inline-flex;gap:0}
 .brand .c{display:inline-block;transition:transform .6s cubic-bezier(.7,0,.2,1)}
 .brand:hover .c{transform:rotate(360deg)}
 .theme{background:var(--surface);border:1px solid var(--rule);color:inherit;border-radius:999px;padding:6px 12px;font:400 13px var(--display);cursor:pointer}
@@ -196,6 +196,8 @@ td.hl{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 @media (max-width:860px){.srcs{grid-template-columns:minmax(0,1fr)}}
 .aglog{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;font:400 13px var(--mono);color:var(--muted)}.aglog li{padding-left:18px;position:relative}.aglog li::before{content:"›";position:absolute;left:4px;color:var(--accent)}.aglog li.warn{color:var(--coral)}.aglog li.done{color:var(--mint)}
 .mailgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-bottom:16px}.inbox{list-style:none;margin:0;padding:0;display:grid;gap:6px}.inbox li{background:var(--surface);border-radius:10px;padding:9px 11px;display:grid;gap:2px;font-size:13px;border-left:3px solid var(--accent);transition:opacity .3s,border-color .3s}.inbox li span{color:var(--muted);font-size:12.5px}.inbox li.read{opacity:.6;border-left-color:var(--rule)}.props{display:grid;gap:10px;margin-bottom:14px}.prop{border:1px solid var(--rule);border-radius:14px;padding:14px;background:var(--surface);animation:pin .35s ease both}.prop .ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 12.5px var(--mono);color:var(--muted)}.prop .pb{margin:10px 0;font-size:14px;line-height:1.55}.prop .pf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.prop .acts{display:flex;gap:8px;flex-wrap:wrap}@keyframes pin{from{opacity:0;transform:translateY(6px)}}.wgroup{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:34px 0 12px;border-bottom:1px solid var(--rule)}.wgroup:first-child{padding-top:0}.wgroup span{font:500 12px var(--display);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}.wgroup b{font:500 15px var(--display);color:var(--muted)}@media (max-width:860px){.mailgrid{grid-template-columns:minmax(0,1fr)}}
+.marquee .mq.css{animation:mq 38s linear infinite}@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+@media (max-width:860px){.statement{position:static}.statement .w{transform:none;transition:opacity .6s}.panel{transition:none!important}}
 /* flow */
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .node{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;font:400 13px var(--display);background:var(--surface);color:var(--muted);transition:all .35s}
@@ -269,7 +271,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
 </head>
 <body>
 <nav class="top"><div class="in">
-  <a class="brand" href="#top"><span class="c">©</span><span>Built by Arda</span></a>
+  <a class="brand" href="#top"><span class="c">©</span><span>&nbsp;Built by Arda</span></a>
   <ul>
     <li class="hide"><a href="#work">Work</a></li>
     <li class="hide"><a href="#experience">About</a></li>
@@ -306,7 +308,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
     <p class="eyebrow">In numbers</p>
     <div class="nums">
       <div><b data-to="12" data-suf="×">12×</b><span>faster vendor reconciliation with my VBA workflow (tested)</span></div>
-      <div><b data-to="70">70</b><span>invoices a day go through my processing file, ~7 → ~2 min each</span></div>
+      <div><b data-to="70">70</b><span>invoices a day, each now ~8 → ~2 min with my tools</span></div>
       <div><b data-to="90" data-suf="%">90%</b><span>lead conversion as Customer Support Intern, 10+ clients a month</span></div>
       <div><b data-to="21">21</b><span>European banks ranked with two TOPSIS methods in R</span></div>
     </div>
@@ -362,7 +364,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         </div></div></div>
       </article>
 
-      <article class="item" id="gr" data-peek="8 → 2–3 min" data-peeksub="per invoice check">
+      <article class="item" id="gr" data-peek="~8 → 2–3 min" data-peeksub="per invoice check">
         <button class="row" aria-expanded="false" aria-controls="gr-p"><h3>Open GR checker</h3><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="gr-p"><div><div class="case">
           <div class="case-top">
@@ -370,7 +372,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
             <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Sources</dt><dd>Invoices from the invoice processing platform, SAP goods-receipt data, a company-wide Excel dataset</dd><dt>Tools</dt><dd>Excel VBA, SAP</dd><dt>Upkeep</dt><dd>I refresh and clean the source data weekly as its structure changes</dd></dl>
           </div>
           <div class="kpis">
-            <div class="kpi hl"><b>8 → 2–3 min</b><span>per invoice check, roughly</span></div>
+            <div class="kpi hl"><b>~8 → 2–3 min</b><span>per invoice check with the sheet</span></div>
             <div class="kpi"><b>~70</b><span>invoices a day go through the sheet</span></div>
             <div class="kpi"><b>1 sheet</b><span>instead of an SAP lookup for every invoice</span></div>
           </div>
@@ -403,7 +405,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
             <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Input</dt><dd>One invoice number</dd><dt>Output</dt><dd>Filled rows in an importable Excel template</dd><dt>Checks</dt><dd>Cross-checks the data against the other sources and flags mismatches</dd></dl>
           </div>
           <div class="kpis">
-            <div class="kpi hl"><b>~2 min</b><span>per invoice, down from about 8 done by hand</span></div>
+            <div class="kpi hl"><b>~8 → ~2 min</b><span>per invoice overall: 2–3 with the GR checker, ~2 with the agent</span></div>
             <div class="kpi"><b>1 input</b><span>an invoice number is all it needs</span></div>
             <div class="kpi"><b>Import-ready</b><span>rows land in the template format, no retyping</span></div>
             <div class="kpi"><b>Checked</b><span>data correctness is verified while it fills</span></div>
@@ -490,7 +492,10 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
           </div>
           <div class="demo">
             <h4 style="margin:0 0 12px;font:500 17px var(--display)">DAX from the file</h4>
-            <pre class="sql" style="white-space:pre-wrap">Final Income 2 = SUMX(Order_Details, Order_Details[Quantity] * Order_Details[UnitPrice] * (1 - Order_Details[Discount]))
+            <pre class="sql" style="white-space:pre-wrap">// Revenue built two ways: from the stored line value, and recomputed row by row.
+// Both return the same total ($1,265,793), which is how I checked the model.
+Final Income 1 = SUM(Order_Details[Final value])
+Final Income 2 = SUMX(Order_Details, Order_Details[Quantity] * Order_Details[UnitPrice] * (1 - Order_Details[Discount]))
 Average order value = [Final Income 2] / [Number of orders]
 Average freight share = AVERAGEX(Orders, DIVIDE(Orders[Freight], CALCULATE(SUM(Order_Details[Final value]))))
 Stock value = SUMX(Products, Products[UnitsInStock] * Products[UnitPrice])
@@ -687,7 +692,7 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
 <script>
 const root=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const css=v=>getComputedStyle(root).getPropertyValue(v).trim();
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const fmt=(n,d=0)=>Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const pln=n=>Math.abs(n)>=1e6?(n/1e6).toFixed(2)+"M":Math.abs(n)>=1e3?Math.round(n/1e3)+"k":String(n);
 
@@ -697,10 +702,15 @@ const syncThemeBtn=()=>{$("#themeBtn").textContent=root.dataset.theme==="dark"?"
 $("#themeBtn").addEventListener("click",()=>{if(root.dataset.theme==="dark")delete root.dataset.theme;else root.dataset.theme="dark";
   try{localStorage.setItem("ag-theme",root.dataset.theme||"light")}catch(e){}syncThemeBtn();setTimeout(redrawOpen,60)});
 
-/* hero marquee follows scroll direction */
-(()=>{const mq=$("#mq");let x=0,dir=-1,last=scrollY;
-  addEventListener("scroll",()=>{if(scrollY!==last)dir=scrollY>last?-1:1;last=scrollY},{passive:true});
-  if(reduce)return;(function f(){const w=mq.scrollWidth/2;x+=dir*0.8;if(x<=-w)x+=w;if(x>0)x-=w;mq.style.transform=`translateX(${x}px)`;requestAnimationFrame(f)})();})();
+/* hero marquee: follows scroll direction on desktop; on touch/small screens a compositor-only CSS loop. Paused off screen. */
+(()=>{const mq=$("#mq");if(reduce)return;
+  if(!fine||matchMedia("(max-width:860px)").matches){mq.classList.add("css");return}
+  let x=0,dir=-1,last=scrollY,w=mq.scrollWidth/2,vis=true,raf=0;
+  addEventListener("resize",()=>{w=mq.scrollWidth/2},{passive:true});
+  addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-last)>2)dir=y>last?-1:1;last=y},{passive:true});
+  const f=()=>{x+=dir*0.8;if(x<=-w)x+=w;if(x>0)x-=w;mq.style.transform=`translate3d(${x}px,0,0)`;raf=vis?requestAnimationFrame(f):0};
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(f)}).observe(mq.parentElement);
+  raf=requestAnimationFrame(f)})();
 
 /* statement word reveal */
 (()=>{const s=$("#statement");if(reduce||!("IntersectionObserver"in window))return;
@@ -715,16 +725,16 @@ $("#themeBtn").addEventListener("click",()=>{if(root.dataset.theme==="dark")dele
   $$("[data-to]").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)io.observe(el)});})();
 
 /* magnetic circles */
-$$(".circle").forEach(c=>{if(reduce)return;
+$$(".circle").forEach(c=>{if(reduce||!fine)return;
   c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.25}px)`});
   c.addEventListener("pointerleave",()=>c.style.transform="")});
 
 /* cursor preview on closed rows */
-(()=>{const p=$("#peek");let tx=0,ty=0,cx=0,cy=0,run=false;
+(()=>{const p=$("#peek");if(!fine)return;let tx=0,ty=0,cx=0,cy=0,run=false;
   $$(".item").forEach(it=>{const row=it.querySelector(".row");
     row.addEventListener("pointerenter",()=>{if(it.classList.contains("open"))return;$("#peekB").textContent=it.dataset.peek;$("#peekS").textContent=it.dataset.peeksub;p.classList.add("on")});
     row.addEventListener("pointerleave",()=>p.classList.remove("on"));row.addEventListener("click",()=>p.classList.remove("on"))});
-  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;if(!run){run=true;cx=tx;cy=ty;(function loop(){cx+=(tx-cx)*.15;cy+=(ty-cy)*.15;p.style.left=cx+"px";p.style.top=cy+"px";requestAnimationFrame(loop)})()}},{passive:true});})();
+  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;if(!run){run=true;cx=tx;cy=ty;(function loop(){cx+=(tx-cx)*.15;cy+=(ty-cy)*.15;p.style.left=cx+"px";p.style.top=cy+"px";if(Math.abs(tx-cx)+Math.abs(ty-cy)>.5)requestAnimationFrame(loop);else run=false})()}},{passive:true});})();
 
 /* chart helpers */
 const charts={};
