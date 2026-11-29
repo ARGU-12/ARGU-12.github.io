@@ -1,0 +1,22 @@
+bank;country;x1;x2;x3;x4;x5;x6;x7
+OTP Bank;Hungary;26.0;3.92;1.80;43.0;3.50;17.0;140
+PKO Bank Polski;Poland;16.8;4.12;1.00;38.0;3.80;17.9;150
+Bank Pekao;Poland;21.0;4.13;1.00;38.5;3.50;17.5;160
+Erste Group;Austria;16.0;2.90;0.90;52.0;2.30;14.6;140
+KBC Group;Belgium;16.0;2.10;1.00;47.0;1.80;15.0;140
+Intesa Sanpaolo;Italy;17.0;2.30;1.20;43.0;2.60;13.6;155
+UniCredit;Italy;17.6;2.60;0.90;40.0;2.70;17.6;140
+CaixaBank;Spain;16.0;3.10;0.50;41.0;2.70;12.4;165
+Banco Santander;Spain;14.9;3.00;0.80;44.0;3.00;12.3;150
+BBVA;Spain;17.0;4.00;0.60;43.0;3.40;12.7;135
+ING Group;Netherlands;13.0;1.60;0.40;54.0;1.60;14.7;131
+Nordea;Finland;16.8;1.80;0.60;41.0;0.90;15.7;150
+DNB;Norway;18.0;1.80;0.50;36.0;0.90;18.5;125
+Danske Bank;Denmark;13.0;2.00;0.50;48.0;1.50;18.4;140
+Commerzbank;Germany;7.5;1.90;0.50;61.0;1.00;14.8;135
+Deutsche Bank;Germany;7.4;1.40;0.70;74.0;1.40;13.7;120
+BNP Paribas;France;10.0;1.50;0.50;61.0;1.40;13.2;120
+Credit Agricole;France;10.5;1.30;0.40;60.0;2.50;11.6;115
+Societe Generale;France;5.0;1.20;0.40;71.0;3.00;13.2;115
+Barclays;United Kingdom;10.6;3.00;1.00;63.0;1.10;13.8;137
+Lloyds Banking Group;United Kingdom;13.2;2.90;0.40;52.0;1.50;14.1;135

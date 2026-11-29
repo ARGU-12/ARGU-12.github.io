@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arda Güven Portfolio</title>
+<meta name="description" content="Arda Güven, finance student in Wrocław. Excel VBA automation, Power BI, R and SQL projects with interactive previews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%232f47ff%22/%3E%3Ctext x=%2232%22 y=%2241%22 font-family=%22Arial%22 font-size=%2226%22 fill=%22white%22 text-anchor=%22middle%22%3EAG%3C/text%3E%3C/svg%3E">
+<style>
+/* Layout: light-first agency page. Grey hero with scroll-reactive name marquee → statement → cobalt numbers band →
+   work index whose rows open into full case studies with live demos → more work grid → experience/skills → cobalt contact footer */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --hero:#e6e8ee; --soft:#eef0f5; --ink:#121317; --muted:#656975; --rule:#dcdfe6;
+  --accent:#2f47ff; --accent-deep:#1d30d9; --on-accent:#ffffff; --coral:#ff5b3a; --sun:#ffb31f; --mint:#10b383; --sky:#5ab0ff;
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif; --body:"Inter","Helvetica Neue",Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#121317; --surface:#1a1c21; --hero:#1d1f25; --soft:#20232a; --ink:#eef0f4; --muted:#9a9eaa; --rule:#2e313a;
+  --accent:#6b7dff; --accent-deep:#2f47ff; --on-accent:#0e0f13; --coral:#ff7a5e; --sun:#ffc24d; --mint:#2fd19e; --sky:#7cc0ff; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s,color .5s}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.in{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:760px){.in{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+.eyebrow{font:500 12px var(--display);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 22px}
+
+/* nav */
+nav.top{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5}
+nav.top .in{display:flex;justify-content:space-between;align-items:center;padding-block:26px;font:400 15px var(--display)}
+nav.top ul{display:flex;gap:clamp(14px,3vw,34px);list-style:none;margin:0;padding:0;align-items:center}
+nav.top a{text-decoration:none;position:relative}
+nav.top a::after{content:"";position:absolute;left:50%;bottom:-8px;width:5px;height:5px;border-radius:50%;background:currentColor;transform:translateX(-50%) scale(0);transition:transform .3s}
+nav.top a:hover::after{transform:translateX(-50%) scale(1)}
+.brand{display:inline-flex;gap:6px}
+.brand .c{display:inline-block;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.brand:hover .c{transform:rotate(360deg)}
+.theme{background:var(--surface);border:1px solid var(--rule);color:inherit;border-radius:999px;padding:6px 12px;font:400 13px var(--display);cursor:pointer}
+
+/* hero */
+.hero{background:var(--hero);position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
+.hero::before{content:"";position:absolute;width:min(60vw,720px);aspect-ratio:1;right:-12vw;top:-18vw;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 65%);pointer-events:none}
+.hero-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;min-height:clamp(170px,24vw,300px)}
+.pill{display:inline-flex;align-items:center;gap:16px;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 12px 12px 24px;font:400 14px/1.3 var(--display)}
+.pill i{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.pill svg{width:22px;height:22px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.role{font:400 clamp(1.3rem,2.2vw,1.75rem)/1.25 var(--display);letter-spacing:-.01em}
+.role svg{display:block;width:22px;height:22px;margin-bottom:20px}
+.status{display:flex;align-items:center;gap:8px;margin-top:18px;font:400 13px var(--display);color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:ping 2s infinite;flex:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mint) 60%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+.marquee{position:relative;white-space:nowrap;padding-block:6px 26px;font:400 clamp(5rem,15vw,14rem)/1 var(--display);letter-spacing:-.045em;user-select:none}
+.marquee .mq{display:inline-flex;will-change:transform}
+.marquee span{padding-right:.32em}
+.marquee b{font-weight:400;color:var(--accent)}
+
+/* intro */
+section.block{padding-block:clamp(72px,11vw,150px)}
+.intro{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:start}
+.statement{font:400 clamp(1.6rem,3.2vw,2.6rem)/1.28 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.statement .w{display:inline-block;transform:translateY(.25em);opacity:.12;transition:transform .8s cubic-bezier(.2,.7,.1,1),opacity .8s}
+.statement.on .w{transform:none;opacity:1}
+.side{font-size:15px;color:var(--muted);max-width:36ch;margin:0}
+.circle{--s:clamp(136px,13vw,172px);width:var(--s);height:var(--s);border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;border:0;cursor:pointer;
+  font:400 15px var(--display);text-decoration:none;position:relative;overflow:hidden;margin-top:44px;transition:transform .35s cubic-bezier(.2,.8,.2,1);flex:none}
+.circle::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.circle:hover::before{transform:none}
+.circle span{position:relative}
+
+/* numbers band */
+.band{background:var(--accent);color:var(--on-accent);padding-block:clamp(56px,8vw,100px)}
+.band .eyebrow{color:color-mix(in srgb,var(--on-accent) 70%,transparent)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.nums div{border-top:1px solid color-mix(in srgb,var(--on-accent) 45%,transparent);padding-top:18px}
+.nums b{display:block;font:300 clamp(3rem,6.4vw,5.8rem)/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:12px;font-size:14px;max-width:26ch;color:color-mix(in srgb,var(--on-accent) 82%,transparent)}
+
+/* work index */
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+.work-head h2{margin:0;font:400 clamp(2.4rem,5vw,4rem)/1 var(--display);letter-spacing:-.04em}
+.work-head p{margin:0;color:var(--muted);max-width:44ch;font-size:15px}
+.work{border-top:1px solid var(--rule);margin-top:36px}
+.item{border-bottom:1px solid var(--rule)}
+.row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px;align-items:center;padding:clamp(26px,3.6vw,44px) 0}
+.row h3{margin:0;font:400 clamp(2rem,5.2vw,4.4rem)/1 var(--display);letter-spacing:-.04em;transition:transform .5s cubic-bezier(.2,.8,.2,1),color .4s}
+.row .tag{font:400 15px var(--display);color:var(--muted);text-align:right;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.row .plus{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;transition:transform .5s cubic-bezier(.7,0,.2,1),background .3s,color .3s}
+.row .plus svg{width:16px;height:16px}
+.item.open .plus{transform:rotate(45deg);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.work:hover .row h3{color:var(--muted)}
+.work .row:hover h3,.item.open .row h3{color:var(--ink)}
+.work .row:hover h3{transform:translateX(-10px)}
+.work .row:hover .tag{transform:translateX(10px)}
+.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.7,0,.2,1)}
+.item.open .panel{grid-template-rows:1fr}
+.panel>div{overflow:hidden;min-width:0}
+.case{padding-bottom:clamp(40px,6vw,72px);display:grid;gap:clamp(28px,4vw,44px)}
+.case-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.lead{font:400 clamp(1.15rem,1.8vw,1.45rem)/1.45 var(--display);letter-spacing:-.01em;margin:0;max-width:52ch}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0;font-size:14px}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+.kpi b{display:block;font:400 clamp(1.8rem,3.4vw,2.6rem)/1.05 var(--display);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.kpi.hl{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.kpi.hl span{color:color-mix(in srgb,var(--on-accent) 80%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin:0;padding:0;list-style:none}
+.steps li{border-top:1px solid var(--ink);padding-top:14px;font-size:14.5px}
+.steps li b{display:block;font:500 15px var(--display);margin-bottom:6px}
+.files{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.files .eyebrow{margin:0 10px 0 0}
+.file{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:10px 16px;font:400 14px var(--display);text-decoration:none;transition:background .3s,color .3s,border-color .3s}
+.file:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.file small{font:400 11px var(--mono);color:var(--muted)}
+.file:hover small{color:inherit}
+.note{font-size:13px;color:var(--muted);margin:0}
+
+/* demo surfaces */
+.demo{background:var(--surface);border:1px solid var(--rule);border-radius:22px;padding:clamp(16px,2.6vw,28px);min-width:0}
+.demo-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.demo-head h4{margin:0;font:500 17px var(--display);letter-spacing:-.01em}
+.demo-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--soft);border-radius:18px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;font:500 13px var(--display);cursor:pointer;transition:background .25s,color .25s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{border:0;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:11px 20px;font:500 14px var(--display);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:var(--accent-deep)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.btn.ghost:hover{background:var(--soft)}
+.cbox{position:relative;height:280px;min-width:0}
+.cbox.sm{height:230px}
+.cbox.lg{height:380px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.tile{background:var(--soft);border-radius:16px;padding:16px;min-width:0}
+.tile h5{margin:0 0 10px;font:500 12px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font:400 13.5px var(--display);cursor:pointer;transition:all .25s}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mini-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.mini-kpis div{background:var(--soft);border-radius:14px;padding:14px}
+.mini-kpis b{display:block;font:500 clamp(1.1rem,2vw,1.5rem)/1.15 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:2px}
+.mini-kpis span{font-size:12px;color:var(--muted)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:0}
+th{font:500 11.5px var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--soft)}
+th.sort{cursor:pointer;user-select:none}
+th.sort::after{content:" ↕";opacity:.4}
+th.sort[data-dir="asc"]::after{content:" ↑";opacity:1}
+th.sort[data-dir="desc"]::after{content:" ↓";opacity:1}
+td.r,th.r{text-align:right}
+tbody tr{transition:background .4s}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font:500 12px var(--display);background:var(--soft);color:var(--muted)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-ok{color:#078a63;background:color-mix(in srgb,var(--mint) 14%,transparent)}
+.b-open{color:#a26b00;background:color-mix(in srgb,var(--sun) 24%,transparent)}
+.b-bad{color:#d63a1a;background:color-mix(in srgb,var(--coral) 14%,transparent)}
+.b-dup{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+:root[data-theme="dark"] .b-ok{color:var(--mint)}:root[data-theme="dark"] .b-open{color:var(--sun)}:root[data-theme="dark"] .b-bad{color:var(--coral)}
+tr.flash{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.field input,.field select{font:400 14px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;min-width:0;max-width:100%}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.timer{font:500 12.5px var(--mono);color:var(--muted)}
+pre.sql{margin:0;background:#15171c;color:#eef0f4;border-radius:12px;padding:14px 16px;font:400 12.5px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+pre.sql .k{color:#8fc3ff}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.node{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;font:400 13px var(--display);background:var(--surface);color:var(--muted);transition:all .35s}
+.node.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.node.skip{opacity:.4;text-decoration:line-through}
+.node.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.arrow{color:var(--muted)}
+
+/* more work */
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:20px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:12px;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--ink)}
+.card .tg{font:500 12px var(--display);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.card h3{margin:0;font:400 1.6rem/1.1 var(--display);letter-spacing:-.03em}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .big{font:300 2.6rem/1 var(--display);letter-spacing:-.04em;margin-top:auto;padding-top:8px}
+.card .big small{font-size:.36em;color:var(--muted);letter-spacing:0;display:block;margin-top:6px}
+.card.wide{grid-column:span 2}
+
+/* experience & skills */
+.exp ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.exp li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr) auto;gap:22px;padding:26px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.exp h4{margin:0;font:400 clamp(1.2rem,2vw,1.6rem)/1.2 var(--display);letter-spacing:-.02em}
+.exp h4 small{display:block;font-size:.62em;color:var(--muted);margin-top:4px;letter-spacing:0}
+.exp p{margin:0;color:var(--muted);font-size:15px}
+.exp time{font:400 14px var(--display);color:var(--muted);white-space:nowrap}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(56px,8vw,96px)}
+.skills h5{margin:0 0 14px;font:500 12px var(--display);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.skills ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;border:0}
+.skills li{font:400 17px var(--display);display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding:0 0 8px}
+.skills li small{font:400 12px var(--display);color:var(--muted);align-self:center}
+
+/* footer */
+footer{background:var(--accent);color:var(--on-accent);padding-block:clamp(90px,12vw,150px) 28px}
+.ftop{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ftop .av{width:clamp(64px,7vw,96px);height:clamp(64px,7vw,96px);border-radius:50%;background:var(--on-accent);color:var(--accent);display:grid;place-items:center;font:500 clamp(1.4rem,2.5vw,2rem) var(--display)}
+footer h2{margin:0;font:400 clamp(3rem,8.5vw,7.4rem)/.95 var(--display);letter-spacing:-.045em}
+.fmid{position:relative;border-top:1px solid color-mix(in srgb,var(--on-accent) 35%,transparent);margin-top:clamp(56px,8vw,96px);padding-top:clamp(40px,5vw,56px);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fmid .circle{position:absolute;right:clamp(0px,6vw,80px);top:0;margin:0;translate:0 -50%;background:var(--ink);color:var(--bg)}
+.fmid .circle::before{background:var(--coral)}
+.fpill{border:1px solid color-mix(in srgb,var(--on-accent) 45%,transparent);border-radius:999px;padding:16px 26px;font:400 16px var(--display);text-decoration:none;user-select:all;transition:background .3s,color .3s}
+a.fpill:hover{background:var(--on-accent);color:var(--accent)}
+.copied{font:400 13px var(--display);opacity:.85}
+.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:clamp(80px,10vw,120px);font:400 13px var(--display)}
+.fbot b{display:block;font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;opacity:.7}
+
+/* cursor preview */
+.peek{position:fixed;left:0;top:0;z-index:30;pointer-events:none;width:280px;border-radius:14px;background:var(--ink);color:var(--bg);padding:22px;
+  transform:translate(-50%,-50%) scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.peek.on{transform:translate(-50%,-50%) scale(1)}
+.peek b{display:block;font:300 3.4rem/1 var(--display);letter-spacing:-.05em;padding-right:60px}
+.peek span{display:block;margin-top:10px;font:400 13px var(--display);opacity:.75}
+.peek em{position:absolute;right:14px;top:14px;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:400 12px var(--display);font-style:normal}
+@media (hover:none),(max-width:860px){.peek{display:none}}
+
+@media (max-width:980px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.intro,.case-top,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.exp li{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media (max-width:600px){
+  nav.top li.hide{display:none}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}.row .tag{grid-column:1;grid-row:2;text-align:left;font-size:14px}.row .plus{grid-column:2;grid-row:1/3}
+  .more{grid-template-columns:minmax(0,1fr)}.card.wide{grid-column:auto}.skills{grid-template-columns:minmax(0,1fr)}
+  .mini-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fmid .circle{position:relative;right:auto;translate:none;margin-bottom:20px}
+  .cbox{height:250px}.cbox.lg{height:440px}
+  .demo-head>div:last-child{width:100%}
+  #recTbl th:nth-child(2),#recTbl td:nth-child(2),#recTbl th:nth-child(5),#recTbl td:nth-child(5){display:none}
+  th,td{padding:9px 10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.statement .w{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="in">
+  <a class="brand" href="#top"><span class="c">©</span><span>Built by Arda</span></a>
+  <ul>
+    <li class="hide"><a href="#work">Work</a></li>
+    <li class="hide"><a href="#experience">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Dark</button></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="in hero-top">
+    <div>
+      <div class="pill">Based in<br>Wrocław, Poland<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></i></div>
+      <div class="status"><i></i>Open to a part-time Financial Analyst internship</div>
+    </div>
+    <div class="role"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 8v11H8"/></svg>Finance student<br>&amp; automation builder</div>
+  </div>
+  <div class="marquee" aria-label="Arda Güven"><div class="mq" id="mq"><span>Arda Güven <b>—</b></span><span>Arda Güven <b>—</b></span><span>Arda Güven <b>—</b></span><span>Arda Güven <b>—</b></span></div></div>
+</header>
+
+<main>
+  <section class="block in" id="about">
+    <div class="intro">
+      <p class="statement" id="statement">I turn slow, manual finance work into tools that run in minutes. At Gates Corporation my VBA tools cut a vendor reconciliation from about an hour to five minutes. Every project below can be opened and tried right here.</p>
+      <div>
+        <p class="side">Finance student, Fintech specialization at Wrocław University of Economics (graduating 2027). I work in Excel/VBA, SQL, R, Power BI and SAP, and I care about numbers that hold up when someone checks them.</p>
+        <a class="circle" href="#work"><span>Open the work</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="band"><div class="in">
+    <p class="eyebrow">In numbers</p>
+    <div class="nums">
+      <div><b data-to="12" data-suf="×">12×</b><span>faster vendor reconciliation with my VBA workflow (tested)</span></div>
+      <div><b data-to="70">70</b><span>invoices a day go through my processing file, ~7 → ~2 min each</span></div>
+      <div><b data-to="90" data-suf="%">90%</b><span>lead conversion as Customer Support Intern, 10+ clients a month</span></div>
+      <div><b data-to="21">21</b><span>European banks ranked with two TOPSIS methods in R</span></div>
+    </div>
+  </div></div>
+
+  <section class="block in" id="work">
+    <div class="work-head">
+      <h2>Selected work</h2>
+      <p>Each project opens into a short case study: the goal, what I did, the result, and a live preview you can click through. Source files are included where they can be shared.</p>
+    </div>
+
+    <div class="work" id="workList">
+
+      <article class="item open" id="ap" data-peek="−92%" data-peeksub="reconciliation time, 1 hour → 5 minutes">
+        <button class="row" aria-expanded="true" aria-controls="ap-p"><h3>AP automation</h3><span class="tag">Excel VBA · SAP · Gates Corporation</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <div class="panel" id="ap-p"><div><div class="case">
+          <div class="case-top">
+            <p class="lead">The Accounts Payable team checked vendor statements against the ledger by hand, line by line. I built VBA tools that run the checks, flag every exception by color and put each invoice's data in one view.</p>
+            <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern</dd><dt>Tools</dt><dd>Excel VBA, SAP, pivot reporting</dd><dt>When</dt><dd>June 2026 – present</dd><dt>Outcome</dt><dd>Presented to the AP team, written recognition from the AP Project Manager</dd></dl>
+          </div>
+          <div class="kpis">
+            <div class="kpi hl"><b>−92%</b><span>reconciliation time, ~1 h → ~5 min in testing</span></div>
+            <div class="kpi"><b>−71%</b><span>per invoice, ~7 → ~2 min (estimated)</span></div>
+            <div class="kpi"><b>≈5.8 h</b><span>saved per day across ~70 invoices</span></div>
+            <div class="kpi"><b>1 view</b><span>for all open GRNI items, instead of PO-by-PO checks in SAP</span></div>
+          </div>
+          <div class="demo">
+            <div class="demo-head">
+              <div><h4>Try the reconciliation logic</h4><p>Made-up vendors and amounts. The real tool and data stay at Gates.</p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="recRun" type="button">Run reconciliation</button><button class="btn ghost" id="recReset" type="button">Reset</button></div>
+            </div>
+            <div class="tbl-wrap"><table id="recTbl"><thead><tr><th>Invoice</th><th>Vendor</th><th class="r">Statement</th><th class="r">Ledger</th><th>Paid</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+            <div class="summary" id="recSum"><span class="note">Press <b>Run reconciliation</b> to check every line: matching, paid/unpaid status, duplicates and differences between sources.</span></div>
+          </div>
+          <div class="grid3">
+            <div class="demo">
+              <div class="demo-head"><h4>Time per task</h4>
+                <div class="seg" data-seg="vba"><button type="button" aria-pressed="true" data-v="0">Reconciliation</button><button type="button" aria-pressed="false" data-v="1">Per invoice</button><button type="button" aria-pressed="false" data-v="2">Per day</button></div>
+              </div>
+              <div class="cbox sm"><canvas id="cVba" aria-label="Minutes before and after automation"></canvas></div>
+            </div>
+            <div class="demo">
+              <h4 style="margin:0 0 16px;font:500 17px var(--display)">What I built</h4>
+              <ul class="steps" style="grid-template-columns:minmax(0,1fr)">
+                <li><b>Vendor reconciliation</b>Data checks, paid/unpaid status, duplicates, cross-source comparison, color-coded exceptions.</li>
+                <li><b>Daily invoice file</b>Merges open goods-receipt data with a company-wide dataset. I refresh and clean it weekly.</li>
+                <li><b>GRNI pivot</b>A custom SAP layout (built with IT) that one macro turns into a formatted pivot with visuals.</li>
+              </ul>
+            </div>
+          </div>
+        </div></div></div>
+      </article>
+
+      <article class="item" id="sales" data-peek="4.35M" data-peeksub="PLN revenue across 48 deals, in Power BI">
+        <button class="row" aria-expanded="false" aria-controls="sales-p"><h3>Sales dashboard</h3><span class="tag">Power BI · DAX · Data modeling</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <div class="panel" id="sales-p"><div><div class="case">
+          <div class="case-top">
+            <p class="lead">A 2025 sales performance report for a Wrocław hardware sales office: which reps, regions and product lines bring the revenue and the margin. Below is the same report rebuilt in the browser from the file's data model.</p>
+            <dl class="meta"><dt>Tools</dt><dd>Power BI, Power Query, DAX</dd><dt>Model</dt><dd>Star schema: transactions, products, reps, regions</dd><dt>Measures</dt><dd>Revenue, gross profit, margin %, units, average deal, YTD revenue</dd><dt>Data</dt><dd>Practice dataset, 48 transactions</dd></dl>
+          </div>
+          <div class="demo">
+            <div class="demo-head">
+              <div><h4>Interactive report</h4><p>Pick a region, like the slicer in Power BI.</p></div>
+              <div class="chips" id="regionChips"></div>
+            </div>
+            <div class="mini-kpis" id="salesKpis"></div>
+            <div class="grid2">
+              <div class="tile"><h5>Revenue and gross profit by month (PLN)</h5><div class="cbox sm"><canvas id="cMonth" aria-label="Monthly revenue"></canvas></div></div>
+              <div class="tile"><h5>Revenue by product line</h5><div class="cbox sm"><canvas id="cCat" aria-label="Revenue by product category"></canvas></div></div>
+            </div>
+            <div class="tile" style="margin-top:18px"><h5>Revenue vs annual target, by rep</h5><div class="cbox sm"><canvas id="cRep" aria-label="Revenue by sales rep against target"></canvas></div></div>
+          </div>
+          <ol class="steps">
+            <li><b>Model</b>Related four tables in a star schema, with a date hierarchy for month-level trends.</li>
+            <li><b>Measures</b>Wrote DAX for gross profit, margin %, average deal size and year-to-date revenue.</li>
+            <li><b>Report</b>KPI cards, rep ranking, monthly trend, category split and a region slicer on one page.</li>
+          </ol>
+          <div class="files"><p class="eyebrow">Files</p>
+            <a class="file" href="files/sales-performance-dashboard.pbix" download target="_blank" rel="noopener">Power BI report <small>.pbix · 102 KB</small></a>
+            <a class="file" href="files/sales_transactions_2025.csv" download target="_blank" rel="noopener">Transactions <small>.csv · 3 KB</small></a>
+          </div>
+        </div></div></div>
+      </article>
+
+      <article class="item" id="banks" data-peek="21" data-peeksub="European banks ranked with TOPSIS in R">
+        <button class="row" aria-expanded="false" aria-controls="banks-p"><h3>Bank ranking</h3><span class="tag">R · TOPSIS · Multi-criteria analysis</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <div class="panel" id="banks-p"><div><div class="case">
+          <div class="case-top">
+            <p class="lead">Which large European banks were the strongest in 2023? I collected six ratios for 21 banks from their 2023 results and Pillar 3 reports, then ranked them twice: with the clusterSim pattern method and with a TOPSIS I wrote from scratch in base R.</p>
+            <dl class="meta"><dt>Tools</dt><dd>R, clusterSim, base R</dd><dt>Variables</dt><dd>NIM, non-interest income, cost-to-income, NPL ratio, CET1, NSFR</dd><dt>Check</dt><dd>Dropped ROE after finding r = −0.86 with cost-to-income</dd><dt>Agreement</dt><dd>Spearman ρ = 0.864 between the two rankings</dd></dl>
+          </div>
+          <div class="kpis">
+            <div class="kpi hl"><b>OTP Bank</b><span>ranked #1 by both methods</span></div>
+            <div class="kpi"><b>0.864</b><span>rank correlation between the methods</span></div>
+            <div class="kpi"><b>6 × 21</b><span>ratios × banks, from 13 countries</span></div>
+          </div>
+          <div class="demo">
+            <div class="demo-head">
+              <div><h4>Explore the ranking</h4><p>Switch method, filter by country, sort any column.</p></div>
+              <div class="seg" data-seg="bank"><button type="button" aria-pressed="true" data-v="m1">Pattern method</button><button type="button" aria-pressed="false" data-v="m2">My TOPSIS</button></div>
+            </div>
+            <div class="cbox lg"><canvas id="cBank" aria-label="TOPSIS scores for 21 banks"></canvas></div>
+            <div class="controls" style="margin-top:20px">
+              <label class="field" for="bankCountry">Country<select id="bankCountry"><option value="">All countries</option></select></label>
+              <label class="field" for="bankSearch">Search<input id="bankSearch" type="search" placeholder="Bank name"></label>
+            </div>
+            <div class="tbl-wrap"><table id="bankTbl"><thead><tr>
+              <th class="sort r" data-k="rank">Rank</th><th class="sort" data-k="bank">Bank</th><th class="sort" data-k="country">Country</th>
+              <th class="sort r" data-k="score">Score</th><th class="sort r" data-k="nim">NIM %</th><th class="sort r" data-k="cir">Cost/income %</th><th class="sort r" data-k="npl">NPL %</th><th class="sort r" data-k="cet1">CET1 %</th><th class="sort r" data-k="nsfr">NSFR %</th><th class="sort r" data-k="shift">vs other method</th>
+            </tr></thead><tbody></tbody></table></div>
+          </div>
+          <div class="files"><p class="eyebrow">Files</p>
+            <a class="file" href="files/linear_ordering_banks.R" download target="_blank" rel="noopener">R script <small>.R · 13 KB</small></a>
+            <a class="file" href="files/banks_financial_2023.csv" download target="_blank" rel="noopener">Input data <small>.csv</small></a>
+            <a class="file" href="files/ranking_results.csv" download target="_blank" rel="noopener">Results <small>.csv</small></a>
+          </div>
+        </div></div></div>
+      </article>
+
+      <article class="item" id="boombit" data-peek="5.55%" data-peeksub="BoomBit ROE in 2024, down from 22.47%">
+        <button class="row" aria-expanded="false" aria-controls="boom-p"><h3>BoomBit S.A.</h3><span class="tag">Corporate finance · Ratio analysis</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <div class="panel" id="boom-p"><div><div class="case">
+          <div class="case-top">
+            <p class="lead">A five-year financial analysis (2020–2024) of a mobile game publisher listed on the Warsaw Stock Exchange, benchmarked against PlayWay, 11 Bit Studios and Ten Square Games. The question: is BoomBit's capital allocation still working?</p>
+            <dl class="meta"><dt>Team</dt><dd>Group of 3 students</dd><dt>Sources</dt><dd>Consolidated statements 2020–2024, EMIS</dd><dt>Methods</dt><dd>Liquidity, profitability, leverage and payout ratios, peer benchmarking</dd></dl>
+          </div>
+          <div class="kpis">
+            <div class="kpi hl"><b>+13.9% / −8.5%</b><span>2024 costs vs revenue: a negative scissors effect</span></div>
+            <div class="kpi"><b>22.5% → 5.6%</b><span>ROE, 2021 to 2024</span></div>
+            <div class="kpi"><b>1.05 → 0.38</b><span>cash ratio, 2020 to 2024</span></div>
+            <div class="kpi"><b>20–30%</b><span>recommended target debt-to-equity</span></div>
+          </div>
+          <div class="demo">
+            <div class="demo-head">
+              <div><h4>The story in four charts</h4><p>Figures from the report.</p></div>
+              <div class="seg" data-seg="boom"><button type="button" aria-pressed="true" data-v="sc">Scissors effect</button><button type="button" aria-pressed="false" data-v="roe">ROE</button><button type="button" aria-pressed="false" data-v="liq">Liquidity</button><button type="button" aria-pressed="false" data-v="div">Dividends</button></div>
+            </div>
+            <div class="cbox"><canvas id="cBoom" aria-label="BoomBit financial ratios"></canvas></div>
+            <p class="note" id="boomNote" style="margin-top:12px"></p>
+          </div>
+          <ol class="steps">
+            <li><b>Finding</b>Revenue fell 8.46% in 2024 while costs rose 13.86%. With a mostly fixed cost base, operating profit fell much harder than sales.</li>
+            <li><b>Risk</b>Liquidity eroded and the dividend policy is stop-start (85% payout in 2022, 0% in 2024). Missing ESG data adds an information-asymmetry risk.</li>
+            <li><b>Recommendation</b>Move to a 20–30% debt-to-equity target to lower the cost of capital, and improve ESG reporting to lower the cost of equity.</li>
+          </ol>
+          <div class="files"><p class="eyebrow">Files</p>
+            <a class="file" href="files/BoomBit-corporate-finance-analysis.pdf" target="_blank" rel="noopener">Full report <small>.pdf · 8 pages</small></a>
+          </div>
+        </div></div></div>
+      </article>
+
+      <article class="item" id="gdp" data-peek="R² 0.81" data-peeksub="GDP per capita across 53 Turkish provinces">
+        <button class="row" aria-expanded="false" aria-controls="gdp-p"><h3>GDP model</h3><span class="tag">R · OLS regression · Diagnostics</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <div class="panel" id="gdp-p"><div><div class="case">
+          <div class="case-top">
+            <p class="lead">What explains the wealth gap between Turkish provinces? I modeled GDP per capita with education level and vehicle density for 53 provinces, found the outliers that broke the model's assumptions, and tested the final model fully.</p>
+            <dl class="meta"><dt>Tools</dt><dd>R, car, lmtest</dd><dt>Model</dt><dd>GDP per capita = β₀ + β₁·education + β₂·vehicles per 100 people</dd><dt>Tests</dt><dd>Shapiro-Wilk, VIF 2.55, Durbin-Watson 1.882, Breusch-Pagan p = 0.236</dd></dl>
+          </div>
+          <div class="demo">
+            <div class="demo-head">
+              <div><h4>The regression, recomputed live</h4><p id="gdpStat">This page re-estimates the model in your browser.</p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <div class="seg" data-seg="gdpView"><button type="button" aria-pressed="true" data-v="fit">Actual vs fitted</button><button type="button" aria-pressed="false" data-v="edu">Education vs GDP</button></div>
+                <button class="chip" id="gdpOut" type="button" aria-pressed="false">Remove 3 outliers</button>
+              </div>
+            </div>
+            <div class="mini-kpis" id="gdpKpis" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div>
+            <div class="cbox lg"><canvas id="cGdp" aria-label="Regression scatter plot"></canvas></div>
+            <p class="note" style="margin-top:10px">Coral points are Istanbul, Kocaeli and Tekirdağ. Cook's distance and studentized residuals marked them as outliers.</p>
+          </div>
+          <div class="files"><p class="eyebrow">Files</p>
+            <a class="file" href="files/gdp_ols_model.R" download target="_blank" rel="noopener">R script <small>.R · 4 KB</small></a>
+            <a class="file" href="files/turkey_provinces_gdp.csv" download target="_blank" rel="noopener">Data <small>.csv · 53 provinces</small></a>
+          </div>
+        </div></div></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="block in" style="padding-top:0">
+    <p class="eyebrow">More work</p>
+    <div class="more">
+      <div class="card wide">
+        <span class="tg">SQL · MS Access</span>
+        <h3>Car dealership database</h3>
+        <p>A normalized five-table database (customers, employees, vehicles, suppliers, sales) with referential integrity, four data-entry forms and two reports. Run the queries:</p>
+        <div class="seg" data-seg="sql" style="align-self:flex-start"><button type="button" aria-pressed="true" data-v="0">In stock</button><button type="button" aria-pressed="false" data-v="1">2022 models sold</button><button type="button" aria-pressed="false" data-v="2">Big early sales</button><button type="button" aria-pressed="false" data-v="3">Monthly revenue</button></div>
+        <pre class="sql" id="sqlText"></pre>
+        <div class="tbl-wrap"><table id="sqlOut"><thead></thead><tbody></tbody></table></div>
+        <p class="note">Sample data from the course database. SQL rewritten from the saved Access queries.</p>
+      </div>
+      <div class="card">
+        <span class="tg">Power Automate · SharePoint</span>
+        <h3>Expense approval flow</h3>
+        <p>Each request gets a number and a total (quantity × unit price). Above the category threshold it needs a second approver. Try it:</p>
+        <div class="controls" style="margin:0">
+          <label class="field" for="paCat">Category<select id="paCat"><option value="4000">IT equipment · 4,000 PLN</option><option value="1000">Business trip · 1,000 PLN</option></select></label>
+          <label class="field" for="paQty">Qty<input id="paQty" type="number" min="1" value="1" style="width:70px"></label>
+          <label class="field" for="paPrice">Unit price<input id="paPrice" type="number" min="0" value="5000" style="width:100px"></label>
+        </div>
+        <div class="flow" id="paFlow"></div>
+        <p class="note" id="paNote"></p>
+      </div>
+      <div class="card">
+        <span class="tg">Excel VBA · Coursework</span>
+        <h3>Macro reporting tool</h3>
+        <p>Macros that apply advanced filters to a sales log, build a category pivot table on a new sheet and export the filtered data to a new workbook.</p>
+        <div class="big">1 click<small>from raw sales log to pivot report</small></div>
+      </div>
+      <div class="card">
+        <span class="tg">R · tidyquant</span>
+        <h3>Market data in R</h3>
+        <p>Pulled live prices for MSFT, TSLA, AAPL, NVDA and more. Built candlestick charts, log-return histograms, moving averages and a buy-and-hold P&amp;L.</p>
+        <div class="big">10<small>stocks analyzed</small></div>
+      </div>
+      <div class="card">
+        <span class="tg">Credit analysis · Team</span>
+        <h3>Bank loan case study</h3>
+        <p>Ratio analysis of a coat manufacturer against industry norms, to decide on a $3M bank loan. Strong liquidity, conservative leverage, weak profitability.</p>
+        <div class="big">2.1%<small>ROA vs an 8.4% industry norm</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block in exp" id="experience" style="padding-top:0">
+    <p class="eyebrow">Experience &amp; education</p>
+    <ul>
+      <li><h4>Accounts Payable Intern<small>Gates Corporation, Wrocław</small></h4><p>VBA automation for the AP team, invoice 3-way matching in SAP, GRNI variance analysis, month-end reconciliations.</p><time>Jun 2026 – now</time></li>
+      <li><h4>Customer Support Intern<small>Prodocument Legalization Office, Wrocław</small></h4><p>Lead generation and qualification (~90% conversion), client guidance across languages, pipeline KPIs in Bitrix24 CRM.</p><time>Sep 2025 – May 2026</time></li>
+      <li><h4>BSc Finance, Fintech<small>Wrocław University of Economics</small></h4><p>Econometrics, Statistics, Corporate Finance, Investment Analysis, Programming in R. Now: AI Algorithms, Big Data, Blockchain.</p><time>Oct 2024 – Oct 2027</time></li>
+    </ul>
+    <div class="skills">
+      <div><h5>Data &amp; automation</h5><ul><li>Excel VBA &amp; macros<small>Advanced</small></li><li>Power BI, Power Query<small>Intermediate</small></li><li>SQL, MS Access<small>Intermediate</small></li><li>R, Python<small>Intermediate</small></li></ul></div>
+      <div><h5>Finance</h5><ul><li>Financial modeling</li><li>Statement &amp; ratio analysis</li><li>Variance analysis</li><li>Budgeting, month-end close</li></ul></div>
+      <div><h5>AP &amp; ERP</h5><ul><li>SAP</li><li>3-way matching</li><li>Account reconciliation</li><li>GRNI control</li></ul></div>
+      <div><h5>Languages</h5><ul><li>Turkish<small>Native</small></li><li>English<small>Professional</small></li><li>Polish<small>Elementary</small></li></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact"><div class="in">
+  <div class="ftop"><div class="av">AG</div><h2>Let's work<br>together</h2></div>
+  <div class="fmid">
+    <button class="circle" id="copyBtn" type="button"><span>Copy email</span></button>
+    <span class="fpill" id="email">aguven1212@gmail.com</span>
+    <a class="fpill" href="https://linkedin.com/in/arda-guven-890879271" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="fpill" href="https://github.com/ARGU-12" target="_blank" rel="noopener">GitHub</a>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </div>
+  <div class="fbot">
+    <div><b>Version</b>2026 edition</div>
+    <div><b>Location</b>Wrocław, Poland</div>
+    <div><b>Built with</b>HTML, CSS, Chart.js</div>
+  </div>
+</div></footer>
+
+<div class="peek" id="peek" aria-hidden="true"><em>Open</em><b id="peekB"></b><span id="peekS"></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const root=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=v=>getComputedStyle(root).getPropertyValue(v).trim();
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt=(n,d=0)=>Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pln=n=>Math.abs(n)>=1e6?(n/1e6).toFixed(2)+"M":Math.abs(n)>=1e3?Math.round(n/1e3)+"k":String(n);
+
+/* theme: light by default, dark on request */
+try{if(localStorage.getItem("ag-theme")==="dark")root.dataset.theme="dark"}catch(e){}
+const syncThemeBtn=()=>{$("#themeBtn").textContent=root.dataset.theme==="dark"?"Light":"Dark"};syncThemeBtn();
+$("#themeBtn").addEventListener("click",()=>{if(root.dataset.theme==="dark")delete root.dataset.theme;else root.dataset.theme="dark";
+  try{localStorage.setItem("ag-theme",root.dataset.theme||"light")}catch(e){}syncThemeBtn();setTimeout(redrawOpen,60)});
+
+/* hero marquee follows scroll direction */
+(()=>{const mq=$("#mq");let x=0,dir=-1,last=scrollY;
+  addEventListener("scroll",()=>{if(scrollY!==last)dir=scrollY>last?-1:1;last=scrollY},{passive:true});
+  if(reduce)return;(function f(){const w=mq.scrollWidth/2;x+=dir*0.8;if(x<=-w)x+=w;if(x>0)x-=w;mq.style.transform=`translateX(${x}px)`;requestAnimationFrame(f)})();})();
+
+/* statement word reveal */
+(()=>{const s=$("#statement");if(reduce||!("IntersectionObserver"in window))return;
+  s.innerHTML=s.textContent.split(" ").map((w,i)=>`<span class="w" style="transition-delay:${i*18}ms">${w}</span>`).join(" ");
+  if(s.getBoundingClientRect().top<innerHeight){requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("on")));return}
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){s.classList.add("on");o.disconnect()}},{threshold:.2}).observe(s);})();
+
+/* count-up, final values are already in the HTML */
+(()=>{if(reduce||!("IntersectionObserver"in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.to,suf=el.dataset.suf||"",t0=performance.now();
+    (function f(t){const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+  $$("[data-to]").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)io.observe(el)});})();
+
+/* magnetic circles */
+$$(".circle").forEach(c=>{if(reduce)return;
+  c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.25}px)`});
+  c.addEventListener("pointerleave",()=>c.style.transform="")});
+
+/* cursor preview on closed rows */
+(()=>{const p=$("#peek");let tx=0,ty=0,cx=0,cy=0,run=false;
+  $$(".item").forEach(it=>{const row=it.querySelector(".row");
+    row.addEventListener("pointerenter",()=>{if(it.classList.contains("open"))return;$("#peekB").textContent=it.dataset.peek;$("#peekS").textContent=it.dataset.peeksub;p.classList.add("on")});
+    row.addEventListener("pointerleave",()=>p.classList.remove("on"));row.addEventListener("click",()=>p.classList.remove("on"))});
+  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;if(!run){run=true;cx=tx;cy=ty;(function loop(){cx+=(tx-cx)*.15;cy+=(ty-cy)*.15;p.style.left=cx+"px";p.style.top=cy+"px";requestAnimationFrame(loop)})()}},{passive:true});})();
+
+/* chart helpers */
+const charts={};
+function base(){if(!window.Chart)return false;const d=Chart.defaults;d.font.family="Inter Tight, Helvetica Neue, Arial, sans-serif";d.font.size=12.5;d.color=css("--muted");d.borderColor=css("--rule");
+  Object.assign(d.plugins.tooltip,{backgroundColor:css("--ink"),titleColor:css("--bg"),bodyColor:css("--bg"),padding:10,cornerRadius:8});return true}
+function mk(id,cfg){if(!base())return;if(charts[id])charts[id].destroy();cfg.options=Object.assign({maintainAspectRatio:false,animation:{duration:reduce?0:800,easing:"easeOutQuart"}},cfg.options||{});charts[id]=new Chart(document.getElementById(id),cfg)}
+const C=()=>({accent:css("--accent"),coral:css("--coral"),sun:css("--sun"),mint:css("--mint"),ink:css("--ink"),muted:css("--muted"),rule:css("--rule"),soft:css("--soft"),surface:css("--surface")});
+function alpha(c,a){const m=/^#([0-9a-f]{6})$/i.exec(c);if(!m)return c;const n=parseInt(m[1],16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
+function seg(name,cb){const g=$(`[data-seg="${name}"]`);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.dataset.v)});return()=>g.querySelector('[aria-pressed="true"]').dataset.v}
+const leg={labels:{boxWidth:10,boxHeight:10,usePointStyle:true}};
+
+/* 1. AP reconciliation demo (made-up data) */
+const REC=[["INV-1041","Northwind Parts",12480,12480,true],["INV-1042","Northwind Parts",3150,3150,false],["INV-1043","Baltic Logistics",8900,8090,false],["INV-1044","Baltic Logistics",2275.5,null,false],["INV-1044","Baltic Logistics",2275.5,null,false],["INV-1045","Odra Metals",15600,15600,true],["INV-1046","Odra Metals",4320,4320,false],["INV-1047","Silesia Packaging",1980,1980,true],["INV-1048","Silesia Packaging",6410,6410,true],["INV-1049","Karkonosze Tools",990,990,false]];
+function recRender(){$("#recTbl tbody").innerHTML=REC.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${fmt(r[2],2)}</td><td class="r">${r[3]==null?"—":fmt(r[3],2)}</td><td>${r[3]==null?"—":r[4]?"Yes":"No"}</td><td><span class="badge">Not checked</span></td></tr>`).join("")}
+function recCheck(){const seen={};return REC.map(r=>{const key=r[0]+"|"+r[2];if(seen[key])return["dup","Duplicate on statement"];seen[key]=1;
+  if(r[3]==null)return["bad","Missing in ledger"];if(Math.abs(r[2]-r[3])>.005)return["bad","Differs by "+fmt(r[2]-r[3],2)];return r[4]?["ok","Matched, paid"]:["open","Matched, unpaid"]})}
+const CLS={ok:"b-ok",open:"b-open",bad:"b-bad",dup:"b-dup"};
+recRender();
+$("#recRun").addEventListener("click",()=>{const res=recCheck();recRender();const rows=$$("#recTbl tbody tr"),t0=performance.now();$("#recRun").disabled=true;
+  res.forEach((r,i)=>setTimeout(()=>{rows[i].lastElementChild.innerHTML=`<span class="badge ${CLS[r[0]]}">${r[1]}</span>`;rows[i].classList.add("flash");setTimeout(()=>rows[i].classList.remove("flash"),450);
+    if(i===res.length-1){const n=k=>res.filter(x=>x[0]===k).length;$("#recRun").disabled=false;
+      $("#recSum").innerHTML=`<span class="badge b-ok">${n("ok")} matched, paid</span><span class="badge b-open">${n("open")} open</span><span class="badge b-bad">${n("bad")} to investigate</span><span class="badge b-dup">${n("dup")} duplicate</span><span class="timer">${res.length} lines checked in ${((performance.now()-t0)/1000).toFixed(1)} s</span>`}},reduce?0:i*130))});
+$("#recReset").addEventListener("click",()=>{recRender();$("#recSum").innerHTML='<span class="note">Reset. Press <b>Run reconciliation</b> to check every line again.</span>'});
+const VBA=[[60,5],[7,2],[490,140]],vbaV=seg("vba",()=>drawVba());
+function drawVba(){const d=VBA[+vbaV()],c=C();mk("cVba",{type:"bar",data:{labels:["Manual","With my VBA tool"],datasets:[{data:d,backgroundColor:[c.rule,c.accent],borderRadius:8,barThickness:40}]},
+  options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.raw+" min"}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>v+" min"}},y:{grid:{display:false},ticks:{color:c.ink,font:{size:13}}}}}})}
+
+/* 2. sales dashboard: [date, rep/region, product, units, cost, revenue] */
+const TX=[["2025-01-05",1,1,45,94500,136800],["2025-01-08",2,2,30,27000,45000],["2025-01-12",3,1,60,126000,176640],["2025-01-19",4,3,80,40000,72000],["2025-02-03",1,3,55,27500,47025],["2025-02-11",2,1,25,52500,72000],["2025-02-14",3,2,40,36000,60000],["2025-02-22",4,1,70,147000,212800],["2025-03-01",1,2,35,31500,52500],["2025-03-09",2,3,90,45000,78570],["2025-03-15",3,3,50,25000,45000],["2025-03-28",4,2,20,18000,28500],["2025-04-02",1,1,50,105000,147200],["2025-04-10",2,2,35,31500,52500],["2025-04-17",3,3,65,32500,55575],["2025-04-25",4,1,40,84000,128000],["2025-05-06",1,3,75,37500,67500],["2025-05-13",2,1,30,63000,91200],["2025-05-20",3,2,45,40500,60750],["2025-05-27",4,3,85,42500,76500],["2025-06-03",1,2,40,36000,57000],["2025-06-11",2,3,60,30000,54000],["2025-06-18",3,1,55,115500,161920],["2025-06-26",4,2,30,27000,45000],["2025-07-04",1,1,65,136500,208000],["2025-07-10",2,2,40,36000,57000],["2025-07-17",3,3,70,35000,63000],["2025-07-24",4,1,55,115500,158400],["2025-08-05",1,3,45,22500,40500],["2025-08-12",2,1,35,73500,106400],["2025-08-19",3,2,50,45000,75000],["2025-08-26",4,3,80,40000,66240],["2025-09-02",1,2,55,49500,78375],["2025-09-09",2,3,70,35000,63000],["2025-09-16",3,1,45,94500,144000],["2025-09-23",4,2,35,31500,49875],["2025-10-01",1,1,70,147000,224000],["2025-10-08",2,2,45,40500,62100],["2025-10-15",3,3,60,30000,54000],["2025-10-22",4,1,50,105000,152000],["2025-11-03",1,3,40,20000,36000],["2025-11-10",2,1,55,115500,158400],["2025-11-17",3,2,35,31500,49875],["2025-11-24",4,3,75,37500,67500],["2025-12-02",1,2,60,54000,85500],["2025-12-09",2,3,80,40000,72000],["2025-12-16",3,1,65,136500,191360],["2025-12-23",4,2,45,40500,67500]];
+const REPS={1:["Anna Kowalska",600000],2:["Piotr Nowak",550000],3:["Maria Wiśniewska",700000],4:["Tomasz Zając",650000]};
+const REG={0:"All regions",1:"North",2:"South",3:"East",4:"West"},CAT=["Laptops","Printers","Monitors"];
+let region=0;
+$("#regionChips").innerHTML=Object.entries(REG).map(([k,v])=>`<button class="chip" type="button" data-r="${k}" aria-pressed="${k==="0"}">${v}</button>`).join("");
+$("#regionChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;region=+b.dataset.r;$$("#regionChips button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawSales()});
+function drawSales(){const rows=TX.filter(t=>!region||t[1]===region),c=C(),sum=i=>rows.reduce((s,t)=>s+t[i],0),rev=sum(5),cost=sum(4);
+  $("#salesKpis").innerHTML=[["Revenue",pln(rev)+" PLN"],["Gross profit",pln(rev-cost)+" PLN"],["Margin",(100*(rev-cost)/rev).toFixed(1)+"%"],["Units sold",fmt(sum(3))],["Avg deal",pln(Math.round(rev/rows.length))+" PLN"]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+  const m=Array(12).fill(0),gp=Array(12).fill(0);rows.forEach(t=>{const i=+t[0].slice(5,7)-1;m[i]+=t[5];gp[i]+=t[5]-t[4]});
+  mk("cMonth",{type:"bar",data:{labels:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],datasets:[{type:"line",label:"Gross profit",data:gp,borderColor:c.coral,backgroundColor:c.coral,pointRadius:2.5,tension:.35,borderWidth:2},{label:"Revenue",data:m,backgroundColor:c.accent,borderRadius:5}]},
+    options:{plugins:{legend:leg,tooltip:{callbacks:{label:x=>x.dataset.label+": "+fmt(x.raw)+" PLN"}}},scales:{y:{ticks:{callback:v=>pln(v)}},x:{grid:{display:false}}}}});
+  const cat=[0,0,0];rows.forEach(t=>cat[t[2]-1]+=t[5]);
+  mk("cCat",{type:"doughnut",data:{labels:CAT,datasets:[{data:cat,backgroundColor:[c.accent,c.sun,c.mint],borderColor:c.soft,borderWidth:3}]},
+    options:{cutout:"62%",plugins:{legend:{position:"right",...leg},tooltip:{callbacks:{label:x=>x.label+": "+fmt(x.raw)+" PLN ("+(100*x.raw/rev).toFixed(1)+"%)"}}}}});
+  const ids=region?[region]:[1,2,3,4],rr=ids.map(i=>TX.filter(t=>t[1]===i).reduce((s,t)=>s+t[5],0));
+  mk("cRep",{type:"bar",data:{labels:ids.map(i=>REPS[i][0]+" · "+REG[i]),datasets:[{label:"Revenue",data:rr,backgroundColor:c.accent,borderRadius:5,maxBarThickness:18},{label:"Annual target",data:ids.map(i=>REPS[i][1]),backgroundColor:c.rule,borderRadius:5,maxBarThickness:18}]},
+    options:{indexAxis:"y",plugins:{legend:leg,tooltip:{callbacks:{label:x=>x.dataset.label+": "+fmt(x.raw)+" PLN"}}},scales:{x:{ticks:{callback:v=>pln(v)}},y:{grid:{display:false},ticks:{color:c.ink}}}}});}
+
+/* 3. bank ranking: bank, country, ROE, NIM, NII, CIR, NPL, CET1, NSFR, score1, rank1, score2, rank2 */
+const BANKS=[["OTP Bank","Hungary",26,3.92,1.8,43,3.5,17,140,.7893,1,.6546,1],["Bank Pekao","Poland",21,4.13,1,38.5,3.5,17.5,160,.7887,2,.5183,3],["PKO Bank Polski","Poland",16.8,4.12,1,38,3.8,17.9,150,.7382,3,.5007,5],["UniCredit","Italy",17.6,2.6,.9,40,2.7,17.6,140,.6926,4,.4546,9],["Intesa Sanpaolo","Italy",17,2.3,1.2,43,2.6,13.6,155,.6699,5,.5145,4],["Nordea","Finland",16.8,1.8,.6,41,.9,15.7,150,.6541,6,.4593,8],["KBC Group","Belgium",16,2.1,1,47,1.8,15,140,.6152,7,.4935,6],["DNB","Norway",18,1.8,.5,36,.9,18.5,125,.5919,8,.453,10],["Danske Bank","Denmark",13,2,.5,48,1.5,18.4,140,.5919,9,.4046,11],["CaixaBank","Spain",16,3.1,.5,41,2.7,12.4,165,.5586,10,.3796,16],["Erste Group","Austria",16,2.9,.9,52,2.3,14.6,140,.5431,11,.4604,7],["Barclays","United Kingdom",10.6,3,1,63,1.1,13.8,137,.5285,12,.5519,2],["Banco Santander","Spain",14.9,3,.8,44,3,12.3,150,.4909,13,.4034,12],["BBVA","Spain",17,4,.6,43,3.4,12.7,135,.4283,14,.4026,14],["Lloyds Banking Group","United Kingdom",13.2,2.9,.4,52,1.5,14.1,135,.4137,15,.4031,13],["Commerzbank","Germany",7.5,1.9,.5,61,1,14.8,135,.3624,16,.4004,15],["ING Group","Netherlands",13,1.6,.4,54,1.6,14.7,131,.2819,17,.3377,19],["BNP Paribas","France",10,1.5,.5,61,1.4,13.2,120,.1821,18,.3456,18],["Deutsche Bank","Germany",7.4,1.4,.7,74,1.4,13.7,120,.177,19,.3618,17],["Credit Agricole","France",10.5,1.3,.4,60,2.5,11.6,115,.0611,20,.2136,20],["Societe Generale","France",5,1.2,.4,71,3,13.2,115,.0222,21,.1307,21]];
+let bankSort={k:"rank",dir:"asc"};
+const bankM=seg("bank",()=>{drawBanks();bankTable()});
+[...new Set(BANKS.map(b=>b[1]))].sort().forEach(c=>$("#bankCountry").insertAdjacentHTML("beforeend",`<option>${c}</option>`));
+$("#bankCountry").addEventListener("change",()=>{drawBanks();bankTable()});$("#bankSearch").addEventListener("input",bankTable);
+$$("#bankTbl th.sort").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;bankSort={k,dir:bankSort.k===k&&bankSort.dir==="asc"?"desc":"asc"};bankTable()}));
+function bankRows(){const m2=bankM()==="m2";return BANKS.map(b=>({bank:b[0],country:b[1],nim:b[3],cir:b[5],npl:b[6],cet1:b[7],nsfr:b[8],score:m2?b[11]:b[9],rank:m2?b[12]:b[10],shift:m2?b[10]-b[12]:b[12]-b[10]}))}
+function bankTable(){const cf=$("#bankCountry").value,q=$("#bankSearch").value.trim().toLowerCase(),{k,dir}=bankSort;
+  const rows=bankRows().filter(r=>(!cf||r.country===cf)&&(!q||r.bank.toLowerCase().includes(q))).sort((a,b)=>(typeof a[k]==="string"?a[k].localeCompare(b[k]):a[k]-b[k])*(dir==="asc"?1:-1));
+  $$("#bankTbl th.sort").forEach(th=>th.dataset.dir=th.dataset.k===k?dir:"");
+  $("#bankTbl tbody").innerHTML=rows.length?rows.map(r=>`<tr><td class="r">${r.rank}</td><td>${r.bank}</td><td>${r.country}</td><td class="r"><b>${r.score.toFixed(3)}</b></td><td class="r">${r.nim.toFixed(2)}</td><td class="r">${r.cir}</td><td class="r">${r.npl}</td><td class="r">${r.cet1}</td><td class="r">${r.nsfr}</td><td class="r" style="color:${r.shift>0?css("--mint"):r.shift<0?css("--coral"):css("--muted")}">${r.shift>0?"▲ "+r.shift:r.shift<0?"▼ "+(-r.shift):"same"}</td></tr>`).join(""):`<tr><td colspan="10">No bank matches this filter.</td></tr>`}
+function drawBanks(){const c=C(),cf=$("#bankCountry").value,rows=bankRows().sort((a,b)=>b.score-a.score);
+  mk("cBank",{type:"bar",data:{labels:rows.map(r=>r.bank),datasets:[{data:rows.map(r=>r.score),borderRadius:4,maxBarThickness:14,
+    backgroundColor:rows.map((r,i)=>cf?(r.country===cf?c.accent:alpha(c.muted,.22)):(i<3?c.accent:i>=18?c.coral:alpha(c.accent,.32)))}]},
+    options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{title:x=>x[0].label+" · "+rows[x[0].dataIndex].country,label:x=>"Score "+x.raw.toFixed(3)+", rank "+rows[x.dataIndex].rank}}},
+      scales:{x:{min:0,max:.8,ticks:{stepSize:.2}},y:{grid:{display:false},ticks:{color:c.ink,autoSkip:false,font:{size:11.5}}}}}})}
+
+/* 4. BoomBit */
+const BOOMN={sc:"In 2021–2022 revenue grew faster than costs. By 2024 the lines crossed: revenue −8.46%, costs +13.86%.",roe:"ROE fell to a five-year low of 5.55% in 2024 as costs kept rising on falling revenue.",
+  liq:"The current ratio fell from 2.15× to 1.23× and the cash ratio from 1.05× to 0.38×. PlayWay's current ratio was 18.66× in 2024.",div:"BoomBit's payout is stop-start (85% in 2022, 0% in 2024). PlayWay pays out steadily, which attracts long-term investors."};
+const boomV=seg("boom",()=>drawBoom());
+function drawBoom(){const v=boomV(),c=C(),Y=["2020","2021","2022","2023","2024"];$("#boomNote").textContent=BOOMN[v];
+  const ln=(l,d,col)=>({label:l,data:d,borderColor:col,backgroundColor:col,borderWidth:2.5,pointRadius:4,pointHoverRadius:6,tension:.3});
+  const pct={y:{ticks:{callback:x=>x+"%"}},x:{grid:{display:false}}},tip=s=>({callbacks:{label:x=>x.dataset.label+": "+x.raw+s}});
+  if(v==="sc")mk("cBoom",{type:"line",data:{labels:Y.slice(1),datasets:[ln("Revenue growth",[70.42,23.03,-16.5,-8.46],c.accent),ln("Cost growth",[8.65,21.1,-0.3,13.86],c.coral)]},options:{plugins:{legend:leg,tooltip:tip("%")},scales:pct}});
+  if(v==="roe")mk("cBoom",{type:"bar",data:{labels:Y,datasets:[{label:"BoomBit ROE",data:[21.83,22.47,12.55,12.96,5.55],backgroundColor:[c.rule,c.rule,c.rule,c.rule,c.coral],borderRadius:6,maxBarThickness:52}]},options:{plugins:{legend:{display:false},tooltip:tip("%")},scales:pct}});
+  if(v==="liq")mk("cBoom",{type:"line",data:{labels:Y,datasets:[ln("Current ratio",[2.15,1.91,1.4,1.17,1.23],c.accent),ln("Cash ratio",[1.05,.89,.7,.52,.38],c.coral)]},options:{plugins:{legend:leg,tooltip:tip("×")},scales:{y:{beginAtZero:true,ticks:{callback:x=>x+"×"}},x:{grid:{display:false}}}}});
+  if(v==="div")mk("cBoom",{type:"bar",data:{labels:Y,datasets:[{label:"BoomBit payout",data:[0,23,85.4,14.3,0],backgroundColor:c.coral,borderRadius:5},{label:"PlayWay payout",data:[27.2,56.5,92.5,101.3,69.7],backgroundColor:c.accent,borderRadius:5}]},options:{plugins:{legend:leg,tooltip:tip("%")},scales:pct}});}
+
+/* 5. GDP regression, OLS solved here */
+const PROV=[["Adana",36811,166,14.2],["Adiyaman",22849,89.7,11.9],["Agri",16547,19.7,7.4],["Amasya",35618,188.6,14.8],["Ankara",71674,296.8,24.1],["Antalya",60623,236.3,17.1],["Aydin",37733,179.1,15.2],["Bolu",54153,196.2,15.5],["Burdur",42312,216.4,15.4],["Bursa",58845,185.3,15.5],["Canakkale",53232,182.5,17.3],["Cankiri",37461,122.5,12.3],["Corum",31331,167.3,11.8],["Elazig",32192,134.2,14.8],["Erzurum",29852,86.4,12.6],["Gumushane",28765,70.4,13.9],["Hatay",31788,148.1,11.9],["Isparta",41215,200.1,16.8],["Istanbul",86651,211.8,19.6],["Kars",25865,45.8,10.4],["Kastamonu",38742,174.5,12],["Kayseri",45176,187.8,14.7],["Kirklareli",46964,170,14.3],["Kirsehir",39546,169.3,14.4],["Kocaeli",81228,210.5,15.8],["Konya",38268,185.1,14.2],["Kutahya",36437,186.8,13.5],["Malatya",28607,128.7,14],["Manisa",39169,160.2,12.2],["Mardin",24160,70.2,8.8],["Mersin",42461,169.3,14.6],["Mugla",54832,211.7,18.3],["Mus",17439,39.9,8.2],["Nevsehir",38706,185.5,13.5],["Nigde",31908,148.8,12.7],["Ordu",29469,143.1,13.3],["Osmaniye",30198,150.9,12.7],["Rize",39833,156,15.9],["Sakarya",42945,174.1,14.2],["Samsun",35575,165,15.5],["Sanliurfa",17465,58.6,7.8],["Siirt",19799,55.1,9.2],["Sinop",35105,161.2,13.5],["Sivas",35058,151.9,13.3],["Tekirdag",63070,185.2,14.5],["Tokat",29241,148.7,12.8],["Trabzon",36270,150.2,16.1],["Tunceli",38763,111.7,20.2],["Usak",45620,178.2,13.1],["Van",18708,35.4,8.2],["Yalova",52100,175.5,17.6],["Yozgat",30925,149.6,11.5],["Zonguldak",36605,165.7,13.8]];
+const OUT=new Set(["Istanbul","Kocaeli","Tekirdag"]);
+function ols(rows){const n=rows.length,X=rows.map(r=>[1,r[2],r[3]]),y=rows.map(r=>r[1]),A=[[0,0,0],[0,0,0],[0,0,0]],b=[0,0,0];
+  X.forEach((x,i)=>{for(let j=0;j<3;j++){b[j]+=x[j]*y[i];for(let k=0;k<3;k++)A[j][k]+=x[j]*x[k]}});
+  for(let i=0;i<3;i++)for(let r=0;r<3;r++)if(r!==i){const f=A[r][i]/A[i][i];for(let k=0;k<3;k++)A[r][k]-=f*A[i][k];b[r]-=f*b[i]}
+  const beta=b.map((v,i)=>v/A[i][i]),fit=X.map(x=>beta[0]+x[1]*beta[1]+x[2]*beta[2]),my=y.reduce((s,v)=>s+v,0)/n,sst=y.reduce((s,v)=>s+(v-my)**2,0),sse=y.reduce((s,v,i)=>s+(v-fit[i])**2,0),r2=1-sse/sst;
+  return{beta,fit,r2,adj:1-(1-r2)*(n-1)/(n-3),n}}
+const gdpV=seg("gdpView",()=>drawGdp());
+$("#gdpOut").addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));b.textContent=b.getAttribute("aria-pressed")==="true"?"Put outliers back":"Remove 3 outliers";drawGdp()});
+function drawGdp(){const drop=$("#gdpOut").getAttribute("aria-pressed")==="true",rows=PROV.filter(r=>!drop||!OUT.has(r[0])),m=ols(rows),c=C(),fit=gdpV()==="fit";
+  $("#gdpKpis").innerHTML=[["R²",m.r2.toFixed(3)],["Adjusted R²",m.adj.toFixed(3)],["Education effect",(m.beta[1]>=0?"+":"")+m.beta[1].toFixed(2)+" TL"],["Vehicles effect",(m.beta[2]>=0?"+":"")+fmt(m.beta[2],0)+" TL"],["Provinces",m.n]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+  $("#gdpStat").textContent=drop?"Without the 3 outliers the model explains 81% of the variation in GDP per capita.":"With all 53 provinces R² is only 0.68 and the residuals fail the normality test.";
+  const pts=rows.map((r,i)=>({x:fit?m.fit[i]:r[2],y:r[1],name:r[0]})),ds=[{data:pts,backgroundColor:pts.map(p=>OUT.has(p.name)?c.coral:alpha(c.accent,.7)),pointRadius:pts.map(p=>OUT.has(p.name)?7:5),pointHoverRadius:8}];
+  if(fit){const v=pts.flatMap(p=>[p.x,p.y]),lo=Math.min(...v),hi=Math.max(...v);ds.push({type:"line",data:[{x:lo,y:lo},{x:hi,y:hi}],borderColor:c.muted,borderDash:[6,5],borderWidth:1.5,pointRadius:0})}
+  else{const xs=rows.map(r=>r[2]),a=Math.min(...xs),z=Math.max(...xs),mv=rows.reduce((s,r)=>s+r[3],0)/rows.length,f=x=>m.beta[0]+m.beta[1]*x+m.beta[2]*mv;ds.push({type:"line",data:[{x:a,y:f(a)},{x:z,y:f(z)}],borderColor:c.ink,borderWidth:2,pointRadius:0})}
+  mk("cGdp",{type:"scatter",data:{datasets:ds},options:{plugins:{legend:{display:false},tooltip:{filter:x=>x.datasetIndex===0,callbacks:{label:x=>`${x.raw.name}: ${fmt(x.raw.y)} TL`+(fit?` (model: ${fmt(Math.round(x.raw.x))})`:`, education ${x.raw.x}`)}}},
+    scales:{x:{title:{display:true,text:fit?"Model prediction (TL)":"Education indicator"},ticks:{callback:v=>fit?pln(v):v}},y:{title:{display:true,text:"Actual GDP per capita (TL)"},ticks:{callback:v=>pln(v)}}}}})}
+
+/* SQL playground over the course database's sample rows */
+const DB={veh:[[1,"Toyota","Corolla",2022,25000,"In Stock"],[2,"Honda","Civic",2021,23000,"Sold Out"],[3,"Ford","F-150",2023,45000,"In Stock"],[4,"Tesla","Model 3",2024,55000,"In Stock"],[5,"BMW","X5",2022,60000,"Sold Out"]],
+  cust:{101:"John Doe",102:"Jane Smith",103:"Alex Johnson",104:"Lisa Brown",105:"Tom Harris"},
+  sales:[[201,1,101,"2025-01-10",25000],[202,2,102,"2025-01-12",23000],[203,5,104,"2025-01-15",60000],[204,4,103,"2025-01-17",55000],[205,3,105,"2025-01-18",44000],[206,3,102,"2025-02-01",50000],[207,5,104,"2025-02-12",35000]]};
+const V=id=>DB.veh.find(v=>v[0]===id),gbp=n=>"£"+fmt(n);
+const Q=[{sql:"SELECT Brand, Model, [Year], Price\nFROM Vehicles\nWHERE StockStatus = 'In Stock';",cols:["Brand","Model","Year","Price"],run:()=>DB.veh.filter(v=>v[5]==="In Stock").map(v=>[v[1],v[2],v[3],gbp(v[4])])},
+ {sql:"SELECT v.Brand, v.Model, s.SaleDate, s.SalePrice\nFROM Sales AS s\nINNER JOIN Vehicles AS v ON s.VehicleID = v.VehicleID\nWHERE v.[Year] = 2022;",cols:["Brand","Model","Sale date","Sale price"],run:()=>DB.sales.filter(s=>V(s[1])[3]===2022).map(s=>[V(s[1])[1],V(s[1])[2],s[3],gbp(s[4])])},
+ {sql:"SELECT c.Name, v.Brand, v.Model, s.SaleDate, s.SalePrice\nFROM (Sales AS s\nINNER JOIN Vehicles AS v ON s.VehicleID = v.VehicleID)\nINNER JOIN Customers AS c ON s.CustomerID = c.CustomerID\nWHERE s.SaleDate < #2025-01-18# AND s.SalePrice > 30000;",cols:["Customer","Brand","Model","Sale date","Sale price"],run:()=>DB.sales.filter(s=>s[3]<"2025-01-18"&&s[4]>30000).map(s=>[DB.cust[s[2]],V(s[1])[1],V(s[1])[2],s[3],gbp(s[4])])},
+ {sql:"SELECT Format(SaleDate, 'yyyy-mm') AS SaleMonth,\n       COUNT(*) AS Deals, SUM(SalePrice) AS Revenue\nFROM Sales\nWHERE SaleDate BETWEEN #2025-01-01# AND #2025-02-28#\nGROUP BY Format(SaleDate, 'yyyy-mm');",cols:["Month","Deals","Revenue"],run:()=>{const g={};DB.sales.forEach(s=>{const k=s[3].slice(0,7);g[k]=g[k]||[0,0];g[k][0]++;g[k][1]+=s[4]});return Object.entries(g).map(([k,v])=>[k,v[0],gbp(v[1])])}}];
+const sqlV=seg("sql",()=>runSql());
+function runSql(){const q=Q[+sqlV()];$("#sqlText").innerHTML=q.sql.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\b(SELECT|FROM|WHERE|INNER JOIN|ON|AND|AS|GROUP BY|COUNT|SUM|BETWEEN|Format)\b/g,'<span class="k">$1</span>');
+  $("#sqlOut thead").innerHTML="<tr>"+q.cols.map(c=>`<th>${c}</th>`).join("")+"</tr>";$("#sqlOut tbody").innerHTML=q.run().map(r=>"<tr>"+r.map(v=>`<td>${v}</td>`).join("")+"</tr>").join("")}
+runSql();
+
+/* Power Automate approval logic */
+function runFlow(){const th=+$("#paCat").value,tot=Math.max(0,+$("#paQty").value||0)*Math.max(0,+$("#paPrice").value||0),two=tot>th;
+  const st=[["Submitted","done"],["Total "+fmt(tot)+" PLN","done"],["First approval","on"],["Second approval",two?"on":"skip"],["Approved","done"]];
+  $("#paFlow").innerHTML=st.map((s,i)=>`<span class="node ${s[1]}">${s[0]}</span>`+(i<st.length-1?'<span class="arrow">→</span>':"")).join("");
+  $("#paNote").textContent=two?`${fmt(tot)} PLN is above the ${fmt(th)} PLN threshold, so two approvers must sign off. If either one rejects, the request is rejected.`:`${fmt(tot)} PLN is not above the ${fmt(th)} PLN threshold, so one approval is enough.`}
+["#paCat","#paQty","#paPrice"].forEach(s=>$(s).addEventListener("input",runFlow));runFlow();
+
+/* accordion */
+const drawers={ap:drawVba,sales:drawSales,banks:()=>{drawBanks();bankTable()},boombit:drawBoom,gdp:drawGdp};
+bankTable();
+$$(".item .row").forEach(row=>row.addEventListener("click",()=>{const it=row.closest(".item"),open=!it.classList.contains("open");it.classList.toggle("open",open);row.setAttribute("aria-expanded",String(open));if(open)drawers[it.id]()}));
+function redrawOpen(){$$(".item.open").forEach(it=>drawers[it.id]())}
+function fromHash(){const it=document.getElementById(location.hash.slice(1));if(it&&it.classList.contains("item")&&!it.classList.contains("open"))it.querySelector(".row").click()}
+addEventListener("hashchange",fromHash);
+if(window.Chart){redrawOpen();fromHash()}else addEventListener("load",()=>{redrawOpen();fromHash()});
+
+/* copy email */
+$("#copyBtn").addEventListener("click",()=>{const out=$("#copied"),fb=()=>{const r=document.createRange();r.selectNodeContents($("#email"));const s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent="Email selected, press Ctrl+C to copy"};
+  try{navigator.clipboard.writeText("aguven1212@gmail.com").then(()=>{out.textContent="Email copied"},fb)}catch(_){fb()}});
+</script>
+</body>
+</html>

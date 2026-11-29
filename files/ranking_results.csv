@@ -1,0 +1,22 @@
+"bank","country","TOPSIS_method1","rank_method1","TOPSIS_manual","rank_manual"
+"OTP Bank","Hungary",0.7893,1,0.6546,1
+"Bank Pekao","Poland",0.7887,2,0.5183,3
+"PKO Bank Polski","Poland",0.7382,3,0.5007,5
+"UniCredit","Italy",0.6926,4,0.4546,9
+"Intesa Sanpaolo","Italy",0.6699,5,0.5145,4
+"Nordea","Finland",0.6541,6,0.4593,8
+"KBC Group","Belgium",0.6152,7,0.4935,6
+"DNB","Norway",0.5919,8,0.453,10
+"Danske Bank","Denmark",0.5919,9,0.4046,11
+"CaixaBank","Spain",0.5586,10,0.3796,16
+"Erste Group","Austria",0.5431,11,0.4604,7
+"Barclays","United Kingdom",0.5285,12,0.5519,2
+"Banco Santander","Spain",0.4909,13,0.4034,12
+"BBVA","Spain",0.4283,14,0.4026,14
+"Lloyds Banking Group","United Kingdom",0.4137,15,0.4031,13
+"Commerzbank","Germany",0.3624,16,0.4004,15
+"ING Group","Netherlands",0.2819,17,0.3377,19
+"BNP Paribas","France",0.1821,18,0.3456,18
+"Deutsche Bank","Germany",0.177,19,0.3618,17
+"Credit Agricole","France",0.0611,20,0.2136,20
+"Societe Generale","France",0.0222,21,0.1307,21
