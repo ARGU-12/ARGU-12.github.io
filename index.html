@@ -368,7 +368,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         <button class="row" aria-expanded="false" aria-controls="gr-p"><h3>Open GR checker</h3><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="gr-p"><div><div class="case">
           <div class="case-top">
-            <p class="lead">Before an invoice could be processed, someone had to copy its number from the invoice processing platform, look up the purchase order in SAP for an open goods receipt, open another screen for quantities, then check a separate Excel file. I combined all three sources into one daily sheet that shows, for every invoice, whether there is an open goods receipt and everything needed to process it.</p>
+            <p class="lead">Checking one invoice meant the processing platform, two SAP screens and a separate Excel file. I combined all three into one daily sheet that shows which invoices have an open goods receipt, with everything needed to post them.</p>
             <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Sources</dt><dd>Invoices from the invoice processing platform, SAP goods-receipt data, a company-wide Excel dataset</dd><dt>Tools</dt><dd>Excel VBA, SAP</dd><dt>Upkeep</dt><dd>I refresh and clean the source data weekly as its structure changes</dd></dl>
           </div>
           <div class="kpis">
@@ -401,7 +401,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         <button class="row" aria-expanded="false" aria-controls="agent-p"><h3>Invoice AI agent</h3><span class="tag"><span class="kind pro">Professional</span>AI agent · Excel · Gates</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="agent-p"><div><div class="case">
           <div class="case-top">
-            <p class="lead">My latest step at Gates. You give the agent an invoice number. It fills the rows needed for an Excel template that can be imported straight into the system, and at the same time checks that the data is correct against the other sources. The person processing the invoice only reviews what the agent flags.</p>
+            <p class="lead">You give the agent an invoice number. It fills an import-ready Excel template and cross-checks the data against the other sources, so a person only reviews what it flags.</p>
             <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Input</dt><dd>One invoice number</dd><dt>Output</dt><dd>Filled rows in an importable Excel template</dd><dt>Checks</dt><dd>Cross-checks the data against the other sources and flags mismatches</dd></dl>
           </div>
           <div class="kpis">
@@ -427,11 +427,6 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
             <div class="demo-head"><h4>Minutes per invoice at Gates</h4></div>
             <div class="cbox sm"><canvas id="cGates" aria-label="Minutes per invoice: by hand about 7, with the open GR checker 2 to 3, with the AI agent about 2"></canvas></div>
           </div>
-          <ol class="steps">
-            <li><b>Look up</b>The agent finds the invoice, its PO and the goods receipt from the invoice number.</li>
-            <li><b>Fill</b>It writes each invoice line into the import template with the fields the system expects.</li>
-            <li><b>Check</b>Prices and quantities are compared with the PO and the goods receipt, and anything that does not match is flagged for a person.</li>
-          </ol>
         </div></div></div>
       </article>
 
@@ -439,7 +434,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         <button class="row" aria-expanded="false" aria-controls="mail-p"><h3>Vendor email agent</h3><span class="tag"><span class="kind pro">Professional</span>AI agent · Email · Excel</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="mail-p"><div><div class="case">
           <div class="case-top">
-            <p class="lead">Every week vendors email to ask for the payment reference of an invoice. Answering meant opening a shared Excel file and checking every detail by hand. Now an AI agent reads those emails each morning, finds the matching payment in the shared file, and gives me a proposed reply with its reference. Nothing is sent until I approve it.</p>
+            <p class="lead">Vendors email every week asking for payment references, and each answer meant a manual search in a shared Excel file. Now an agent reads those emails each morning and drafts replies with the reference. Nothing is sent until I approve it.</p>
             <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Runs</dt><dd>Every morning, on the recurring vendor emails</dd><dt>Source</dt><dd>The team's shared payments Excel file</dd><dt>Control</dt><dd>Human in the loop: I approve each reply before it goes out</dd></dl>
           </div>
           <div class="kpis">
@@ -460,11 +455,6 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
             <div class="props" id="mlProps"></div>
             <div class="summary" id="mlSum"><span class="note">Press <b>Run morning check</b>. The agent drafts a reply for each email and waits for you.</span></div>
           </div>
-          <ol class="steps">
-            <li><b>Read</b>Each morning the agent picks out the vendor emails that ask for a payment reference.</li>
-            <li><b>Match</b>It looks up the vendor and invoice in the shared payments file and pulls the date, amount and reference.</li>
-            <li><b>Propose</b>I get a ready reply with the reference and its source row. I approve it and it is sent, or I edit or skip it.</li>
-          </ol>
         </div></div></div>
       </article>
 
@@ -474,7 +464,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         <button class="row" aria-expanded="false" aria-controls="sales-p"><h3>Sales analytics in Power BI</h3><span class="tag"><span class="kind uni">University project</span>Power BI · DAX · Data model</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="sales-p"><div><div class="case">
           <div class="case-top">
-            <p class="lead">A full Power BI report on Northwind, Microsoft's sample trading company. I loaded eight tables from a live OData feed, built the relational model and wrote DAX measures, then answered questions about shippers, products, employees and customer countries across seven report pages. Below is the report rebuilt in the browser from the file's own data.</p>
+            <p class="lead">A Power BI report on Northwind, Microsoft's sample trading company: eight tables from a live OData feed, a relational model, DAX measures and seven report pages. Rebuilt below from the file's own data.</p>
             <dl class="meta"><dt>Tools</dt><dd>Power BI, Power Query (OData), DAX</dd><dt>Model</dt><dd>8 tables, 7 relationships: orders, order lines, products, categories, customers, employees, shippers, suppliers</dd><dt>Measures</dt><dd>Revenue after discount, order count, average order value, freight share, stock value, revenue per customer</dd><dt>Data</dt><dd>830 orders, 2,155 order lines, 89 customers in 21 countries (Jul 1996 to May 1998)</dd></dl>
           </div>
           <div class="demo">
@@ -639,10 +629,11 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
         <div class="big">1 click<small>from raw sales log to pivot report</small></div>
       </div>
       <div class="card">
-        <span class="tg">R · tidyquant</span><span class="kind uni">University project</span>
-        <h3>Market data in R</h3>
-        <p>Pulled live prices for MSFT, TSLA, AAPL, NVDA and more. Built candlestick charts, log-return histograms, moving averages and a buy-and-hold P&amp;L.</p>
-        <div class="big">10<small>stocks analyzed</small></div>
+        <span class="tg">Research · FinTech</span><span class="kind uni">University project</span>
+        <h3>FinTech in Turkey</h3>
+        <p>My research paper on how Turkey's FinTech sector kept growing through high inflation and a falling lira (2020–2026), and what that means for the economy.</p>
+        <div class="big">$201.3M<small>FinTech investment in Turkey, H1 2025</small></div>
+        <a class="file" href="files/fintech-in-turkey.pdf" target="_blank" rel="noopener" style="align-self:flex-start">Read the paper <small>.pdf · 6 pages</small></a>
       </div>
       <div class="card">
         <span class="tg">Credit analysis · Team</span><span class="kind uni">University project</span>
