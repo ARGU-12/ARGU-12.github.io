@@ -62,7 +62,7 @@ nav.top a:hover::after{transform:translateX(-50%) scale(1)}
 .role{font:400 clamp(1.3rem,2.2vw,1.75rem)/1.25 var(--display);letter-spacing:-.01em}
 .role svg{display:block;width:22px;height:22px;margin-bottom:20px}
 .status{display:flex;align-items:center;gap:8px;margin-top:18px;font:400 13px var(--display);color:var(--muted)}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:ping 2s infinite;flex:none}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mint) 60%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
 .marquee{position:relative;white-space:nowrap;padding-block:6px 26px;font:400 clamp(5rem,15vw,14rem)/1 var(--display);letter-spacing:-.045em;user-select:none}
 .marquee .mq{display:inline-flex;will-change:transform}
@@ -295,7 +295,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
   <div class="in hero-top">
     <div>
       <div class="pill">Based in<br>Wrocław, Poland<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></i></div>
-      <div class="status"><i></i>Open to internships in finance, analysis and risk</div>
+      <div class="status"><i></i>Finance · Automation · Data</div>
     </div>
     <div class="role"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 8v11H8"/></svg>Finance student<br>&amp; automation builder</div>
   </div>
@@ -308,7 +308,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
       <p class="statement" id="statement">I turn slow, manual finance work into tools that run in minutes. At Gates Corporation my VBA tools cut a vendor reconciliation from about an hour to five minutes. Every project below can be opened and tried right here.</p>
       <div class="aside">
         <figure class="portrait"><img src="files/arda-guven.jpg" alt="Portrait of Arda Güven" width="569" height="854" loading="eager"></figure>
-        <p class="side">Finance student, Fintech specialization at Wrocław University of Economics (graduating 2027). I'm looking for roles in financial analysis, risk, reporting and finance operations. I work in Excel/VBA, SQL, R, Power BI and SAP, and I care about numbers that hold up when someone checks them.</p>
+        <p class="side">Finance student, Fintech specialization at Wrocław University of Economics (graduating 2027). I focus on financial analysis, reporting and finance operations, and I work in Excel/VBA, SQL, R, Power BI and SAP, and I care about numbers that hold up when someone checks them.</p>
         <a class="circle" href="files/Arda-Guven-CV.pdf" target="_blank" rel="noopener"><span>Download CV</span></a>
       </div>
     </div>
@@ -339,7 +339,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         <div class="panel" id="ap-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">The Accounts Payable team checked vendor statements against the ledger by hand, line by line. I built VBA tools that run the checks, flag every exception by color and put each invoice's data in one view.</p>
-            <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern</dd><dt>Tools</dt><dd>Excel VBA, SAP, pivot reporting</dd><dt>When</dt><dd>June 2026 – present</dd><dt>Outcome</dt><dd>Used by the Accounts Payable team</dd></dl>
+            <dl class="meta"><dt>Role</dt><dd>Accounts Payable, Gates Corporation</dd><dt>Tools</dt><dd>Excel VBA, SAP, pivot reporting</dd><dt>When</dt><dd>June 2026 – present</dd><dt>Outcome</dt><dd>Used by the Accounts Payable team</dd></dl>
           </div>
           <div class="kpis">
             <div class="kpi hl"><b>−92%</b><span>reconciliation time, ~1 h → ~5 min in testing</span></div>
@@ -379,7 +379,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         <div class="panel" id="gr-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">Checking one invoice meant the processing platform, two SAP screens and a separate Excel file. I combined all three into one daily sheet that shows which invoices have an open goods receipt, with everything needed to post them.</p>
-            <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Sources</dt><dd>Invoices from the invoice processing platform, SAP goods-receipt data, a company-wide Excel dataset</dd><dt>Tools</dt><dd>Excel VBA, SAP</dd><dt>Upkeep</dt><dd>I refresh and clean the source data weekly as its structure changes</dd><dt>Outcome</dt><dd>Presented to the Accounts Payable team</dd></dl>
+            <dl class="meta"><dt>Role</dt><dd>Accounts Payable, Gates Corporation</dd><dt>Sources</dt><dd>Invoices from the invoice processing platform, SAP goods-receipt data, a company-wide Excel dataset</dd><dt>Tools</dt><dd>Excel VBA, SAP</dd><dt>Upkeep</dt><dd>I refresh and clean the source data weekly as its structure changes</dd><dt>Outcome</dt><dd>Presented to the Accounts Payable team</dd></dl>
           </div>
           <div class="kpis">
             <div class="kpi hl"><b>~7 → 2–3 min</b><span>per invoice check with the sheet</span></div>
@@ -412,7 +412,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         <div class="panel" id="agent-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">You give the agent an invoice number. It fills an import-ready Excel template and cross-checks the data against the other sources, so a person only reviews what it flags.</p>
-            <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Input</dt><dd>One invoice number</dd><dt>Output</dt><dd>Filled rows in an importable Excel template</dd><dt>Checks</dt><dd>Cross-checks the data against the other sources and flags mismatches</dd></dl>
+            <dl class="meta"><dt>Role</dt><dd>Accounts Payable, Gates Corporation</dd><dt>Input</dt><dd>One invoice number</dd><dt>Output</dt><dd>Filled rows in an importable Excel template</dd><dt>Checks</dt><dd>Cross-checks the data against the other sources and flags mismatches</dd></dl>
           </div>
           <div class="kpis">
             <div class="kpi hl"><b>~7 → ~2 min</b><span>per invoice overall: 2–3 with the GR checker, ~2 with the agent</span></div>
@@ -445,7 +445,7 @@ a.fpill:hover{background:var(--on-accent);color:var(--accent)}
         <div class="panel" id="mail-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">Vendors email every week asking for payment references, and each answer meant a manual search in a shared Excel file. Now an agent reads those emails each morning and drafts replies with the reference. Nothing is sent until I approve it.</p>
-            <dl class="meta"><dt>Role</dt><dd>Accounts Payable Intern, Gates Corporation</dd><dt>Runs</dt><dd>Every morning, on the recurring vendor emails</dd><dt>Source</dt><dd>The team's shared payments Excel file</dd><dt>Control</dt><dd>Human in the loop: I approve each reply before it goes out</dd></dl>
+            <dl class="meta"><dt>Role</dt><dd>Accounts Payable, Gates Corporation</dd><dt>Runs</dt><dd>Every morning, on the recurring vendor emails</dd><dt>Source</dt><dd>The team's shared payments Excel file</dd><dt>Control</dt><dd>Human in the loop: I approve each reply before it goes out</dd></dl>
           </div>
           <div class="kpis">
             <div class="kpi hl"><b>Every morning</b><span>the recurring emails are already answered in draft</span></div>
@@ -657,7 +657,7 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
   <section class="block in exp" id="experience" style="padding-top:0">
     <p class="eyebrow">Experience &amp; education</p>
     <ul>
-      <li><h4>Accounts Payable Intern<small>Gates Corporation, Wrocław</small></h4><p>VBA automation for the AP team, invoice 3-way matching in SAP, GRNI variance analysis, month-end reconciliations.</p><time>Jun 2026 – now</time></li>
+      <li><h4>Accounts Payable<small>Gates Corporation, Wrocław</small></h4><p>VBA automation for the AP team, invoice 3-way matching in SAP, GRNI variance analysis, month-end reconciliations.</p><time>Jun 2026 – now</time></li>
       <li><h4>Customer Support Intern<small>Prodocument Legalization Office, Wrocław</small></h4><p>Lead generation and qualification (~90% conversion), client guidance across languages, pipeline KPIs in Bitrix24 CRM.</p><time>Sep 2025 – May 2026</time></li>
       <li><h4>BSc Finance, Fintech<small>Wrocław University of Economics</small></h4><p>Econometrics, Statistics, Corporate Finance, Investment Analysis, Programming in R. Now: AI Algorithms, Big Data, Blockchain.</p><time>Oct 2024 – Oct 2027</time></li>
     </ul>
@@ -671,7 +671,7 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
 </main>
 
 <footer id="contact"><div class="in">
-  <div class="ftop"><div class="av">AG</div><h2>Let's work<br>together</h2></div>
+  <div class="ftop"><div class="av">AG</div><h2>Get in<br>touch</h2></div>
   <div class="fmid">
     <button class="circle" id="copyBtn" type="button"><span>Copy email</span></button>
     <span class="fpill" id="email">aguven1212@gmail.com</span>
