@@ -23,7 +23,11 @@
 <script>(function(){var d=document.documentElement;try{if(localStorage.getItem("ag-theme")==="dark")d.dataset.theme="dark"}catch(e){}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("rv");try{if(!sessionStorage.getItem("ag-intro")&&!location.hash)d.classList.add("say-hi")}catch(e){}}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Arda Güven", "url": "https://argu-12.github.io/", "image": "https://argu-12.github.io/files/arda-guven.jpg", "jobTitle": "Accounts Payable", "worksFor": {"@type": "Organization", "name": "Gates Corporation"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Wrocław University of Economics and Business"}, "address": {"@type": "PostalAddress", "addressLocality": "Wrocław", "addressCountry": "PL"}, "email": "mailto:aguven1212@gmail.com", "sameAs": ["https://linkedin.com/in/arda-guven-890879271", "https://github.com/ARGU-12"], "knowsAbout": ["Excel VBA", "SAP", "SQL", "Python", "R", "Power BI", "AI agents", "Financial analysis", "Risk management", "Value at Risk", "Credit scoring"]}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%232f47ff%22/%3E%3Ctext x=%2232%22 y=%2241%22 font-family=%22Arial%22 font-size=%2226%22 fill=%22white%22 text-anchor=%22middle%22%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://argu-12.github.io/">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="files/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="files/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <style>
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url(files/fonts/inter-tight-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url(files/fonts/inter-tight-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -525,6 +529,57 @@ html.rv [data-rv].seen{opacity:1;transform:none}
 .band .eyebrow{color:color-mix(in srgb,var(--on-accent) 88%,transparent)}.kpi.hl span{color:color-mix(in srgb,var(--on-accent) 90%,transparent)}.fbot b{opacity:.88}
 .tbl-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .nums span{color:color-mix(in srgb,var(--on-accent) 90%,transparent)}
+
+/* round 2: results on every row */
+.row .tt{display:grid;gap:12px;min-width:0}
+.row .res{font:400 14px/1.4 var(--display);color:var(--muted);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.row .res b{font:500 14px var(--mono);color:var(--accent);margin-right:6px;letter-spacing:-.01em}
+.work .row:hover .res{transform:translateX(-10px)}
+.portrait picture{display:contents}
+.fpill[href^="mailto"]{user-select:text}
+/* theme switch: circular reveal */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
+/* print: a clean one-page summary */
+@media print{
+  @page{margin:14mm}
+  :root,:root[data-theme="dark"]{--bg:#fff;--surface:#fff;--hero:#fff;--soft:#f3f4f6;--ink:#111;--muted:#555;--rule:#ccc;--accent:#2f47ff;--on-accent:#fff;color-scheme:light}
+  .skip,.ticker{display:none!important}
+  .row h3,.hero-sub b{color:#111!important;transform:none!important}.row .tag,.row .res{transform:none!important}
+  html,body{background:#fff!important;color:#111!important}
+  nav.top,.kdlg,.toast,.marquee,.sheet-wrap,.wfilter,.circle,.hero::before,.portrait,.panel,.plus,#more,.hero-cta,.fbot,.mbtn{display:none!important}
+  .hero{background:#fff!important;padding-top:0!important}.hero-top{min-height:0!important}.pill{background:none!important;color:#111!important;padding:0!important}.pill i{display:none}
+  .h1{font-size:30pt!important}.h1 .ln>span{transform:none!important}
+  section.block{padding-block:18pt!important}.band{background:#fff!important;color:#111!important;padding-block:10pt!important}.band *{color:#111!important;border-color:#bbb!important}
+  .nums b{font-size:26pt!important}.statement{font-size:13pt!important;position:static!important}.statement .w{opacity:1!important;transform:none!important}
+  .row{padding:8pt 0!important}.row h3{font-size:16pt!important}.item{break-inside:avoid}
+  [data-rv]{opacity:1!important;transform:none!important}
+  footer{background:#fff!important;color:#111!important}footer h2{font-size:22pt!important}.fpill{border-color:#bbb!important}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555}
+}
+
+/* round 3: mini chart in the hover preview */
+.peek{width:320px}.peek b{white-space:nowrap}.peek b.sm{font-size:2.3rem;padding-top:8px}
+.pk{margin-top:16px;height:92px;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent);padding-top:12px}
+.pk svg{display:block;width:100%;height:80px;overflow:visible}
+.pk text{font:500 9.5px var(--mono);fill:currentColor;opacity:.7}
+.pk .a{fill:var(--accent)}.pk .m{fill:color-mix(in srgb,var(--bg) 30%,transparent)}.pk .c{fill:var(--coral)}
+.pk .ls{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}
+.pk .cut{stroke:currentColor;stroke-dasharray:3 3;opacity:.8}
+.pk .flow{display:flex;align-items:center;gap:5px;height:80px;font:500 10.5px var(--display);flex-wrap:nowrap}
+.pk .flow span{border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:999px;padding:5px 8px;white-space:nowrap}
+.pk .flow span:last-child{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* round 3: case study footer */
+.cnext{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:22px}
+.cnext .cl{all:unset;cursor:pointer;font:400 14px var(--display);color:var(--muted);display:inline-flex;gap:8px;align-items:center;border:1px solid var(--rule);border-radius:999px;padding:9px 16px;transition:background .2s,color .2s}
+.cnext .cl:hover{color:var(--ink);background:var(--soft)}
+.cnext .cl:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cnext .nx{all:unset;cursor:pointer;text-align:right;display:grid;gap:4px;justify-items:end;margin-left:auto}
+.cnext .nx small{font:500 11px var(--display);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.cnext .nx b{font:400 clamp(1.4rem,2.6vw,2rem)/1.1 var(--display);letter-spacing:-.03em;display:inline-flex;gap:12px;align-items:center;transition:gap .3s,color .3s}
+.cnext .nx:hover b{gap:20px;color:var(--accent)}
+.cnext .nx:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+@media print{.cnext{display:none!important}}
 </style>
 </head>
 <body>
@@ -533,7 +588,7 @@ html.rv [data-rv].seen{opacity:1;transform:none}
 <div class="hello" id="hello" aria-hidden="true"><p><i></i><span id="introWord">Merhaba</span></p><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 0H100V0Q50 20 0 0Z"/></svg></div>
 
 <nav class="top" aria-label="Main"><div class="in">
-  <a class="brand" href="#top"><span class="c">©</span><span>&nbsp;Built by Arda</span></a>
+  <a class="brand" href="#top"><span class="c">©</span><span>&nbsp;Arda Güven</span></a>
   <ul>
     <li class="hide"><a href="#work">Work</a></li>
     <li class="hide"><a href="#about">About</a></li>
@@ -614,7 +669,7 @@ html.rv [data-rv].seen{opacity:1;transform:none}
   <div class="marquee" aria-hidden="true"><div class="mq" id="mq"><span>Arda Güven <b>—</b></span><span>Arda Güven <b>—</b></span><span>Arda Güven <b>—</b></span><span>Arda Güven <b>—</b></span></div></div>
 </header>
 
-<div class="ticker" role="region" aria-label="Key results"><div class="tk" id="tk">
+<div class="ticker" role="region" aria-label="Key results" tabindex="0"><div class="tk" id="tk">
   <span>Vendor reconciliation <b>1 h → 5 min</b><em class="dn">▼ 92%</em></span>
   <span>Invoice check <b>7 → 2 min</b><em class="dn">▼ 71%</em></span>
   <span>Invoices a day <b>~70</b></span>
@@ -631,7 +686,7 @@ html.rv [data-rv].seen{opacity:1;transform:none}
     <div class="intro">
       <p class="statement" id="statement">At Gates Corporation my VBA tools cut a vendor reconciliation from about an hour to five minutes, and my GR checker and AI agent take an invoice check from about seven minutes to two. Outside work I build risk models on real market data. Every project below opens into a case study you can try right here.</p>
       <div class="aside">
-        <figure class="portrait"><img src="files/arda-guven.jpg" alt="Portrait of Arda Güven" width="569" height="854" loading="eager"></figure>
+        <figure class="portrait"><picture><source srcset="files/arda-guven.webp" type="image/webp"><img src="files/arda-guven.jpg" alt="Portrait of Arda Güven" width="569" height="854" loading="lazy" decoding="async"></picture></figure>
         <p class="side">Finance student, Fintech specialization at Wrocław University of Economics (graduating 2027). I focus on financial analysis, risk and finance operations. I work in Excel/VBA, SAP, SQL, Python, R and Power BI, and I care about numbers that hold up when someone checks them.</p>
         <a class="circle" href="files/Arda-Guven-CV.pdf" target="_blank" rel="noopener"><span>Download CV</span></a>
       </div>
@@ -660,8 +715,8 @@ html.rv [data-rv].seen{opacity:1;transform:none}
 
       <div class="wgroup" data-g="gates"><span>Gates Corporation</span><b>AP automation &amp; AI agents, real work</b></div>
 
-      <article class="item open" id="ap" data-g="gates" data-cat="auto" data-peek="−92%" data-peeksub="reconciliation time, 1 hour → 5 minutes">
-        <button class="row" aria-expanded="true" aria-controls="ap-p"><h3>AP automation</h3><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP · Gates</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+      <article class="item" id="ap" data-g="gates" data-cat="auto" data-peek="−92%" data-peeksub="reconciliation time, 1 hour → 5 minutes">
+        <button class="row" aria-expanded="false" aria-controls="ap-p"><span class="tt"><h3>AP automation</h3><span class="res"><b>−92%</b> reconciliation time, 1 hour → 5 minutes</span></span><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP · Gates</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="ap-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">The Accounts Payable team checked vendor statements against the ledger by hand, line by line. I built VBA tools that run the checks, flag every exception by color and put each invoice's data in one view.</p>
@@ -701,7 +756,7 @@ html.rv [data-rv].seen{opacity:1;transform:none}
       </article>
 
       <article class="item" id="gr" data-g="gates" data-cat="auto" data-peek="~7 → 2–3 min" data-peeksub="per invoice check">
-        <button class="row" aria-expanded="false" aria-controls="gr-p"><h3>Open GR checker</h3><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="gr-p"><span class="tt"><h3>Open GR checker</h3><span class="res"><b>~7 → 2–3 min</b> per invoice check</span></span><span class="tag"><span class="kind pro">Professional</span>Excel VBA · SAP</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="gr-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">Checking one invoice meant the processing platform, two SAP screens and a separate Excel file. I combined all three into one daily sheet that shows which invoices have an open goods receipt, with everything needed to post them.</p>
@@ -734,7 +789,7 @@ html.rv [data-rv].seen{opacity:1;transform:none}
       </article>
 
       <article class="item" id="agent" data-g="gates" data-cat="auto" data-peek="~2 min" data-peeksub="per invoice, from one invoice number">
-        <button class="row" aria-expanded="false" aria-controls="agent-p"><h3>Invoice AI agent</h3><span class="tag"><span class="kind pro">Professional</span>AI agent · Excel · Gates</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="agent-p"><span class="tt"><h3>Invoice AI agent</h3><span class="res"><b>~2 min</b> per invoice, from one invoice number</span></span><span class="tag"><span class="kind pro">Professional</span>AI agent · Excel · Gates</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="agent-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">You give the agent an invoice number. It fills an import-ready Excel template and cross-checks the data against the other sources, so a person only reviews what it flags.</p>
@@ -767,7 +822,7 @@ html.rv [data-rv].seen{opacity:1;transform:none}
       </article>
 
       <article class="item" id="mail" data-g="gates" data-cat="auto" data-peek="You approve" data-peeksub="the agent drafts every payment-reference reply">
-        <button class="row" aria-expanded="false" aria-controls="mail-p"><h3>Vendor email agent</h3><span class="tag"><span class="kind pro">Professional</span>AI agent · Email · Excel</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="mail-p"><span class="tt"><h3>Vendor email agent</h3><span class="res"><b>You approve</b> the agent drafts every payment-reference reply</span></span><span class="tag"><span class="kind pro">Professional</span>AI agent · Email · Excel</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="mail-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">Vendors email every week asking for payment references, and each answer meant a manual search in a shared Excel file. Now an agent reads those emails each morning and drafts replies with the reference. Nothing is sent until I approve it.</p>
@@ -797,7 +852,7 @@ html.rv [data-rv].seen{opacity:1;transform:none}
             <div class="wgroup" data-g="lab"><span>Personal projects</span><b>Risk models on real public data</b></div>
 
       <article class="item" id="fx" data-g="lab" data-cat="risk" data-peek="70.5k PLN" data-peeksub="1-day 99% VaR on an 8.5M PLN payables book">
-        <button class="row" aria-expanded="false" aria-controls="fx-p"><h3>FX risk monitor</h3><span class="tag"><span class="kind own">Personal project</span>Python · Excel · NBP data</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="fx-p"><span class="tt"><h3>FX risk monitor</h3><span class="res"><b>70.5k PLN</b> 1-day 99% VaR on an 8.5M PLN payables book</span></span><span class="tag"><span class="kind own">Personal project</span>Python · Excel · NBP data</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="fx-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">A company in Poland owes suppliers money in euros, dollars, pounds and francs. Until those invoices are paid, a weaker złoty makes them more expensive. I measured how much that can cost with 1,751 days of real NBP exchange rates: Value at Risk three ways, a six-year backtest and historical stress tests.</p>
@@ -851,7 +906,7 @@ html.rv [data-rv].seen{opacity:1;transform:none}
       </article>
 
       <article class="item" id="credit" data-g="lab" data-cat="risk" data-peek="0.80 AUC" data-peeksub="credit scorecard, on 300 loans it never saw">
-        <button class="row" aria-expanded="false" aria-controls="credit-p"><h3>Credit scorecard</h3><span class="tag"><span class="kind own">Personal project</span>Python · Logistic regression</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="credit-p"><span class="tt"><h3>Credit scorecard</h3><span class="res"><b>0.80 AUC</b> credit scorecard, on 300 loans it never saw</span></span><span class="tag"><span class="kind own">Personal project</span>Python · Logistic regression</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="credit-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">Which loan applications should a bank approve? I built a points-based scorecard on 1,000 real loans from a German bank: grouped each variable into bins, measured how much it predicts, fitted a logistic regression and turned it into points a credit officer can read and explain.</p>
@@ -910,7 +965,7 @@ html.rv [data-rv].seen{opacity:1;transform:none}
       <div class="wgroup" data-g="uni"><span>Studies</span><b>University projects</b></div>
 
       <article class="item" id="sales" data-g="uni" data-cat="data" data-peek="1.27M" data-peeksub="revenue across 830 orders, 8-table Power BI model">
-        <button class="row" aria-expanded="false" aria-controls="sales-p"><h3>Sales analytics in Power BI</h3><span class="tag"><span class="kind uni">University project</span>Power BI · DAX · Data model</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="sales-p"><span class="tt"><h3>Sales analytics in Power BI</h3><span class="res"><b>1.27M</b> revenue across 830 orders, 8-table Power BI model</span></span><span class="tag"><span class="kind uni">University project</span>Power BI · DAX · Data model</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="sales-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">A Power BI report on Northwind, Microsoft's sample trading company: eight tables from a live OData feed, a relational model, DAX measures and seven report pages. Rebuilt below from the file's own data.</p>
@@ -952,7 +1007,7 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
       </article>
 
       <article class="item" id="banks" data-g="uni" data-cat="risk data" data-peek="21" data-peeksub="European banks ranked with TOPSIS in R">
-        <button class="row" aria-expanded="false" aria-controls="banks-p"><h3>Bank ranking</h3><span class="tag"><span class="kind uni">University project</span>R · TOPSIS</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="banks-p"><span class="tt"><h3>Bank ranking</h3><span class="res"><b>21</b> European banks ranked with TOPSIS in R</span></span><span class="tag"><span class="kind uni">University project</span>R · TOPSIS</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="banks-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">Which large European banks were the strongest in 2023? I collected six ratios for 21 banks from their 2023 results and Pillar 3 reports, then ranked them twice: with the clusterSim pattern method and with a TOPSIS I wrote from scratch in base R.</p>
@@ -987,7 +1042,7 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
       </article>
 
       <article class="item" id="boombit" data-g="uni" data-cat="data" data-peek="5.55%" data-peeksub="BoomBit ROE in 2024, down from 22.47%">
-        <button class="row" aria-expanded="false" aria-controls="boom-p"><h3>BoomBit S.A.</h3><span class="tag"><span class="kind uni">University project</span>Corporate finance</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="boom-p"><span class="tt"><h3>BoomBit S.A.</h3><span class="res"><b>5.55%</b> BoomBit ROE in 2024, down from 22.47%</span></span><span class="tag"><span class="kind uni">University project</span>Corporate finance</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="boom-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">A five-year financial analysis (2020–2024) of a mobile game publisher listed on the Warsaw Stock Exchange, benchmarked against PlayWay, 11 Bit Studios and Ten Square Games. The question: is BoomBit's capital allocation still working?</p>
@@ -1019,7 +1074,7 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
       </article>
 
       <article class="item" id="gdp" data-g="uni" data-cat="data" data-peek="R² 0.81" data-peeksub="GDP per capita across 53 Turkish provinces">
-        <button class="row" aria-expanded="false" aria-controls="gdp-p"><h3>GDP model</h3><span class="tag"><span class="kind uni">University project</span>R · OLS regression</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
+        <button class="row" aria-expanded="false" aria-controls="gdp-p"><span class="tt"><h3>GDP model</h3><span class="res"><b>R² 0.81</b> GDP per capita across 53 Turkish provinces</span></span><span class="tag"><span class="kind uni">University project</span>R · OLS regression</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
         <div class="panel" id="gdp-p"><div><div class="case">
           <div class="case-top">
             <p class="lead">What explains the wealth gap between Turkish provinces? I modeled GDP per capita with car ownership and the share of university graduates for 53 provinces, found the outliers that broke the model's assumptions, and tested the final model fully.</p>
@@ -1101,7 +1156,7 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
   <div class="ftop"><div class="av">AG</div><h2>Get in<br>touch</h2></div>
   <div class="fmid">
     <button class="circle" id="copyBtn" type="button"><span>Copy email</span></button>
-    <span class="fpill" id="email">aguven1212@gmail.com</span>
+    <a class="fpill" id="email" href="mailto:aguven1212@gmail.com">aguven1212@gmail.com</a>
     <a class="fpill" href="files/Arda-Guven-CV.pdf" target="_blank" rel="noopener">Download CV</a>
     <a class="fpill" href="https://linkedin.com/in/arda-guven-890879271" target="_blank" rel="noopener">LinkedIn</a>
     <a class="fpill" href="https://github.com/ARGU-12" target="_blank" rel="noopener">GitHub</a>
@@ -1117,7 +1172,7 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
 </div></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="peek" id="peek" aria-hidden="true"><em>Open</em><b id="peekB"></b><span id="peekS"></span></div>
+<div class="peek" id="peek" aria-hidden="true"><em>Open</em><b id="peekB"></b><span id="peekS"></span><div class="pk" id="peekC"></div></div>
 
 <script>
 const FXD={d0:"2020-01-02",g:"1411131111311113111131111311113111131111311113111131111311113111131111411131111311141111311113111131111311113112311113111131111311113111131111311113111131111311113111131111311113111131111311113111131111311113111131111312131111311113111131111311113111411141213111131111311113111131111311113111131111311113111131111311114111311113111131111411131111311113111131123111131111311113111131111311113111131111311113111131111311113111131111311113111131111311113111131111311114111311231111311113111131111311113111131111311231111311113111131111311113111131111311113111131111311113111131111311114111311113211311113111131111311113111131123111131111311113111131111311113111131111411131111311113111131111311113111131111311113111131111321131114111131111311113111131111311114111311141111311113111131111311113111131111311113111131111311113111131111411131111311114213111131111311113111131123111131111311113111131111311113111131111311113211311113111131111311113111131111311113111131111311113121311113111131111311113111131111311115114111311113111131111311113111131111311113111131111311113111131111411131111311113111131241111311113111131123111131111311113111131111311113111131111311113111131123111131111311113111131111311113111131111311113111131114111141113111131111311113111131111313312141113111131111311113111131111311113111131111311113111131111311113111131111411131123111131111311113111131111311113112311113111131111311113111131111311113111411113111131111311113111131111311113111131111311113111131111321131111311113111131111311113161123211311113111131111311113111131111311113111131111311113111131111411131111311113111411113111131111311113112311113111131111311113111131111311113111131111311113111131111311113111131111311113111131111311113111131111311113121311113111131111",f:[42571,38000,50211,39191],s:["f-cih2f6gIeOfifUhFf8hngMenhdf-jahzfkgvjFgYdZcJeriBgjemf2fWdlhkjUgSg5gqi6frhhgHj_eKfAdMgBi4f-gYffkcinklvPewxXY2hwnZb3i3U0iViAirhLgXdMbygUgIhygceFfBgpdAhlg1hzeOemifghf4ieeWeqhzhIf7fphwggdzhcfee6dRd9eFbJZaeOjvbTbUfVnohgdoiRhsfaeZeDjhgfgnfPd2iSfbh5gPgdc9jCgMgagNgdf_gHgAirdOiveqdwb2fwbbgJeifcjPeYfuhgeUevh6gmeMf5hreQfpegg9enh_eniidrh1hceve2fpiXhUlHg-eThZfSgAfygCgkfyg8jij_eTlGjNgUlRXKeNcrgEgRd_hEdlg1fDjipGhMeFlvgEgIeXgCh0kriNdyd0ajdZbVgsZpjBc9hccxjIcghGeIgBgif8gghlfAf2eBiTfHgNgWbCdThtgvgJeigBiRqQewfOhBczisjdtsVpfZYnjYiIefgsiHhJf5d9eXhJgshSg9fjgLeicIeQeJg0gUeReigkjWgGc_g3hrdzgjhHiChTffggg4hygwiTj9hufFeChXhoe3hxh0ifgCeoe_jIhVf7jPfXhUaUbOhsdwbEdZeskpe1f6e_f5hDgaf7hXesgwjGfjeAeNjVhNe_d7f9dRf6d9fufmgieLcZeve5hshCd5fYfIehhQdnhdd7kDezkwkXfrgYjCfDe0dahmcngHgfhVfrhGdSfRihjZg1hchnjyeBhYgMhqgAcufmhvhggBend5eIeye_hXfEjWfkitgudKe9godwkoglf8fkdXhPgteQbDdCeLg5gKgvf6iMi4ePitfHjqg1jSibiabYhJdTkYhfgqZ8cfk-ipUlnkikb7fLfcfbfugCh8hZiOfKh0gfh3e0exd_fzhOeNf4hBmVfRkffafqj8lufZaYeFlefIdsasYUe8fThmfOkdefhLjocihlgTgvdxgGhzeVfzctfheuhPeXdoe_egc5hNeGfChmdVhKgEeyhmg3nPhjcxfwkddebAfDgUhbbseVbgkcpEV0dRisiofBjffAuklEktlMrsfGmw0EXyVMZgenY1dmcAdNlZbdgtg9opd-ZJh8WDgSeffJfIjefDe3guivdafze7fve-jkdegsgYqHdfazjgfjeJlBhQbWfDiNdegtdafiedfBc9fAdoi0ffcXePiHfxggfkfnfagJjMkbjrhek1ckbxiCn6f-d_gnc9f9lydSlkpIgXf5gSlpg-fkcAanfZeAfnhBZBfzp0iiXChMaBfEjGdPfYgIh1Z3hXhgf5lDjsgNjVhCdEdVh0c3fBd8gLh3ehfhhrdugPfhhxfhgMfegXkck1dZfngyoTnqg9ZWb3h5k9ihhHgidRe8d2ebd3ehfWdpg-fDeuclbPeSfOg-c1fYg2h9htagi_fVhhgcfggoeLgjeTfPfqd_jQfWgwhhflgIdlhbghfFfVhbfQeudkefdFjCl8gfe6eNgQeQgVkFgLeSgRgbhZfGiRfahUgxePgGigddhUe5f3f_dhkTkZe2fZlhizfQcCiHgTcze3hFfzboetgIcLdRkogbc2iTdKgCgKg9hqfbhUgveAeje5hefJfYgifPfSgyfsgShjfYfMdqdrfvdnfJf4dXe6hadrejgcfmgDfogRcqgMc9cbi5akdAgpmagMeebgdOjjjUg0e2icfAdcbXgzeQe3ahmhe8eufOeCe5gWe3gge6f1k6fge_dKfQjhkAgxcGeBgtd5iWgidDihgTf2gQdXecfogheGg3kmhldtdhhgjThAeZdGkEg8i8ebeIi6eYfIgqfmgyfIhOeThvjSvGhPi-pzZOeLgWhGhRhHbBdzdPi5f0kTgQb3g4ica3gYczcsZyiShYWbZhhjgpiSeFg0iafOe-dpfwhrfzgueahHdVdGhtdTb5fSepepffidduhAdNf_cpilgCdjeYiVfQfhg_geepcAgyimg0gUguedgXhRhYfSjUeHfXhAc7g-hchFiui6gsgmdWbiiJg6gjgMdrftc4dFe2hpidgffvbmhxe-jdgcfPfoc0fpgkh_cvfOgxhKfygZgbeGfDgidud_hcfmg7idhzgpctibehgCg8gmdKe1f1f-faeycng1gIgRi5laicfUgHePiEdigVgbfdgXhufjdOhPc2fyf-dbdPfuhEeSf9gDh8e1eghAfBiViLhqieeseWkykDeagBjigbd0ekd2hdd7bfiyf-gtdrkxb3fSeLeydteYg5fte8hpksgyfod7gNfyivc6hKf-hsfjfriqg5gchDgNeNdOf0c3fZfkjWfjevgif_iIe0fAgOfJg6eehJgcgJglh6eZd-f7fHgChWgGeLfegfhggeg3hqgmiMg3gSdPgDeZgCfxgqjbeCiCfti5g0iJfJhAdAi0epikg3cZdFlGdmfNdZh6f0hghBfZeRdee9f7fWeIgEfkc0fmeohbf1idegecfpgdgFfDgxh2gIf3f4fCgyc1iNiKd3g6gWeCgJhHeYffejbpeuhMesfxfahbivfIdCgOdRfmenfCe7fsgDfDgIiNfuegbyg3fpjMj8b9fpjdf6hhh4gofHdWfzf_ipgbgHdtdYgWjjeigUfrfof9pko8fjeAdSlIc8f3kKdmfIfqhceYebhOeIiEfkgKgufPfVbUezi8e6ezgOmJbgeigsheflfdfgeyiKhHiPg5gNhaeTdfggf0hZeUiKfff4gSeFeDgAeLg5f8hViGeJgJe7fIhBhjgze0gvfmfOfAhWgNfigegVisf7e5iYexgdg5c2fMffhdfYg1evd2hof9iVfVgefugqgDeShNfCfcezgIg4hAgWffeLgcg3gFhmfrejh8fHgxgUgEeWfmf_fagmfmgkgOgJg1enfZgwdXf8guelgGgAf4gdgzh2fwgwgWfhetd8fZf4fifVhkhdd5jIdwfUgdfEhjethoeyfzgWfggze-gKfzexgveme3gSgVifgAgTfmeRfSf7gOgIfigTf6fWh8gngwf4dxeyhEeqfpg_g7fnhcgre-fsfzgGgafVgJfEhmfehIgVe8gUf2gpgJhHmsfRg2grg2bni5eRhAgBfkfLipfyhjd1fcgSiUfmg-fsf7ejeue5fze0fle5e-gpfIf3fmhYhde3gRgZhDg0fTgHc4e_f-hmhcgueFhYfJfTideqf5ebgAgpfaffgTf5hjerhyeZh6gxfSfbgPe-isgkhZiVgWgOf3gVhJgNe5fQgPhCiOf1mMdIh-d8fziefDelgbgDfXeKhngVdagfeNhpe8e8gcgbfXglgZgqfnhyhOeafVgCeyfgkEg2fAhAfvecfgexg3gQgJgwijg2f2jFgBeoeuh9k4dqgTfXfIhifnhudkhif4fyhyetecfxfigpgOe1gsjohtgegid1gEjmgwcleegJfMgWh7g0fqfwg5hMmKf9hNiwf5d_g7cuc2hihI","jVagkGiAgVdVeuflfohVjggHeuhqinj6h3gbfxiPd5eleJgSkTgxgtfhhef6hbkDhshBgCiVdsfNdgdicYclb0fHcIa0ifiAnImpikzNkh6Ifrj-cXc3cYSjc-oVjrjYnfd1XkhUfHdOhkdthwj_aXj-fVllgxZCiQffeyetkZhfiMefg9fhgQied6hZW9fmbvide1XhaDb8crahaHdKnEacfskAbvh3hyadnag5iYe2achUjkhKfXiWcpfBjsdQhlfpdMigeugGY7kxdhb2dHbqYmfhZ-eRhOfDaBlNd5cjhhg-hbf9ioaCgzdpdLddmwgAhtd_h9gRbRfFcnnkiSjEiFfyjbb7e0f0ezhRi7eAl6mMgomyi3hDiRXGdvdteOe4fKgxb6gOgFlxpbhIcpilckgce7hehlnFjAg6f6YYe3V9dhZpl9dTgUcXhfcAj7c9fDgJe7gegccGgDa3fHcojsepb_etg4eugGckewhEr4dff-g-aqiLh7qrW2ghaJkHlgetfSi1iPjpblePgJfHiThuf7g7eWd3f0gpidgtcDa3gBiQhFcTf3lbd5dliKfugcc2kwlFjBcAlWoekQdiepd7jqekhaidgdigeffqlgibg2kHgihIcIZGfzaWcKdjfAjGbrfNfcdeexjVe_fic6iphxdnfYjCjEe6czaQgVfGjbbTeqcSglf2bVgRcKiOjuddfWd6hFkQbtgidvkUfCmqikfzpTkLgQeucChscTgNiYh5hyhybkgqjMi3gTfPibmma6iziggsgXcWgyhAhmdYcYcxfffCgzh3gilug0jTe2d0c0hDhAlthLc-frcngrhCcCaudsc-fSgrgAishPhuhdgve9l0gjmQg3h7c0gMgIkOiKjxcJbKlAkwVum5hXc6fmcVgKg6b9jYgVh_e2juhLh7buhselh-hodceDhzs2fCo0iPemlXmOgmd_dciaeBZjddZWgcfeipeyh_gyh0hVenfDfIkscLgvfedbhobzifdsfhdQgse4eLcpgqcdZgiGfiinjEefh4hgoghbiSjahjY2ZqfwWejXdNddbIm_sGVFb6jRhvfjlfdJ1AmSkajkxVfTqN8UWhQ4VnjUYncbdcZXkwb5kUg0oadHariFMzhxixhfigl1h5foeLlUfKbdkcgWdNeQlTj9kZvYigXjl-gCZJnlkaXPffqhfyfAZqecfQZxYxbWf-h4chajgiimhycOfykEfhd0pXtOkNfpivcaYdmlofcfbhgIickkkZe2uTtRjpmEf_tkfBg1bMTSXSe6iejuUTgzuYdCW1e1bOi0iwbEhncwjBR2j9s3ddldpRlupbf_YdevlkWdiWZvk9mea9jZbEVjaKiKtmfhi2d_d3shmonFk9lruJfLTla6WwcVphpXqLe8djeTawfRWvfbiEfoa1dWQ_a-kFd3iRsmbEPnffe0n_BncQejlRfOqOdtaUaFgKbklReedlZdezl0gve2ZnhJhnXWh_h_e2dofKcjfmfjnIfPfEcxoyaJfkgobeevetbkikfae0iTgzbqhje0hZeagGjeceY9h9uJnscFe5oykjZ3eljlkfaLgJiji6cNhDciaDeklTfMbMqFbyemaYePjtjafSe4ZhcIY4rbcgcmfLc0eTjqbHeMkmebfxc0YYdJjbeShdckfuebcAekfwjUhGbshBccjhezeKjgdsb6kUmph8dUcJfDmliihOgIk9dgYQgegfezaqaIkOfSdCYYfdechEbCozcgdEjuhxjqageyjplCf-XTb-flWReVf_dbihhikYjcd-d9cJqjaCkLjrk5dCbvgxjEe5fsgYkzkGi_dfc4oCb-jvftfFdSeji9hakij8vjhEh3p6YaeXkqhHfvgdd4egevkpiJm4aTfBl6iPZ9dgdXY6Z0hGl2XwaKegjle6dUd2mQhveAcdackXeWanibiJbdemgzb4ULfaeoZ7fIkqctiGayftbwlMhkfEg8kkf9fuhge3fJVndikrfefAh2bNdgdElohSndcfimfac4gsgYhCjZmLhMgDdsbDihf-g6jMe9fndaeoZqpbjweGe6c8hdfLnJeedWfIbtfkdej2bueijweJh3eagScwdvejd-echreqjRiIlSgdYwnxehd_iZjgc9h7daa4g4fna9gpm7kUjineg2dKiBdshGc_dzfhhlf7iFbwduiSeCcufzdoazdTiocqgahEiXfudMfzg9iRhwfLifezdzsCkcebchqBfgdNdefWi2cwaok8gVgIZrnMZ_cyc1eRexe9e9did1h7h_hWildmgwiPh5c0iNgLh6hxd-ariIg7f6hUeMdSahfPcYdQg7eTf9dXgvjQiDfmgogRglcFgCkNgogSjRaScjesgEeThEj-bxdJixhKdRmNjKifinj6e7ffhZdphUgsiIk-e8g5hXk6f4gzf0gsb6hGdCipotdLbXt-dilva-hjg3hEjUmkY5cgede9d3g5fogqbdcrfVjchuhwf-dZg0f-lDg6fMixele0g0jPklUao1i8eUnpcKa4hngddzckY5d9Z5hWh_hqfOi3sIYYZKi7bcjjfNbmcBcQgdfsiShjd1ebb4fcgZoWh3XHUKeRceh9ekgPhIfFdMdPlBjKhjdIf0gkkregdSgNgzUdpQoZitZGdBP5fWiAifdZfpZHlrgQgMhacNifhpgegldtjGdhlKj_YVgdgxiXb_bZhrfLdehWgaiEfNcBibhYfihGd2e1fSaHh_cEjJiEe6iRY1ddaQfTfzcWiggvfjihd6g_gLjfgrexjrg3dpeweaejeahGjanvgokUkXXRhZe4X7hkeujPaji9eUeajQfHkvaTknhNd5edbnlceofbdwdxfXjxgteTdedmeNhDkkfpczjMgpjpeLege6fdgrjBgjiKgoh3fxiGbIeKexfZiChwe4faeqe8hIh5jni2hWhIeIdncwfYdnfXgYh9iDgci4dyfNefe8hycPiBdNeQhcfzgkf5c7eXedgCguetgwfbfIgygmhQfLhSf2gjhydtgug5gNjBfxbrhAemc7a0dvbLiQi-h0kifigsfOcidqgKg2hXfDiMgDiqh2dfg4f4gHgMj8r8fOgBi_hxXYlbgImPgKcPeMlUcSkEZGfRiRkCgziXZMjfd3dWZxgReSfqaZe0gse5hdfdhujxfldcijg_hodjhkZyesgag8igipd9lAe2gQjydMgqc7gUgKg7e8e0gnjDdfn6cdhghvdLeTgBfRoShah4kQjKfceHglhIgAd0dsh4ghi2fBlNdNjmc7dsjcfTfrg8gBg2dbi8fDbCclehiKdseshYeegsgeg-fCddiqf_ZmfHiGexfWkrg6hpg5g0c5exfEhSfIf4iklUg8fkmHfge9gDjxmLdahKg7eok5h3jrcIjzgVeSi9fed5emeDiTfxe6f9lpguj5hSdpciiKiJZTgEjceGecpBiwibgPiUgGm1f0jaiTd9evkVcEgdjCit","brfJiLdLi3W0eSgjjNh4gQjdfnmihFlIehfif2pKbEaHgla5i2f3iih7hMj9iRiiizavhBhzjEcNZ5c6S2cZbAnEfGh8e1cpcfe0P6w4b_e2uyaTjTtOYMiqnglioYnnhZd6Wvf9lXhKnmaGgRiPaGgsbknmenfFlJdpgeb1lQeIhvgdfocHdXeJdqbFeqfCZdf7eydeYrX_eZgKhvdslegbjYhliCaScqfSkGehchfdcmi1gzfHaifPjAnJg8eRgvjLjXgbfJbKb1h9eZcQi5YHaZf6ewgJmvf7gdlPbXddlYd9gageheaIgodlg-g0g_lYcndllejldsgxhalmhTkAb3alatfLQ6jggZjXmrfBfMm0ZmqqlPk_mRQ-dXkbd7g5Z2kAaNkTi-eDutglffhNgVkmdifjgcmHmWd5c_bEdRXhiaWuvFYgfxbJlLexgOf1kBgKdKh4gSZChvYiiIgDYki1gTW7bepKbAmoiPcRgMnrgbroWKeWoozJUea4ZTmAhIkskBhsiXeaeXisiva8jdhekZcKewgydVd8gSnJbmdQjGjCe4hPhik-fbgXkakBk5cQZbnCfjhTkLlTmmgce4fpi0fabdnwkYhOZrawk1hgmvmyegiCaVaFg5W0UUb3gSk8cqd3dzjvkZhrcxd6dehDjsgTdCiDlqe0dEhnjjeveUbegfg3fDbse5cddUhfizhMdkeDeelhawgzfMgniklJj4golWgQd8gAggidXUhFeCidfWg5fnhNf0kcfzj6jcoRY9kqaceDeYhTg_jpi4jVe6ccb_eJiPhpg7kPhehThqZIfUeReWi4ePdyjDclhMfXeTZLcHdih9hSengaklmXeVj9cqnVfAhPhzgBchkFfNj2YhhHdCevqiiQUOqJkxYwhKgMg9hLe2jziGi_b_mFdwkObdaPdMizV7gNkMeboggCvBg2iHjSoAdhb6bIiAe-YzZdXnejdZj0dDgSgylNgUghgtgjd1e1jdm3c6hydKhGfzimc1giftfBdDiucVd4iyb4gVjVeye7fXoyjjd0h0mCZwaUgqTshTebdhZoojtpTrbGm-jqgFj_drxnkjl8nOwOj6oU8GQJOHTtd3UQbBeDe-j0ben3j8nnbcY2b7MFhDkQhCjmmIg6dicmlPfGiihgehbufybLbvj1m9i0Wko-b5ZobLgqZ4hxffhcg_pCW8f_fDctUTijk_fQZ8fahDfudpfmf1hLdnoxeXgTbIzaWtbIhrpJhLdQdvbZjWiagErrp6lCkwiOl_jbdRZYZqa8djeOltW-hgzNlyTuiyXaifiZYbd3eWiBZMgSlihrilf-gpohjZYobPcBatbhVqieiwgXeDaKd3dzkLjBekXudVibmnnNckFUqDmHnbzNZrilfNgijKgld8czi-nrerXfc9cgbUpNccj4ZegFgPdtbxYHd2jPbki5cHdyi9llh9jbhEdjlRfTbIfUgKmdgufMfodmhodZjVhsdse4VCjSYxeHZLdJfSmZgvdRdDiPiZdUpvcHa4hheDhYf6onhShWfBczdMmrdHhofybEZHb1jBnAiLhMnvhRi-X5hidaeqk4iLgNa_d0ixYeXinXh5ZQfnddmkfJjWhyhWjBi8cJdQZdnDfLeGg8eDe6iBjietkNcMfda4dZbLcBh2hlcXcuhacmeffIjIidgIkadlihfebFhQaMdBfTo5ggeqZTflkniLhIiGkfiMdcYAhjfrf9bxjcjzd8e5gtb5dSdImld3cOjLeHiZcvgBltmZhYaSeyiiadigefboaRhchlhpfthFgIh1bVj1iKfHdtceilj7e0cSf_p6iVkTc6f1jpcIddfBhDeTiHiPfEfamnt8h_kZo5XMeqigdgfVgBZCavcTjFgRp6dZbngMkpZNiKbWdqZFiUhvSQYzg9eQf0fIkHfaeJg5bpdck4f0lccsfBd5Y8iuecb1bXe5eogLlydsiEdJg4d8kcjPfQekjvfFd1htfNcdbujhfUhXdafYdUe5g1huibj1hUfXhnefgUhTiLitimj3frdqbBksiLe1jReBeEb-dgeMiMhBjVeeaziihBh0fCepgrZ7f_gwjtcAeugzgQf5hDg3eteMjIePathXgrgThuith3b0eSf1f9hUiTdSfUd1e1fZeocBi3f4isi5mhjLchgaYchrfujPfzhfhZhIepade5dVfnfycyemgchvfRg3iYijele5hRgXgBh9jejLfBdUqWmvgBeNn7cPc_f-c7hDcCb5j9ejgIadmRckfudYgSdkeCjlhKfuhBmkfIfGdfgwhOhyaofmjHgofJaqa3g5fPf3lpdoerblhogleNh5j0g7goiIlEgHfSdzfjgzdxf5gzgpgIiKeYeKgwerhHjpjigycUh6i9e5jMiCYVl9g-fPd9hpc4hShjeSk0ipgNfcmHeWh-fkhTb7gZbckHmGc2dSpLYZhWZNgpg8j5h6gZbJbegGhqf8h8dvgydFeGfzjigokDYYdojHf-ktXDjQhNcni4fkfYgybnj6YtfQclf8cagpgbcHgYezaYfRlgf-gYgbiRmmfPdSd5cZhLcUfrd1hTgxgaiti3fbdPZ-hCiHlWkba0XngLfNgyfmgYi7c8d0fSk6i-gsd9d2fcmxf2cKfMgrfPhlkDcLboe1ZXiymMmvZlhcdhjrfQgWjXfvg0dygDiveOf6c7iamQd3dLiFmubCbPicj9hAgNfBf4fXfChkjag9f-e7ZefYcOiVbxiidSgmeshCdzfaesdRfFfbe2fbeve7grghgxddcvhxiMeWfQgDg6eAc2iLl1iSe8gkbNiHesaMlzf8kiduk3cScZjOcyjadfj8gkgRcodfgVdyh9d3fZikifgResfUfLebhbeRfXcJjBfKf6hlemfuhYeMiyg9hQeGfXg1gQdDi5difbgBe_f_dkfqdAcAgyiGiseMgIf4d8gDb5fGfJhGhyhOd1ixevhigTg0iFcahTgQhih9eIiYd4fReceKhJcWfnizhtjYgIiQdXf4hDirdig2fViifzfNhwgMeHdrgAgsg7eXeQj-gMhIj3huZCfecpgihseogYf7gAfJfsgde4gwg0gpd4e_rrijfviPjNbSk3e4grfWgIfAiqgxe5eeeughirc6hybZfkfQfJf7e5e0f9eof4gKdZgGfojrjtd5g7gug8heg7hEcTeCf9hDfBjOc_c1gQhTkafQgafmfeeiesfEh2gai8dUi8eriWhBfDeQgEeohKhLg6mcikfIfFgMi0hBjldFhLj1gzi8m5bSjqdLkNgFgldNd7fveVdkh1e6cNhwdiiNdwergmhghAg9fihJeciXhJcIgagdfaecjehofhhReubtgQfBhGf1goggl1gzfLjvd2fVemhrkbcRjofUgeiuiLmWbdk9dqgUj7fPeueAhjjIg5htgVlte6jif3ecicioiobUejfyfbeZiphOgfg1hYejmOgghciZgqfch0bxcYhVgX","g_b6j9gUgAehgmhthof1iBf5c0jPhekeizcjiainh1bobhfAjkftg6hJgec7hEkpf7hfg7ivf7hQe7i6dYfedqgJlKhOf0fOnFh1k9tLgHwmZkhaldZWg8X2ilihjrhThUc0bEhof_hIhweYgWg3dBhxgFifePcgfPiqfojjf2eihchZgIgPhWgrdph9XciOceedeoaKX5crh_ckaHZ7orcOclo-h0h3esb1mPhjh-fWdnhWg0ilfme1fyh0higCgHhefYgSejhvZIgqe4d6dieVcWhLc8eWkjfseQfFevgEi6d0fzg1hteKgTeyfJe-gbhQiReLhpiDd7fDcfhTjpkcf6cejliFewgZfzg0glfgi2lWdekChhhBlUWSgGcUhZf4dSgwe9hogYjbpphHeFlqf4eogSgCgIlzjYd8e3Y_ewalh4Z4bNegggdyiDcShcekfPf2eCi2h8ePd2eOj6eHiwhWcad6iTfzfteSfEfXqueYeUhXaDk0ixulW2gXXDipjeeThEjSiahIdfdkhPgxg6gXgggDeZZre0exgRgSc-fuhbjlfqdChShjcZfFenfibVdDmzgGeld1gWk2hndqhEg1fyfuimjphTfvgIeEh5h2d_leeEhPYlcoh9f6c-eofVj7fEcphRhFelhEgdgAdbhFidhef5fMjNiaeqe4fFdNg7fFe-fSeUeweOfAffhbhedueCeWf-iDeuiReCk1fXk9jxfefChLeifdckhBeHfcgWgzfTiWeSfdjmnIhrgAh6kpfdd-hOi0eeece5itiff5f5eufDfvf7hdfgf_drhxgTc4jdixfPkJf-fdgecSdpgUdnbPbYd6gOfqhDe5h5kldSgZhxiGeDjzk9ksbZgAdFk7hIgfducwnRimXClIkIbtfDiCeFewghf5kGkCeZhMjohvgXh3fDg-gEdRfUiamtgYkVfLhym0kzdzbLexn_fGeDcUX3gid4iMeIkAfShMkobzfIjhgieZeBiifZgFd5giecjedicUgQZ-ckc4eUg0jedkh-ieetkTiSjlgydKg5hGe7bXd6WehCd1dRazkhvkTkcIlsijhflcbt1_jBnioqyXdIr36BSXQZVpflW8X7cNZZo-epgehOqyh0TBhwUEiijgfXjIhlhmd-enmvgLYjfSddbnd4gRh1j3rseHZfkAZVaujJeGXeislAdPb7fYdtuMcObOfggEkUdDbydjiQiedyd5Zkdad2pUkul1Z35xcaYekzotijcgjHhiklirdcraqGiDhueJpujucWeXXhahfKganXXOgaxIgBaagwZoc9hje3fwhmjXbAi4nSbkjpmqkdj8jcYLcliSVpcsadh9j6dQhmgZj_b3lEmmfbf9byekuTe-hQiRkho_nqYaR0WxhUo_i_kzc_g0b1ZKd6bTdAdKc7hccDdkZreja3kYgpdScrhrgym2hIhSdVgVcWkNghdWgBexdSeWfkiff8fee6iIeQfqiWe3eQgrhSeRhHeverZPhumTkffSbUfbhwfvipevb9YTdTlngum8f0dkddeYdwkQdLhdd4kwe1eEmzmOiUeklzkrfBZij0czgpfngQelawb6fBZ3bgoZh6cKi6fpkDncftefckgKcFbKfzdIqNeFbZc_fgeEixfUj7lKesftdag8fleQdBf4eThghqeFbddohFfAjtd0ewhBf8ajmZY7fAevnZgDi2Y5ctkUkPh8e6gWd2cQbdkBepe1X_izfpdfhScUcohOcnkxgQdFkJgXgfbuhHiYl_hUbehbiphQilewc4jIijeIi4dYiQhDffZphRiPlkcPcriiingEc1gNknjfindNeqmzcTfBg2eghSdVhqgZiPiwvViehYq-WcdyjcgmfyfqVefHbmi7e9l_g5dffrjZaChVfAdZaVjghIZ_ZnhNjslTcLeTkGePdEZ7bBjvdTgdfZg8cNc9hGcBcffVfndNdylHdhhKccg3dwnfiggIgLklgteOenfygRYNgujthiiwhnfugUqpidcYkVdlf8hPdPeyhjevjxhngMeJZrbFibificiThfejdLegeEfNiKfIdkZ9h_biiAhlewe7atgYf6gwclehizgocXgUdsdbgVhzdaexf1dshLhiiveNVCkMgia8fjjSgWcrdecCivd_bThRgElijyn7jfd0iWbmgeaze5gOhyfWiAhdbCiFdAezfscdcRfLdxcafsfGhOffdPhhglnbkdk3lKeqflnnlEebdCt2fsfIg5bIhOazaMirgDejYik7ZzeNexgTcTfqeHfNe9hOoNj9f1drfCjEo-aShEfYmEmahArzfDdPgPbqbWd5dnaFfHgflEhPfWiBfWnrhQb-fteCkEdekdetg7iaceecfIfefecPgOhidsdugvlCeLknkAfOiafGhwc1fQg1eafch9jWd1iFhOkpgogDfUhxa4iYd8kRgAbFelmtdUg-bLjqi5fwkwjTYKeggvdWgedBgMfQcqhHerjUevgFZhgdbbiyjth0e3e2fOdBfWi3hoXPjpjhcqlmciduiRgbbmetdBbfbbjwe1hfeFgvoJdudvhSadgnd7cKdqgbhtfkfTjqgAeCdugjeRl7i4dUXHdyh1jXbMebiadBeUfLmugshDdteTgpkzflebe1fbhAzatgcZluZlpQbvkZg8dTdefBdXb2cyhwgOiehchuhbb8inaLcfmQaafqh-kqcYf1hbfAg6evfBf6j_glh-eyg8f8e8dyeYfPkPbhjSevfphIc3iFeHgBgdifgthaeIf2d-hRhUighBfkfzfHeDgRg6iGc1fjhdkRhOeIhjcTgCgfYcf0ekimfCgvdffGiVhRiRfchfhwiCeicRh5eXfGeHjxh0gtfQfpd-gcihfSgQgieEiFfIhlgieFe2e9g0hohhfwf4fjgsjUdAgqk7cahfgCdTgxeJg_e9gDiCeggWfwfLdqd-lJgYiLekgneGczjmbwdDgrfghieehQeqfqfKeYfjgQiegxc6gVfBfqiFg4jcg2gcdbe0fNgQfNf6f2gXdQhpiKiuiEfJd6eHnMdJhtiSiGdmiEh1e2e_hHjRgNe9gReyjNd9hrgfdzhgflgUhOl1idhSkOg5kzYjkJeVgdfXdveRfmgNg_dIcAg6gNedjIdPe5eycpgheTerfXhzeQfdeyiEg3ichAdsfAeZgmiNjVhHcRfkf0hHhIh0dwi0fVekhsfShpgQdyeueuixfpeHgseAg5dEf0g_gcf9e0hlg4evgbjiibf2f7gFhFftiVeqftfyiQfanHa1gjeff8kseicufwdYfeeQfvfCcdk1bghndcfhfUg6eVfAhHeOg2hGgijzdWgMd8eejzimd3f8c3hUeoeWfhgzfRfoieiPebhsgJfxiUjHiwcIfQehfsjioWjgZEjcfwgUilexc7hyiWivfRfEkBkBeJinf5eiini8lVZHfZjBeQbghCerf1iOfufRpWhliYooedcrhgbpXrkfeC"]};
@@ -1132,8 +1187,11 @@ const pln=n=>Math.abs(n)>=1e6?(n/1e6).toFixed(2)+"M":Math.abs(n)>=1e3?Math.round
 
 /* theme: light by default, dark on request */
 const syncThemeBtn=()=>{const d=root.dataset.theme==="dark";$("#themeBtn").textContent=d?"Light":"Dark";$("#mTheme").textContent=d?"Light theme":"Dark theme";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#1d1f25":"#e6e8ee"};syncThemeBtn();
-$("#themeBtn").addEventListener("click",()=>{if(root.dataset.theme==="dark")delete root.dataset.theme;else root.dataset.theme="dark";
-  try{localStorage.setItem("ag-theme",root.dataset.theme||"light")}catch(e){}syncThemeBtn();setTimeout(redrawOpen,60)});
+const flipTheme=()=>{if(root.dataset.theme==="dark")delete root.dataset.theme;else root.dataset.theme="dark";try{localStorage.setItem("ag-theme",root.dataset.theme||"light")}catch(e){}syncThemeBtn();setTimeout(redrawOpen,60)};
+$("#themeBtn").addEventListener("click",e=>{const b=e.currentTarget.getBoundingClientRect(),mx=e.clientX||(b.width?b.left+b.width/2:innerWidth/2),my=e.clientY||(b.width?b.top+b.height/2:innerHeight/2);
+  if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches){root.classList.add("vt");const t=document.startViewTransition(flipTheme);
+    t.ready.then(()=>{const r=Math.hypot(Math.max(mx,innerWidth-mx),Math.max(my,innerHeight-my));root.animate({clipPath:[`circle(0 at ${mx}px ${my}px)`,`circle(${r}px at ${mx}px ${my}px)`]},{duration:650,easing:"cubic-bezier(.7,0,.2,1)",pseudoElement:"::view-transition-new(root)"})}).catch(()=>{});
+    t.finished.finally(()=>root.classList.remove("vt"))}else flipTheme()});
 
 /* hero marquee: follows scroll direction on desktop; on touch/small screens a compositor-only CSS loop. Paused off screen. */
 (()=>{const mq=$("#mq");if(reduce)return;
@@ -1165,9 +1223,9 @@ $$(".circle").forEach(c=>{if(reduce||!fine)return;
 /* cursor preview on closed rows */
 (()=>{const p=$("#peek");if(!fine)return;let tx=0,ty=0,cx=0,cy=0,run=false;
   $$(".item").forEach(it=>{const row=it.querySelector(".row");
-    row.addEventListener("pointerenter",()=>{if(it.classList.contains("open"))return;$("#peekB").textContent=it.dataset.peek;$("#peekS").textContent=it.dataset.peeksub;p.classList.add("on")});
+    row.addEventListener("pointerenter",()=>{if(it.classList.contains("open"))return;$("#peekB").textContent=it.dataset.peek;$("#peekB").classList.toggle("sm",it.dataset.peek.length>7);$("#peekS").textContent=it.dataset.peeksub;$("#peekC").innerHTML=peekChart(it.id);p.classList.add("on")});
     row.addEventListener("pointerleave",()=>p.classList.remove("on"));row.addEventListener("click",()=>p.classList.remove("on"))});
-  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;if(!run){run=true;cx=tx;cy=ty;(function loop(){cx+=(tx-cx)*.15;cy+=(ty-cy)*.15;p.style.left=cx+"px";p.style.top=cy+"px";if(Math.abs(tx-cx)+Math.abs(ty-cy)>.5)requestAnimationFrame(loop);else run=false})()}},{passive:true});})();
+  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;if(!run){run=true;cx=tx;cy=ty;(function loop(){cx+=(tx-cx)*.15;cy+=(ty-cy)*.15;const ph=p.offsetHeight/2+12,pw=p.offsetWidth/2+12;p.style.left=Math.min(Math.max(cx,pw),innerWidth-pw)+"px";p.style.top=Math.min(Math.max(cy,ph),innerHeight-ph)+"px";if(Math.abs(tx-cx)+Math.abs(ty-cy)>.5)requestAnimationFrame(loop);else run=false})()}},{passive:true});})();
 
 /* chart helpers */
 const charts={};
@@ -1610,6 +1668,38 @@ addEventListener("hashchange",fromHash);
 fromHash();
 (()=>{const w=$("#work");if(!("IntersectionObserver"in window)){redrawOpen();return}
   const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();loadChart().then(redrawOpen,()=>{})}},{rootMargin:"700px 0px"});io.observe(w)})();
+
+
+/* round 3: mini charts for the hover preview, drawn from the same data as the case studies */
+const PKC={};
+function peekChart(id){if(PKC[id]!==undefined)return PKC[id];let h="";
+  const W=256,H=80,bars=(rows,max,unit)=>{const bh=Math.min(16,(H-8)/rows.length-8);return `<svg viewBox="0 0 ${W} ${H}">`+rows.map(([l,v,cl],i)=>{const y=4+i*(bh+10),w=Math.max(3,(W-130)*v/max);return `<text x="0" y="${y+bh-4}">${l}</text><rect class="${cl}" x="84" y="${y}" width="${w}" height="${bh}" rx="3"/><text x="${90+w}" y="${y+bh-4}">${v}${unit}</text>`}).join("")+"</svg>"};
+  const line=(arr,lab)=>{const mn=Math.min(...arr),mx=Math.max(...arr),pts=arr.map((v,i)=>`${(i/(arr.length-1)*W).toFixed(1)},${(H-14-(v-mn)/(mx-mn)*(H-24)).toFixed(1)}`).join(" ");return `<svg viewBox="0 0 ${W} ${H}"><polyline class="ls" points="${pts}"/><text x="0" y="${H}">${lab[0]}</text><text x="${W}" y="${H}" text-anchor="end">${lab[1]}</text></svg>`};
+  try{
+  if(id==="ap")h=bars([["By hand",60,"m"],["With VBA",5,"a"]],60," min");
+  if(id==="gr")h=bars([["By hand",7,"m"],["GR checker",2.5,"a"]],7," min");
+  if(id==="agent")h=bars([["By hand",7,"m"],["GR checker",2.5,"m"],["AI agent",2,"a"]],7," min");
+  if(id==="mail")h=`<div class="flow"><span>Email in</span>→<span>Draft reply</span>→<span>You approve</span></div>`;
+  if(id==="fx"){const D=fxData(),r=D.rates[0],a=[];for(let i=0;i<D.n;i+=7)a.push(r[i]);h=line(a,["EUR/PLN "+D.dates[0].slice(0,4),D.dates[D.n-1].slice(0,4)+" · NBP"])}
+  if(id==="credit"){const b=new Array(19).fill(0),g=new Array(19).fill(0),bin=x=>Math.max(0,Math.min(18,Math.floor((x-440)/10)));SCB.forEach(x=>b[bin(x)]++);SCG.forEach(x=>g[bin(x)]++);const mx=Math.max(...b,...g),bw=W/19,cx=(542-440)/190*W;
+    h=`<svg viewBox="0 0 ${W} ${H}">`+g.map((v,i)=>`<rect class="a" x="${i*bw+1}" y="${H-14-v/mx*(H-20)}" width="${bw/2-1}" height="${v/mx*(H-20)}"/>`).join("")+b.map((v,i)=>`<rect class="c" x="${i*bw+bw/2}" y="${H-14-v/mx*(H-20)}" width="${bw/2-1}" height="${v/mx*(H-20)}"/>`).join("")+`<line class="cut" x1="${cx}" x2="${cx}" y1="0" y2="${H-14}"/><text x="0" y="${H}">good vs bad · test set</text><text x="${W}" y="${H}" text-anchor="end">cutoff 542</text></svg>`}
+  if(id==="sales"){const m=new Array(22).fill(0);NW.orders.forEach(o=>{if(o[0]<22)m[o[0]]+=o[5]});h=line(m,["Monthly revenue","Jul 1996 – Apr 1998"])}
+  if(id==="banks"){const t=[...BANKS].sort((a,b)=>b[9]-a[9]).slice(0,4);h=bars(t.map((r,i)=>[r[0].length>11?r[0].slice(0,10)+"…":r[0],r[9].toFixed(2),i?"m":"a"]),1,"")}
+  if(id==="boombit"){const v=[21.83,22.47,12.55,12.96,5.55],bw=W/5;h=`<svg viewBox="0 0 ${W} ${H}">`+v.map((x,i)=>`<rect class="${i===4?"c":"m"}" x="${i*bw+8}" y="${H-14-x/22.47*(H-24)}" width="${bw-16}" height="${x/22.47*(H-24)}" rx="3"/><text x="${i*bw+bw/2}" y="${H}" text-anchor="middle">${2020+i}</text>`).join("")+`<text x="${W}" y="8" text-anchor="end">ROE %</text></svg>`}
+  if(id==="gdp"){const xs=PROV.map(r=>r[2]),ys=PROV.map(r=>r[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    h=`<svg viewBox="0 0 ${W} ${H}">`+PROV.map(r=>`<circle class="${OUT.has(r[0])?"c":"a"}" cx="${4+(r[2]-x0)/(x1-x0)*(W-8)}" cy="${H-16-(r[1]-y0)/(y1-y0)*(H-24)}" r="2.6"/>`).join("")+`<text x="0" y="${H}">cars per 1,000 →</text><text x="${W}" y="${H}" text-anchor="end">GDP per capita ↑</text></svg>`}
+  }catch(e){h=""}
+  return PKC[id]=h}
+/* round 3: case study footer with copy link and next project */
+$$("#workList .item").forEach(it=>{const cs=it.querySelector(".case");if(!cs)return;const f=document.createElement("div");f.className="cnext";
+  f.innerHTML=`<button type="button" class="cl"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 0 1-4-4L5 7.5"/></svg>Copy link to this project</button><button type="button" class="nx"><small>Next project</small><b></b></button>`;
+  cs.appendChild(f);
+  f.querySelector(".cl").addEventListener("click",()=>{const u=location.origin+location.pathname+"#"+it.id;try{navigator.clipboard.writeText(u).then(()=>toast("Link copied"),()=>toast(u))}catch(_){toast(u)}});
+  const nx=f.querySelector(".nx"),vis=()=>$$("#workList .item").filter(x=>!x.hidden),nextOf=()=>{const v=vis(),i=v.indexOf(it);return v[(i+1)%v.length]};
+  const label=()=>{const n=nextOf(),v=vis();nx.querySelector("small").textContent=v.indexOf(n)<v.indexOf(it)?"Back to the first project":"Next project";nx.querySelector("b").innerHTML=n.querySelector("h3").textContent+' <span aria-hidden="true">→</span>';nx.setAttribute("aria-label","Next project: "+n.querySelector("h3").textContent)};
+  label();$("#wfilter").addEventListener("click",()=>setTimeout(label,0));
+  nx.addEventListener("click",()=>{const n=nextOf();if(!n.classList.contains("open"))n.querySelector(".row").click();
+    setTimeout(()=>n.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}),60);history.replaceState(null,"","#"+n.id)})});
 
 /* copy email */
 function copyEmail(){const out=$("#copied"),fb=()=>{const r=document.createRange();r.selectNodeContents($("#email"));const s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent="Email selected, press Ctrl+C to copy";toast("Email selected, press Ctrl+C to copy")};
