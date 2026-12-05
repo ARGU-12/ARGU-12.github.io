@@ -1,0 +1,31 @@
+variable,bin,share,bad_rate,woe,points
+Checking account,0 to 200 DM,0.269,0.394,-0.415,49
+Checking account,"200 DM or more, or salary account",0.063,0.273,0.134,62
+Checking account,No checking account,0.394,0.116,1.184,85
+Checking account,Overdrawn (below 0 DM),0.274,0.479,-0.764,41
+Loan duration,13 to 24 months,0.399,0.319,-0.089,56
+Loan duration,25 to 36 months,0.144,0.386,-0.384,50
+Loan duration,Over 36 months,0.086,0.467,-0.714,42
+Loan duration,Up to 12 months,0.371,0.208,0.492,70
+Credit history,Critical account or loans elsewhere,0.293,0.176,0.699,71
+Credit history,Current loans paid on time,0.517,0.318,-0.083,57
+Credit history,Late payments in the past,0.096,0.328,-0.132,56
+Credit history,"No loans, or all repaid",0.094,0.561,-1.091,39
+Purpose,"Furniture, appliances, business, repairs",0.316,0.335,-0.161,55
+Purpose,"New car, education or other",0.303,0.368,-0.306,51
+Purpose,Radio or TV,0.266,0.226,0.385,67
+Purpose,Used car or retraining,0.116,0.198,0.555,71
+Loan amount,"1,401 to 4,000 DM",0.48,0.241,0.3,65
+Loan amount,"4,001 to 7,000 DM",0.147,0.398,-0.434,49
+Loan amount,"Over 7,000 DM",0.1,0.429,-0.56,47
+Loan amount,"Up to 1,400 DM",0.273,0.304,-0.017,58
+Savings,500 DM or more,0.111,0.154,0.857,78
+Savings,Under 500 DM,0.711,0.359,-0.269,52
+Savings,Unknown or none,0.177,0.153,0.862,78
+Time in current job,1 to 4 years,0.351,0.285,0.075,60
+Time in current job,4 years or more,0.424,0.239,0.311,65
+Time in current job,Under 1 year or unemployed,0.224,0.439,-0.604,46
+Other instalment plans,At a bank or store,0.196,0.445,-0.627,45
+Other instalment plans,No other plans,0.804,0.265,0.175,62
+Housing,Owns home,0.717,0.257,0.214,63
+Housing,Rents or lives for free,0.283,0.409,-0.48,48
