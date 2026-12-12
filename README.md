@@ -36,6 +36,7 @@ Live at **https://argu-12.github.io/**
 - Printing the page (Ctrl P) gives a clean summary without the demos.
 - Light and dark themes. The page also follows "reduce motion" in the system settings.
 - The intro plays once per browser session and never on a direct link. Click or press any key to skip it.
+- English, Turkish and Polish: use the EN / TR / PL switch in the top bar (or the menu on phones), or link straight to `/?lang=tr` or `/?lang=pl`. The choice is remembered. English is the source text in `index.html`; the translations live in `files/i18n/tr.js` and `files/i18n/pl.js`, keyed by the English text, and anything without a translation falls back to English.
 
 ## Data sources
 

@@ -79,5 +79,13 @@ footer{padding:22px 0 30px;font-size:13px;color:var(--muted)}
 </main>
 <footer><div class="in">Arda Güven · Wrocław</div></footer>
 <script>try{var p=decodeURIComponent(location.pathname).slice(0,28)||"/";document.getElementById("path").textContent=p}catch(e){}</script>
+<script>/* Turkish and Polish, for visitors who picked one on the main page */
+(function(){var L;try{L=localStorage.getItem("ag-lang")}catch(e){}var T={
+tr:{lang:"tr",title:"Sayfa bulunamadı · Arda Güven",eb:"Hata 404",h1:"Bu sayfa<br><em>aralığın</em> dışında.",lead:"Bağlantı bozuk ya da sayfa taşınmış. Her şey tek bir sayfada, en iyi başlangıç noktası ana sayfa.",home:"Ana sayfaya dön",work:"Projeleri gör",pg:"Sayfa",res:"Sonuç",found:"Bulundu",tip:"İpucu: her vaka çalışmasının kendi bağlantısı var, örneğin /#fx veya /#credit.",built:"© Arda Güven",aria:"Bu sayfa için yapılan tablo araması #N/A döndürüyor"},
+pl:{lang:"pl",title:"Nie znaleziono strony · Arda Güven",eb:"Błąd 404",h1:"Tej strony nie ma<br>w <em>zakresie.</em>",lead:"Link jest uszkodzony albo strona została przeniesiona. Wszystko jest na jednej stronie, więc najlepiej zacząć od strony głównej.",home:"Wróć na stronę główną",work:"Zobacz projekty",pg:"Strona",res:"Wynik",found:"Znaleziono",tip:"Wskazówka: każde studium przypadku ma własny link, np. /#fx lub /#credit.",built:"© Arda Güven",aria:"Wyszukiwanie tej strony w arkuszu zwraca #N/A"}}[L];
+if(!T)return;var q=function(s){return document.querySelector(s)},d=document.documentElement;d.lang=T.lang;document.title=T.title;
+q("header a").textContent=T.built;q(".eyebrow").textContent=T.eb;q("h1").innerHTML=T.h1;q(".lead").textContent=T.lead;
+var b=document.querySelectorAll(".cta a");b[0].innerHTML=T.home+' <span aria-hidden="true">→</span>';b[1].textContent=T.work;
+q(".sheet").setAttribute("aria-label",T.aria);var td=document.querySelectorAll("table td");td[1].textContent=T.pg;td[2].textContent=T.res;td[8].textContent=T.found;td[11].textContent=T.found;q(".note").textContent=T.tip})();</script>
 </body>
 </html>

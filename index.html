@@ -20,10 +20,16 @@
 <meta name="twitter:image" content="https://argu-12.github.io/files/og-card.jpg?v=2">
 <link rel="preload" href="files/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="files/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(){var d=document.documentElement;try{if(localStorage.getItem("ag-theme")==="dark")d.dataset.theme="dark"}catch(e){}
+<script>(function(){var d=document.documentElement,L="en";try{if(localStorage.getItem("ag-theme")==="dark")d.dataset.theme="dark"}catch(e){}
+try{var q=new URLSearchParams(location.search).get("lang");if(/^(en|tr|pl)$/.test(q||"")){L=q;localStorage.setItem("ag-lang",q)}else if(/^(tr|pl)$/.test(localStorage.getItem("ag-lang")||""))L=localStorage.getItem("ag-lang")}catch(e){}
+if(L!=="en"){d.lang=L;d.classList.add("i18n");document.write('<script src="files/i18n/'+L+'.js?v=1"><\/script>');setTimeout(function(){d.classList.remove("i18n")},2500)}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("rv");try{if(!sessionStorage.getItem("ag-intro")&&!location.hash)d.classList.add("say-hi")}catch(e){}}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Arda Güven", "url": "https://argu-12.github.io/", "image": "https://argu-12.github.io/files/arda-guven.jpg", "jobTitle": "Accounts Payable", "worksFor": {"@type": "Organization", "name": "Gates Corporation"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Wrocław University of Economics and Business"}, "address": {"@type": "PostalAddress", "addressLocality": "Wrocław", "addressCountry": "PL"}, "email": "mailto:aguven1212@gmail.com", "sameAs": ["https://linkedin.com/in/arda-guven-890879271", "https://github.com/ARGU-12"], "knowsAbout": ["Excel VBA", "SAP", "SQL", "Python", "R", "Power BI", "AI agents", "Financial analysis", "Risk management", "Value at Risk", "Credit scoring"]}</script>
 <link rel="canonical" href="https://argu-12.github.io/">
+<link rel="alternate" hreflang="en" href="https://argu-12.github.io/">
+<link rel="alternate" hreflang="tr" href="https://argu-12.github.io/?lang=tr">
+<link rel="alternate" hreflang="pl" href="https://argu-12.github.io/?lang=pl">
+<link rel="alternate" hreflang="x-default" href="https://argu-12.github.io/">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="files/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="files/icons/apple-touch-icon.png">
@@ -64,6 +70,13 @@ nav.top a:hover::after{transform:translateX(-50%) scale(1)}
 .brand .c{display:inline-block;transition:transform .6s cubic-bezier(.7,0,.2,1)}
 .brand:hover .c{transform:rotate(360deg)}
 .theme{background:var(--surface);border:1px solid var(--rule);color:inherit;border-radius:999px;padding:6px 12px;font:400 13px var(--display);cursor:pointer}
+html.i18n body{opacity:0}
+.lang{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:2px;background:var(--surface);font:400 12.5px var(--display)}
+nav.top .lang a{padding:4px 9px;border-radius:999px;color:var(--muted);letter-spacing:.02em;transition:background .25s,color .25s}
+nav.top .lang a::after{display:none}
+nav.top .lang a:hover{color:var(--ink)}
+nav.top .lang a[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.menu .mrow.mlang a[aria-current="true"]{background:#f2f3f6;color:#141519}
 
 /* hero */
 .hero{background:var(--hero);position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
@@ -596,6 +609,7 @@ html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
     <li><a href="#contact">Contact</a></li>
     <li class="hide"><button class="kbtn" id="kOpen" type="button" aria-keyshortcuts="Control+K Meta+K">Search <kbd id="kKey">Ctrl K</kbd></button></li>
     <li><button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Dark</button></li>
+    <li><span class="lang" role="group" aria-label="Language"><a href="?lang=en" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="?lang=tr" hreflang="tr" lang="tr" data-lang="tr" title="Türkçe">TR</a><a href="?lang=pl" hreflang="pl" lang="pl" data-lang="pl" title="Polski">PL</a></span></li>
   </ul>
 </div></nav>
 
@@ -614,6 +628,11 @@ html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
     <button type="button" id="mSearch">Search the site</button>
     <button type="button" id="mTheme">Dark theme</button>
     <a href="files/Arda-Guven-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+  </div>
+  <div class="mrow mlang" role="group" aria-label="Language">
+    <a href="?lang=en" hreflang="en" lang="en" data-lang="en">English</a>
+    <a href="?lang=tr" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a>
+    <a href="?lang=pl" hreflang="pl" lang="pl" data-lang="pl">Polski</a>
   </div>
   <div class="mrow">
     <a href="https://linkedin.com/in/arda-guven-890879271" target="_blank" rel="noopener">LinkedIn</a>
@@ -1180,13 +1199,33 @@ const SC=[["Checking account",[["Overdrawn (below 0 DM)",41,47.9],["0 to 200 DM"
 const SCG=[465,469,472,478,479,481,482,482,489,489,491,493,494,494,494,495,495,496,496,501,505,506,506,507,507,507,507,508,508,509,509,510,511,512,512,514,514,514,514,515,516,517,517,517,518,518,518,518,518,519,519,519,521,521,522,522,522,523,523,524,524,524,524,526,527,528,528,529,530,530,531,531,532,533,535,535,535,536,536,537,538,538,538,539,539,540,540,540,541,542,543,543,543,543,544,545,545,545,545,545,545,545,546,547,547,548,549,549,549,549,549,549,549,549,549,550,550,551,552,552,552,553,553,553,554,554,555,555,557,557,557,557,558,559,559,559,560,560,561,562,562,563,564,564,564,565,565,565,565,565,566,566,569,569,571,571,571,572,573,574,574,574,574,574,575,576,577,577,577,577,577,578,579,581,581,581,583,584,584,585,586,586,586,586,588,588,589,590,590,592,592,592,595,596,598,598,598,599,600,600,600,600,603,604,609,610,612,619,619,621],SCB=[446,448,451,451,452,464,464,469,470,470,471,474,477,477,479,480,481,482,482,484,486,487,488,488,490,491,491,492,494,494,494,494,494,495,495,496,500,501,501,502,502,502,503,504,505,507,507,507,507,507,509,509,510,510,513,514,515,515,516,517,517,519,519,520,522,522,523,525,526,527,529,530,531,535,535,540,541,541,546,549,551,552,553,559,563,565,565,571,584,586];
 
 const root=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* languages: English is the page source; Turkish and Polish come from files/i18n/<lang>.js (loaded in the head) */
+const TRD=window.AG_I18N||{},LANG=TRD.__lang&&root.lang===TRD.__lang?root.lang:"en",LOC={en:"en-US",tr:"tr-TR",pl:"pl-PL"}[LANG];
+const t=(s,v)=>{let r=LANG==="en"?null:TRD[s];if(r==null){r=s;if(LANG!=="en")(window.AG_MISS||(window.AG_MISS=new Set)).add(s)}if(typeof r==="function")r=r(v||{});if(v)r=r.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m);return r};
+const dn=x=>LANG==="en"?String(x):String(x).replace(/(\d)\.(\d)/g,"$1,$2");
+const pct=x=>LANG==="tr"?"%"+dn(x):dn(x)+"%";
+(()=>{if(LANG!=="en"){
+  const INL=new Set(["B","I","EM","STRONG","A","BR","SUP","SUB","KBD","SPAN","SMALL","CODE","ABBR","U","S","MARK","TIME","Q"]),norm=x=>x.replace(/\s+/g," ").trim(),word=/[A-Za-z]/;
+  const unit=el=>[...el.querySelectorAll("*")].every(c=>INL.has(c.tagName)||c.closest("svg"));
+  (function walk(el){for(const c of el.children){const tg=c.tagName.toLowerCase();if(tg==="script"||tg==="style"||tg==="svg"||!word.test(c.textContent))continue;
+    if(unit(c)){const k=norm(c.innerHTML);if(TRD[k]!=null)c.innerHTML=TRD[k];else(window.AG_MISS||(window.AG_MISS=new Set)).add(k);continue}
+    for(const n of c.childNodes)if(n.nodeType===3&&word.test(n.nodeValue)){const k=norm(n.nodeValue);if(TRD[k]!=null)n.nodeValue=n.nodeValue.replace(k,TRD[k])}
+    walk(c)}})(document.body);
+  $$("[aria-label],[placeholder],[alt],[title],[data-peek],[data-peeksub]").forEach(el=>["aria-label","placeholder","alt","title","data-peek","data-peeksub"].forEach(a=>{const v=el.getAttribute(a);if(v&&TRD[norm(v)]!=null)el.setAttribute(a,TRD[norm(v)])}));
+  if(TRD.__title)document.title=TRD.__title;const md=document.querySelector('meta[name="description"]');if(md&&TRD.__desc)md.content=TRD.__desc}
+  root.classList.remove("i18n");
+  $$("[data-lang]").forEach(a=>{if(a.dataset.lang===LANG)a.setAttribute("aria-current","true");
+    a.addEventListener("click",e=>{e.preventDefault();try{localStorage.setItem("ag-lang",a.dataset.lang);sessionStorage.setItem("ag-intro","1");sessionStorage.setItem("ag-y",String(Math.round(scrollY)))}catch(_){}
+      location.href=location.pathname+(a.dataset.lang==="en"?"":"?lang="+a.dataset.lang)+location.hash})});
+  try{const y=sessionStorage.getItem("ag-y");if(y!=null){sessionStorage.removeItem("ag-y");if(!location.hash)addEventListener("load",()=>scrollTo(0,+y))}}catch(_){}})();
 const css=v=>getComputedStyle(root).getPropertyValue(v).trim();
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
-const fmt=(n,d=0)=>Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
-const pln=n=>Math.abs(n)>=1e6?(n/1e6).toFixed(2)+"M":Math.abs(n)>=1e3?Math.round(n/1e3)+"k":String(n);
+const fmt=(n,d=0)=>Number(n).toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});
+const pln=n=>dn(Math.abs(n)>=1e6?(n/1e6).toFixed(2)+"M":Math.abs(n)>=1e3?Math.round(n/1e3)+"k":String(n));
 
 /* theme: light by default, dark on request */
-const syncThemeBtn=()=>{const d=root.dataset.theme==="dark";$("#themeBtn").textContent=d?"Light":"Dark";$("#mTheme").textContent=d?"Light theme":"Dark theme";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#1d1f25":"#e6e8ee"};syncThemeBtn();
+const syncThemeBtn=()=>{const d=root.dataset.theme==="dark";$("#themeBtn").textContent=t(d?"Light":"Dark");$("#mTheme").textContent=t(d?"Light theme":"Dark theme");const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#1d1f25":"#e6e8ee"};syncThemeBtn();
 const flipTheme=()=>{if(root.dataset.theme==="dark")delete root.dataset.theme;else root.dataset.theme="dark";try{localStorage.setItem("ag-theme",root.dataset.theme||"light")}catch(e){}syncThemeBtn();setTimeout(redrawOpen,60)};
 $("#themeBtn").addEventListener("click",e=>{const b=e.currentTarget.getBoundingClientRect(),mx=e.clientX||(b.width?b.left+b.width/2:innerWidth/2),my=e.clientY||(b.width?b.top+b.height/2:innerHeight/2);
   if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches){root.classList.add("vt");const t=document.startViewTransition(flipTheme);
@@ -1212,7 +1251,7 @@ $("#themeBtn").addEventListener("click",e=>{const b=e.currentTarget.getBoundingC
 /* count-up, final values are already in the HTML */
 (()=>{if(reduce||!("IntersectionObserver"in window))return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.to,suf=el.dataset.suf||"",t0=performance.now();
-    (function f(t){const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+    (function f(t){const p=Math.min(1,(t-t0)/1300);const n=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=suf==="%"?pct(n):n+suf;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
   $$("[data-to]").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)io.observe(el)});})();
 
 /* magnetic circles */
@@ -1241,16 +1280,16 @@ const leg={labels:{boxWidth:10,boxHeight:10,usePointStyle:true}};
 
 /* 1. AP reconciliation demo (made-up data) */
 const REC=[["INV-1041","Northwind Parts",12480,12480,true],["INV-1042","Northwind Parts",3150,3150,false],["INV-1043","Baltic Logistics",8900,8090,false],["INV-1044","Baltic Logistics",2275.5,null,false],["INV-1044","Baltic Logistics",2275.5,null,false],["INV-1045","Odra Metals",15600,15600,true],["INV-1046","Odra Metals",4320,4320,false],["INV-1047","Silesia Packaging",1980,1980,true],["INV-1048","Silesia Packaging",6410,6410,true],["INV-1049","Karkonosze Tools",990,990,false]];
-function recRender(){$("#recTbl tbody").innerHTML=REC.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${fmt(r[2],2)}</td><td class="r">${r[3]==null?"—":fmt(r[3],2)}</td><td>${r[3]==null?"—":r[4]?"Yes":"No"}</td><td><span class="badge">Not checked</span></td></tr>`).join("")}
-function recCheck(){const seen={};return REC.map(r=>{const key=r[0]+"|"+r[2];if(seen[key])return["dup","Duplicate on statement"];seen[key]=1;
-  if(r[3]==null)return["bad","Missing in ledger"];if(Math.abs(r[2]-r[3])>.005)return["bad","Differs by "+fmt(r[2]-r[3],2)];return r[4]?["ok","Matched, paid"]:["open","Matched, unpaid"]})}
+function recRender(){$("#recTbl tbody").innerHTML=REC.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${fmt(r[2],2)}</td><td class="r">${r[3]==null?"—":fmt(r[3],2)}</td><td>${r[3]==null?"—":t(r[4]?"Yes":"No")}</td><td><span class="badge">${t("Not checked")}</span></td></tr>`).join("")}
+function recCheck(){const seen={};return REC.map(r=>{const key=r[0]+"|"+r[2];if(seen[key])return["dup",t("Duplicate on statement")];seen[key]=1;
+  if(r[3]==null)return["bad",t("Missing in ledger")];if(Math.abs(r[2]-r[3])>.005)return["bad",t("Differs by {n}",{n:fmt(r[2]-r[3],2)})];return r[4]?["ok",t("Matched, paid")]:["open",t("Matched, unpaid")]})}
 const CLS={ok:"b-ok",open:"b-open",bad:"b-bad",dup:"b-dup"};
 recRender();
 $("#recRun").addEventListener("click",()=>{const res=recCheck();recRender();const rows=$$("#recTbl tbody tr"),t0=performance.now();$("#recRun").disabled=true;
   res.forEach((r,i)=>setTimeout(()=>{rows[i].lastElementChild.innerHTML=`<span class="badge ${CLS[r[0]]}">${r[1]}</span>`;rows[i].classList.add("flash");setTimeout(()=>rows[i].classList.remove("flash"),450);
     if(i===res.length-1){const n=k=>res.filter(x=>x[0]===k).length;$("#recRun").disabled=false;
-      $("#recSum").innerHTML=`<span class="badge b-ok">${n("ok")} matched, paid</span><span class="badge b-open">${n("open")} open</span><span class="badge b-bad">${n("bad")} to investigate</span><span class="badge b-dup">${n("dup")} duplicate</span><span class="timer">${res.length} lines checked in ${((performance.now()-t0)/1000).toFixed(1)} s</span>`}},reduce?0:i*130))});
-$("#recReset").addEventListener("click",()=>{recRender();$("#recSum").innerHTML='<span class="note">Reset. Press <b>Run reconciliation</b> to check every line again.</span>'});
+      $("#recSum").innerHTML=`<span class="badge b-ok">${t("{n} matched, paid",{n:n("ok")})}</span><span class="badge b-open">${t("{n} open",{n:n("open")})}</span><span class="badge b-bad">${t("{n} to investigate",{n:n("bad")})}</span><span class="badge b-dup">${t("{n} duplicate",{n:n("dup")})}</span><span class="timer">${t("{n} lines checked in {s} s",{n:res.length,s:dn(((performance.now()-t0)/1000).toFixed(1))})}</span>`}},reduce?0:i*130))});
+$("#recReset").addEventListener("click",()=>{recRender();$("#recSum").innerHTML='<span class="note">'+t("Reset. Press <b>Run reconciliation</b> to check every line again.")+'</span>'});
 /* Invoice AI agent simulation (made-up data) */
 const AGI={"INV-24017":["Northwind Parts","4500123",[["Drive belt kit",20,41.5],["Pulley set",10,88]]],
   "INV-24022":["Odra Metals","4500131",[["Steel bracket",12,15.2],["Bolt pack M8",40,2.35]]],
@@ -1266,77 +1305,77 @@ let agT=[];
 function agRun(){agT.forEach(clearTimeout);agT=[];const id=$("#agInv").value.trim().toUpperCase(),inv=AGI[id],log=$("#agLog"),body=$("#agOut tbody"),d=reduce?0:420;
   $$("#agChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.i===id));log.innerHTML="";body.innerHTML="";
   const say=(t,k,cls)=>agT.push(setTimeout(()=>{const li=document.createElement("li");li.className=cls||"";li.textContent=t;log.appendChild(li)},k*d));
-  if(!inv){say(`Looking up ${id||"(empty)"}…`,0);say("Not found in the invoice export. Nothing was filled.",1,"warn");agT.push(setTimeout(()=>{body.innerHTML='<tr><td colspan="8" class="note">No rows. Try INV-24017, INV-24022 or INV-24031.</td></tr>';$("#agSum").innerHTML='<span class="badge b-bad">Invoice not found</span>'},d));return}
+  if(!inv){say(t("Looking up {id}…",{id:id||t("(empty)")}),0);say(t("Not found in the invoice export. Nothing was filled."),1,"warn");agT.push(setTimeout(()=>{body.innerHTML='<tr><td colspan="8" class="note">'+t("No rows. Try INV-24017, INV-24022 or INV-24031.")+'</td></tr>';$("#agSum").innerHTML='<span class="badge b-bad">'+t("Invoice not found")+'</span>'},d));return}
   const [ven,po,lines]=inv,p=AGP[po];let flags=0;
-  say(`Found ${id} from ${ven}, PO ${po}`,0);say(`Read ${lines.length} invoice line${lines.length>1?"s":""} and the goods receipt`,1);say("Filling the import template…",2);
-  lines.forEach((l,i)=>{const [pp,gr]=p.items[l[0]];let ck=["ok","Matches PO and GR"];
-    if(l[2]!==pp)ck=["bad",`Price ${l[2].toFixed(2)} vs PO ${pp.toFixed(2)}`];else if(l[1]>gr)ck=["open",`Qty ${l[1]} vs ${gr} received`];
+  say(t("Found {id} from {ven}, PO {po}",{id,ven,po}),0);say(t(lines.length>1?"Read {n} invoice lines and the goods receipt":"Read {n} invoice line and the goods receipt",{n:lines.length}),1);say(t("Filling the import template…"),2);
+  lines.forEach((l,i)=>{const [pp,gr]=p.items[l[0]];let ck=["ok",t("Matches PO and GR")];
+    if(l[2]!==pp)ck=["bad",t("Price {a} vs PO {b}",{a:dn(l[2].toFixed(2)),b:dn(pp.toFixed(2))})];else if(l[1]>gr)ck=["open",t("Qty {a} vs {b} received",{a:l[1],b:gr})];
     if(ck[0]!=="ok")flags++;
-    agT.push(setTimeout(()=>{const tr=document.createElement("tr");tr.className="flash";tr.innerHTML=`<td>${id}</td><td>${ven}</td><td>${po}</td><td>${l[0]}</td><td class="r">${l[1]}</td><td class="r">${l[2].toFixed(2)}</td><td>${p.cc}</td><td><span class="badge ${CLS[ck[0]]}">${ck[1]}</span></td>`;body.appendChild(tr);setTimeout(()=>tr.classList.remove("flash"),450)},(3+i)*d))});
-  const end=3+lines.length;say(flags?`Cross-check done: ${flags} line${flags>1?"s":""} flagged for review`:"Cross-check done: everything matches",end,flags?"warn":"done");
-  agT.push(setTimeout(()=>{$("#agSum").innerHTML=`<span class="badge b-ok">${lines.length-flags} ready to import</span>${flags?`<span class="badge b-bad">${flags} to review</span>`:""}<span class="timer">Template filled from 1 invoice number</span>`},end*d))}
-function drawGates(){const c=C();mk("cGates",{type:"bar",data:{labels:["By hand","Open GR checker","AI agent"],datasets:[{data:[7,2.5,2],backgroundColor:[c.rule,alpha(c.accent,.55),c.accent],borderRadius:8,barThickness:34}]},
-  options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>["~7 min","2–3 min","~2 min"][x.dataIndex]}}},scales:{x:{beginAtZero:true,max:8,ticks:{callback:v=>v+" min"}},y:{grid:{display:false},ticks:{color:c.ink,font:{size:13}}}}}})}
+    agT.push(setTimeout(()=>{const tr=document.createElement("tr");tr.className="flash";tr.innerHTML=`<td>${id}</td><td>${ven}</td><td>${po}</td><td>${l[0]}</td><td class="r">${l[1]}</td><td class="r">${dn(l[2].toFixed(2))}</td><td>${t(p.cc)}</td><td><span class="badge ${CLS[ck[0]]}">${ck[1]}</span></td>`;body.appendChild(tr);setTimeout(()=>tr.classList.remove("flash"),450)},(3+i)*d))});
+  const end=3+lines.length;say(flags?t(flags>1?"Cross-check done: {n} lines flagged for review":"Cross-check done: {n} line flagged for review",{n:flags}):t("Cross-check done: everything matches"),end,flags?"warn":"done");
+  agT.push(setTimeout(()=>{$("#agSum").innerHTML=`<span class="badge b-ok">${t("{n} ready to import",{n:lines.length-flags})}</span>${flags?`<span class="badge b-bad">${t("{n} to review",{n:flags})}</span>`:""}<span class="timer">${t("Template filled from 1 invoice number")}</span>`},end*d))}
+function drawGates(){const c=C();mk("cGates",{type:"bar",data:{labels:[t("By hand"),t("Open GR checker"),t("AI agent")],datasets:[{data:[7,2.5,2],backgroundColor:[c.rule,alpha(c.accent,.55),c.accent],borderRadius:8,barThickness:34}]},
+  options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>[t("~7 min"),t("2–3 min"),t("~2 min")][x.dataIndex]}}},scales:{x:{beginAtZero:true,max:8,ticks:{callback:v=>t("{n} min",{n:dn(v)})}},y:{grid:{display:false},ticks:{color:c.ink,font:{size:13}}}}}})}
 /* Vendor email agent simulation (made-up data) */
 const MLI=[["Odra Metals","accounts@odra-metals.example","Payment reference for invoice OM-8812?","OM-8812"],
   ["Baltic Logistics","billing@baltic-log.example","Remittance details, invoice BL-2290","BL-2290"],
   ["Karkonosze Tools","finance@k-tools.example","Has invoice KT-0457 been paid?","KT-0457"]];
 const MLP=[["Northwind Parts","NW-1033","12 400.00 EUR","18 Nov","PAY-11-0418"],["Odra Metals","OM-8812","3 182.40 EUR","20 Nov","PAY-11-0452"],["Silesia Packaging","SP-7710","920.00 EUR","21 Nov","PAY-11-0467"],["Baltic Logistics","BL-2290","1 450.00 EUR","24 Nov","PAY-11-0491"]];
-function mlInit(){$("#mlInbox").innerHTML=MLI.map((m,i)=>`<li data-i="${i}"><b>${m[0]}</b><span>${m[2]}</span></li>`).join("");$("#mlCount").textContent=MLI.length+" new";
-  $("#mlPay").innerHTML="<thead><tr><th>Vendor</th><th>Invoice</th><th class=\"r\">Amount</th><th>Paid</th><th>Reference</th></tr></thead><tbody>"+MLP.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")+"</tbody>";
+function mlInit(){$("#mlInbox").innerHTML=MLI.map((m,i)=>`<li data-i="${i}"><b>${m[0]}</b><span>${m[2]}</span></li>`).join("");$("#mlCount").textContent=t("{n} new",{n:MLI.length});
+  $("#mlPay").innerHTML=`<thead><tr><th>${t("Vendor")}</th><th>${t("Invoice")}</th><th class="r">${t("Amount")}</th><th>${t("Paid")}</th><th>${t("Reference")}</th></tr></thead><tbody>`+MLP.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")+"</tbody>";
   $("#mlProps").innerHTML="";$("#mlRun").disabled=false}
 mlInit();
 let mlT=[];
 function mlSummary(){const c=$$("#mlProps .prop"),n=s=>c.filter(x=>x.dataset.s===s).length;if(!c.length)return;
-  $("#mlSum").innerHTML=`<span class="badge b-ok">${n("sent")} sent</span><span class="badge b-open">${n("wait")} waiting for you</span>${n("person")?`<span class="badge b-bad">${n("person")} left for a person</span>`:""}${n("skip")?`<span class="badge">${n("skip")} skipped</span>`:""}`}
+  $("#mlSum").innerHTML=`<span class="badge b-ok">${t("{n} sent",{n:n("sent")})}</span><span class="badge b-open">${t("{n} waiting for you",{n:n("wait")})}</span>${n("person")?`<span class="badge b-bad">${t("{n} left for a person",{n:n("person")})}</span>`:""}${n("skip")?`<span class="badge">${t("{n} skipped",{n:n("skip")})}</span>`:""}`}
 $("#mlRun").addEventListener("click",()=>{mlInit();$("#mlRun").disabled=true;const d=reduce?0:500,rows=$$("#mlPay tbody tr");
   MLI.forEach((m,i)=>mlT.push(setTimeout(()=>{const k=MLP.findIndex(r=>r[0]===m[0]&&r[1]===m[3]),li=$$("#mlInbox li")[i],box=document.createElement("div");li.classList.add("read");
     if(k>=0){const r=MLP[k];rows[k].classList.add("flash");rows[k].children[4].classList.add("hl");setTimeout(()=>rows[k].classList.remove("flash"),600);
-      box.className="prop";box.dataset.s="wait";box.innerHTML=`<div class="ph"><span>To ${m[1]}</span><span class="badge b-ok">Match found</span></div><p class="pb">Hello,<br>invoice ${r[1]} (${r[2]}) was paid on ${r[3]} with payment reference <b>${r[4]}</b>.<br>Kind regards</p><div class="pf"><span class="timer">Source: shared payments file, row ${k+2}</span><span class="acts"><button class="btn" type="button" data-a="send">Approve &amp; send</button><button class="btn ghost" type="button" data-a="skip">Skip</button></span></div>`}
-    else{box.className="prop";box.dataset.s="person";box.innerHTML=`<div class="ph"><span>From ${m[0]}</span><span class="badge b-bad">No payment found</span></div><p class="pb">Invoice ${m[3]} is not in the shared payments file yet, so the agent drafted nothing and left this email for a person to check.</p>`}
+      box.className="prop";box.dataset.s="wait";box.innerHTML=`<div class="ph"><span>${t("To {a}",{a:m[1]})}</span><span class="badge b-ok">${t("Match found")}</span></div><p class="pb">Hello,<br>invoice ${r[1]} (${r[2]}) was paid on ${r[3]} with payment reference <b>${r[4]}</b>.<br>Kind regards</p><div class="pf"><span class="timer">${t("Source: shared payments file, row {n}",{n:k+2})}</span><span class="acts"><button class="btn" type="button" data-a="send">${t("Approve &amp; send")}</button><button class="btn ghost" type="button" data-a="skip">${t("Skip")}</button></span></div>`}
+    else{box.className="prop";box.dataset.s="person";box.innerHTML=`<div class="ph"><span>${t("From {a}",{a:m[0]})}</span><span class="badge b-bad">${t("No payment found")}</span></div><p class="pb">${t("Invoice {id} is not in the shared payments file yet, so the agent drafted nothing and left this email for a person to check.",{id:m[3]})}</p>`}
     $("#mlProps").appendChild(box);if(i===MLI.length-1)$("#mlRun").disabled=false;mlSummary()},(i+1)*d)))});
 $("#mlProps").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const p=b.closest(".prop"),sent=b.dataset.a==="send";p.dataset.s=sent?"sent":"skip";
-  p.querySelector(".acts").innerHTML=`<span class="badge ${sent?"b-ok":""}">${sent?"Sent after your approval":"Skipped"}</span>`;mlSummary()});
-$("#mlReset").addEventListener("click",()=>{mlT.forEach(clearTimeout);mlT=[];mlInit();$("#mlSum").innerHTML='<span class="note">Reset. Press <b>Run morning check</b> to run it again.</span>'});
+  p.querySelector(".acts").innerHTML=`<span class="badge ${sent?"b-ok":""}">${t(sent?"Sent after your approval":"Skipped")}</span>`;mlSummary()});
+$("#mlReset").addEventListener("click",()=>{mlT.forEach(clearTimeout);mlT=[];mlInit();$("#mlSum").innerHTML='<span class="note">'+t("Reset. Press <b>Run morning check</b> to run it again.")+'</span>'});
 /* Open GR checker demo (made-up data) */
 const GRB=[["B-5501","Northwind Parts","4500123",40],["B-5502","Odra Metals","4500131",12],["B-5503","Baltic Logistics","4500140",1],["B-5504","Silesia Packaging","4500152",300],["B-5505","Karkonosze Tools","4500167",25],["B-5506","Northwind Parts","4500123",10]];
 const GRS={"4500123":[60,10],"4500131":[0,0],"4500140":[1,0],"4500152":[150,0],"4500167":[25,25]};
 const GRE={"4500123":"Plant 1 · Maintenance","4500131":"Plant 2 · Production","4500140":"Logistics","4500152":"Plant 1 · Packaging","4500167":"Plant 2 · Tooling"};
-function grTables(){const t=(h,rows)=>"<thead><tr>"+h.map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(v=>`<td>${v}</td>`).join("")+"</tr>").join("")+"</tbody>";
-  $("#grB").innerHTML=t(["Invoice","PO","Qty"],GRB.map(r=>[r[0],r[2],r[3]]));
-  $("#grS").innerHTML=t(["PO","Received","Invoiced"],Object.entries(GRS).map(([k,v])=>[k,v[0],v[1]]));
-  $("#grE").innerHTML=t(["PO","Owner"],Object.entries(GRE));
-  $("#grOut tbody").innerHTML=GRB.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="r">${r[3]}</td><td class="r">—</td><td>—</td><td><span class="badge">Not checked</span></td></tr>`).join("")}
+function grTables(){const tt=t,tb=(h,rows)=>"<thead><tr>"+h.map(x=>`<th>${tt(x)}</th>`).join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(v=>`<td>${v}</td>`).join("")+"</tr>").join("")+"</tbody>";
+  $("#grB").innerHTML=tb(["Invoice","PO","Qty"],GRB.map(r=>[r[0],r[2],r[3]]));
+  $("#grS").innerHTML=tb(["PO","Received","Invoiced"],Object.entries(GRS).map(([k,v])=>[k,v[0],v[1]]));
+  $("#grE").innerHTML=tb(["PO","Owner"],Object.entries(GRE).map(([k,v])=>[k,tt(v)]));
+  $("#grOut tbody").innerHTML=GRB.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="r">${r[3]}</td><td class="r">—</td><td>—</td><td><span class="badge">${tt("Not checked")}</span></td></tr>`).join("")}
 grTables();
 $("#grRun").addEventListener("click",()=>{grTables();const open={};Object.entries(GRS).forEach(([k,v])=>open[k]=v[0]-v[1]);const rows=$$("#grOut tbody tr"),res=[];$("#grRun").disabled=true;
   GRB.forEach((r,i)=>{const o=open[r[2]];let st;
-    if(o<=0)st=["bad","No open GR, check with "+GRE[r[2]].split(" · ").pop()];
-    else if(o>=r[3]){st=["ok","Open GR, ready to post"];open[r[2]]-=r[3]}
-    else{st=["open",`Partial GR, ${o} of ${r[3]} received`];open[r[2]]=0}
+    if(o<=0)st=["bad",t("No open GR, check with {who}",{who:t(GRE[r[2]].split(" · ").pop())})];
+    else if(o>=r[3]){st=["ok",t("Open GR, ready to post")];open[r[2]]-=r[3]}
+    else{st=["open",t("Partial GR, {a} of {b} received",{a:o,b:r[3]})];open[r[2]]=0}
     res.push(st[0]);
-    setTimeout(()=>{const c=rows[i].children;c[4].textContent=o;c[4].classList.add("hl");c[5].textContent=GRE[r[2]];c[6].innerHTML=`<span class="badge ${CLS[st[0]]}">${st[1]}</span>`;rows[i].classList.add("flash");setTimeout(()=>rows[i].classList.remove("flash"),450);
-      if(i===GRB.length-1){const n=k=>res.filter(x=>x===k).length;$("#grRun").disabled=false;$("#grSum").innerHTML=`<span class="badge b-ok">${n("ok")} ready to post</span><span class="badge b-open">${n("open")} partial</span><span class="badge b-bad">${n("bad")} no open GR</span><span class="timer">0 SAP lookups needed</span>`}},reduce?0:i*160)})});
-$("#grReset").addEventListener("click",()=>{grTables();$("#grSum").innerHTML='<span class="note">Reset. Press <b>Combine sources</b> to run it again.</span>'});
+    setTimeout(()=>{const c=rows[i].children;c[4].textContent=o;c[4].classList.add("hl");c[5].textContent=t(GRE[r[2]]);c[6].innerHTML=`<span class="badge ${CLS[st[0]]}">${st[1]}</span>`;rows[i].classList.add("flash");setTimeout(()=>rows[i].classList.remove("flash"),450);
+      if(i===GRB.length-1){const n=k=>res.filter(x=>x===k).length;$("#grRun").disabled=false;$("#grSum").innerHTML=`<span class="badge b-ok">${t("{n} ready to post",{n:n("ok")})}</span><span class="badge b-open">${t("{n} partial",{n:n("open")})}</span><span class="badge b-bad">${t("{n} no open GR",{n:n("bad")})}</span><span class="timer">${t("0 SAP lookups needed")}</span>`}},reduce?0:i*160)})});
+$("#grReset").addEventListener("click",()=>{grTables();$("#grSum").innerHTML='<span class="note">'+t("Reset. Press <b>Combine sources</b> to run it again.")+'</span>'});
 const VBA=[[60,5]],vbaV=()=>0;
-function drawVba(){const d=VBA[+vbaV()],c=C();mk("cVba",{type:"bar",data:{labels:["Manual","With my VBA tool"],datasets:[{data:d,backgroundColor:[c.rule,c.accent],borderRadius:8,barThickness:40}]},
-  options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.raw+" min"}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>v+" min"}},y:{grid:{display:false},ticks:{color:c.ink,font:{size:13}}}}}})}
+function drawVba(){const d=VBA[+vbaV()],c=C();mk("cVba",{type:"bar",data:{labels:[t("Manual"),t("With my VBA tool")],datasets:[{data:d,backgroundColor:[c.rule,c.accent],borderRadius:8,barThickness:40}]},
+  options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>t("{n} min",{n:dn(x.raw)})}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>t("{n} min",{n:dn(v)})}},y:{grid:{display:false},ticks:{color:c.ink,font:{size:13}}}}}})}
 
 const NW={"orders":[[0,0,5,8,76,1863.4,11.61],[0,0,3,8,54,1504.65,55.09],[0,0,3,8,23,3536.6,208.58],[1,2,2,8,60,2037.28,76.07],[1,2,1,8,50,1200.8,125.77],[1,1,7,8,42,351.0,25.83],[1,0,3,8,42,1170.38,76.56],[1,1,0,8,60,1743.36,76.83],[1,2,7,8,60,3016.0,229.24],[2,1,7,8,83,755.0,45.08],[2,1,1,8,83,1614.8,40.26],[2,1,1,8,60,182.4,1.96],[3,0,3,8,37,164.4,4.88],[3,2,0,8,37,1497.0,64.86],[3,2,3,8,23,2467.0,108.26],[3,1,3,8,23,1840.64,54.83],[3,0,3,8,42,1584.0,110.37],[4,1,1,8,60,2924.8,249.06],[4,1,3,8,83,363.6,0.78],[4,1,5,8,83,1106.4,36.71],[4,1,0,8,60,2046.24,183.17],[4,2,3,8,16,447.2,30.54],[5,2,2,8,16,86.4,5.45],[5,2,0,8,23,1903.8,135.35],[6,1,1,8,54,1194.0,91.48],[6,0,3,8,60,1814.8,17.55],[7,1,2,8,76,454.0,8.24],[7,0,5,8,76,246.24,14.68],[7,2,3,8,60,3849.66,189.09],[7,1,7,8,37,557.6,8.12],[7,0,1,8,37,1584.0,11.57],[8,2,2,8,37,717.6,44.12],[8,1,7,8,23,1512.0,4.93],[9,0,6,8,42,1380.6,36.21],[9,2,8,8,5,149.0,8.85],[9,1,8,8,37,415.8,21.19],[9,1,0,8,54,240.0,4.99],[9,0,3,8,5,136.8,0.15],[9,0,6,8,83,1942.0,105.65],[9,0,1,8,60,9921.3,204.47],[9,0,3,8,42,2318.24,45.33],[10,0,6,8,60,1503.0,41.9],[10,1,7,8,42,465.7,27.94],[10,1,2,8,42,1645.0,58.88],[10,2,2,8,60,10191.7,1007.64],[10,2,0,8,37,469.11,10.95],[10,1,2,8,76,240.1,1.43],[10,0,4,8,60,3554.27,171.24],[10,2,3,8,54,1728.52,120.97],[11,1,8,8,42,1152.5,96.72],[11,0,7,8,23,1072.42,36.65],[11,0,4,8,50,2147.4,127.34],[11,2,3,8,54,1013.74,75.89],[11,1,2,8,5,330.0,27.71],[12,2,1,8,60,3120.0,194.67],[12,0,2,8,42,516.47,32.1],[12,1,6,8,42,1994.4,174.2],[12,1,3,8,76,1064.0,27.79],[12,2,7,8,5,464.0,1.93],[13,1,7,8,23,1336.95,97.18],[13,1,0,8,37,903.6,32.35],[13,0,7,8,83,589.0,41.38],[13,0,3,8,83,708.75,23.55],[13,0,5,8,0,814.5,29.46],[14,1,7,8,83,397.8,20.6],[14,0,0,8,23,1083.15,93.25],[14,0,3,8,60,4464.6,364.15],[14,1,0,8,83,625.27,47.22],[14,0,3,8,23,2301.75,203.48],[14,1,4,8,23,1423.0,31.85],[14,0,2,8,54,1768.0,145.63],[15,1,1,8,60,10164.8,810.05],[15,1,3,8,0,878.0,61.02],[15,2,7,8,60,4825.0,398.36],[15,2,2,8,50,114.0,0.58],[15,0,3,8,0,330.0,23.94],[15,1,0,8,23,1270.75,59.25],[15,2,0,8,37,3463.0,170.88],[15,2,4,8,60,923.87,48.92],[16,0,8,8,60,4529.8,3.52],[17,2,2,8,60,1515.6,42.74],[17,0,3,8,54,2310.0,157.55],[17,1,2,8,42,3603.22,91.28],[17,1,2,8,50,1335.0,58.13],[17,1,0,8,60,731.5,42.7],[17,1,5,8,23,1829.76,16.85],[17,1,6,8,16,420.0,33.35],[17,2,8,8,37,1553.5,30.76],[18,1,2,8,37,10952.84,306.07],[18,0,0,8,16,1030.76,79.25],[18,1,5,8,54,906.93,71.49],[18,2,0,8,0,845.8,69.53],[18,0,7,8,60,3812.7,212.98],[18,1,8,8,37,967.82,0.56],[18,1,8,8,5,625.0,53.83],[18,1,0,8,23,1078.69,76.1],[18,1,7,8,42,581.0,53.23],[19,0,1,8,60,16387.5,348.14],[19,0,3,8,60,1539.0,46.69],[19,1,6,8,42,368.93,20.37],[19,1,8,8,37,5502.11,77.78],[20,0,5,8,23,1174.75,33.93],[20,2,2,8,42,500.0,32.01],[20,1,2,8,60,2731.88,31.89],[20,0,3,8,50,245.0,10.22],[20,0,0,8,0,471.2,40.42],[20,1,5,8,5,677.0,44.65],[20,1,7,8,60,3584.0,275.79],[20,1,1,8,76,910.4,62.22],[21,0,0,8,60,2296.0,38.51],[21,1,3,8,60,560.0,1.12],[21,1,5,8,54,1197.95,96.35],[21,0,2,8,0,933.5,1.21],[21,2,0,8,23,2825.3,242.95],[21,1,1,8,54,632.4,43.3],[21,0,2,8,60,6306.24,297.18],[21,0,1,8,37,2160.0,29.59],[21,2,7,8,16,1692.0,149.47],[21,1,7,8,83,1485.8,71.64],[21,2,8,8,5,858.0,31.14],[22,1,0,8,16,86.85,7.98],[22,0,1,8,42,1629.97,136.0],[0,2,4,7,82,440.0,32.38],[0,0,2,7,81,654.06,41.34],[0,0,1,7,6,1176.0,55.28],[1,0,5,7,82,538.6,6.01],[2,1,1,7,82,121.6,1.15],[2,1,4,7,6,1420.0,5.74],[2,2,0,7,17,268.8,24.69],[3,0,8,7,8,88.5,10.19],[3,1,7,7,81,144.8,8.56],[3,2,0,7,8,2436.18,166.31],[4,1,5,7,39,642.06,64.19],[4,0,4,7,39,429.4,19.64],[4,2,3,7,6,7390.2,131.7],[4,0,2,7,8,1549.6,96.04],[5,0,0,7,39,72.96,0.45],[6,0,7,7,21,1622.4,11.26],[6,1,2,7,39,2123.2,95.66],[6,1,5,7,39,360.0,7.93],[7,1,2,7,6,1994.52,156.66],[7,1,2,7,6,1838.2,53.3],[7,1,7,7,81,425.12,7.23],[7,2,3,7,39,331.2,2.74],[7,1,3,7,81,1659.2,25.09],[8,1,3,7,8,1820.8,64.56],[8,2,1,7,81,471.2,4.81],[8,1,5,7,21,756.0,1.35],[9,2,3,7,39,608.4,10.64],[9,0,5,7,39,523.26,42.68],[9,2,3,7,8,2550.0,350.64],[10,1,0,7,8,818.4,11.06],[10,2,0,7,81,2812.0,194.72],[11,0,5,7,6,520.41,8.05],[11,0,8,7,6,1761.0,88.4],[11,0,3,7,6,593.75,59.14],[12,1,6,7,17,424.0,1.85],[12,0,7,7,39,299.25,26.78],[13,2,3,7,6,450.0,30.36],[13,0,7,7,39,55.8,0.87],[13,2,3,7,21,4985.5,487.38],[14,1,1,7,8,1930.4,113.15],[14,0,0,7,24,920.1,30.34],[14,2,7,7,6,660.0,27.94],[14,0,1,7,17,63.0,4.4],[15,0,2,7,8,1296.0,63.2],[16,0,4,7,8,484.26,20.12],[16,0,2,7,8,360.0,16.97],[16,1,1,7,82,139.8,7.79],[16,0,1,7,71,52.35,2.91],[16,2,2,7,82,240.0,11.08],[16,1,3,7,8,1948.5,16.71],[17,2,2,7,21,616.0,37.35],[17,0,1,7,39,2622.76,249.93],[17,1,0,7,21,3687.0,100.6],[17,1,2,7,81,439.6,22.11],[18,2,2,7,81,1788.45,130.94],[18,0,5,7,6,730.0,7.09],[18,1,0,7,8,843.0,63.54],[18,1,1,7,39,475.11,43.26],[18,1,3,7,81,159.0,9.26],[18,0,0,7,81,629.0,49.19],[18,0,1,7,38,649.0,52.51],[18,2,2,7,24,519.0,19.26],[19,1,8,7,8,1979.23,112.27],[19,2,6,7,8,917.0,60.42],[19,0,6,7,17,860.1,32.76],[19,2,5,7,71,108.5,9.19],[20,2,6,7,39,748.8,68.26],[20,0,3,7,38,800.0,19.79],[20,0,7,7,8,1788.63,134.64],[20,2,7,7,8,360.0,19.77],[20,1,2,7,71,2052.5,87.38],[20,1,1,7,24,1733.06,121.82],[20,1,3,7,38,251.5,0.02],[20,1,5,7,38,291.55,15.17],[21,1,4,7,71,210.0,8.8],[21,2,6,7,39,36.0,2.79],[22,1,3,7,8,792.75,38.28],[0,1,3,2,73,3597.9,51.3],[0,1,4,17,13,556.62,22.98],[0,2,8,17,65,2490.5,148.33],[0,0,0,1,19,1614.88,140.51],[0,2,3,11,12,100.8,3.25],[0,2,8,1,19,1873.8,146.06],[0,2,5,16,22,695.62,3.67],[0,2,2,6,84,346.56,25.73],[1,0,0,6,84,1376.0,136.54],[1,0,0,10,47,291.84,26.93],[1,2,7,11,77,420.0,13.84],[1,1,7,16,4,1488.8,92.69],[1,0,1,16,4,613.2,8.98],[1,0,3,15,66,86.5,2.94],[1,0,3,15,66,155.4,12.69],[1,0,3,10,63,80.1,7.45],[1,2,6,18,10,479.4,22.77],[1,2,0,11,77,848.7,21.18],[2,1,1,10,47,608.0,17.68],[2,1,3,2,73,2708.8,6.27],[2,1,6,15,28,1117.8,107.83],[2,1,0,11,77,954.4,63.79],[2,2,0,15,66,498.5,7.56],[2,2,6,11,1,88.8,1.61],[3,2,6,11,77,1191.2,64.5],[3,2,4,6,84,516.0,34.57],[3,2,6,11,55,112.0,0.4],[3,1,3,15,7,982.0,77.92],[3,0,1,16,22,1810.0,63.36],[3,2,3,14,26,1168.0,87.03],[3,2,4,6,84,877.2,0.59],[3,1,6,14,57,285.12,15.51],[3,2,6,5,70,352.6,26.78],[4,0,0,1,19,5398.72,162.33],[4,2,2,14,26,136.3,1.3],[4,2,6,1,56,8593.28,360.63],[4,2,7,11,55,568.8,53.8],[4,2,4,18,69,3471.68,288.43],[4,0,0,18,18,950.0,71.97],[4,1,2,11,2,403.2,22.0],[4,1,7,15,27,136.0,10.14],[4,2,6,5,80,834.2,13.55],[4,1,1,1,19,1689.78,101.95],[5,1,5,17,13,1117.6,1.17],[5,2,0,13,88,459.0,3.94],[5,2,0,18,69,863.6,22.21],[5,2,4,16,22,103.2,5.44],[5,0,3,1,19,2900.0,94.77],[5,2,2,16,4,2222.4,168.64],[5,1,0,12,67,1058.4,93.63],[5,0,1,18,69,1228.8,34.86],[5,0,5,1,19,2090.88,126.38],[5,2,1,1,56,1440.0,122.46],[5,0,4,14,57,716.72,60.26],[5,2,7,5,80,1765.6,27.36],[6,2,0,18,18,3063.0,83.93],[6,1,7,1,19,2713.5,67.88],[6,2,3,1,19,855.01,73.79],[6,0,1,10,47,1591.25,155.97],[6,0,2,0,52,319.2,29.83],[6,1,7,6,84,334.8,3.77],[6,2,7,6,84,720.0,22.72],[6,2,3,5,70,11188.4,70.29],[6,1,3,17,65,2097.6,137.35],[6,0,1,10,25,49.8,3.02],[6,0,3,15,27,338.2,18.69],[6,1,3,1,56,651.0,31.29],[6,0,6,10,63,192.0,11.09],[6,0,3,1,19,4899.2,458.78],[7,2,2,14,57,851.2,73.83],[7,1,2,16,22,321.12,17.92],[7,1,7,18,15,631.6,9.21],[7,0,7,6,84,393.0,19.97],[7,1,2,1,19,1792.0,47.94],[7,0,7,10,63,517.44,13.95],[7,2,2,16,4,1031.7,3.5],[7,0,2,16,4,174.9,9.3],[7,1,3,0,61,443.4,38.82],[7,1,7,6,84,2684.0,180.45],[7,2,6,2,73,3891.0,147.06],[7,0,7,16,22,176.1,16.27],[8,0,1,18,15,156.0,6.17],[8,2,4,2,73,713.3,14.78],[8,1,3,14,26,1609.28,89.0],[8,2,0,5,80,2518.0,145.04],[8,1,7,10,47,235.2,4.93],[8,2,1,18,10,1328.0,45.59],[8,0,7,18,69,1036.8,4.2],[8,1,4,11,55,1249.1,83.49],[8,0,8,2,73,1505.18,68.52],[8,1,4,14,57,558.0,13.02],[8,2,2,18,10,386.2,6.88],[8,1,5,1,56,439.2,5.29],[8,2,7,14,26,259.5,16.96],[9,0,1,11,55,816.3,69.32],[9,0,6,11,2,749.06,47.45],[9,1,2,1,19,8623.45,789.95],[9,2,2,18,51,352.0,32.07],[9,1,3,11,77,4150.05,218.15],[9,2,5,17,13,2314.2,91.76],[9,0,6,12,67,200.0,13.37],[9,1,7,0,11,225.5,17.22],[10,1,6,18,69,2444.31,77.63],[10,1,0,16,4,3192.65,244.79],[10,1,3,6,84,1151.4,58.59],[10,1,4,2,48,946.0,66.69],[10,1,2,1,56,4180.0,339.22],[10,0,6,0,52,110.0,8.12],[10,2,6,18,18,796.35,74.46],[10,0,7,16,22,2222.2,188.04],[10,0,3,11,2,1940.85,15.64],[10,0,0,17,65,1823.8,78.85],[10,2,8,18,10,139.8,4.87],[10,2,5,18,10,355.5,12.36],[10,1,2,18,69,1792.8,178.43],[10,2,6,15,28,683.3,4.32],[10,2,3,14,26,1677.3,72.95],[10,1,1,6,84,1546.3,149.49],[11,0,1,5,70,835.2,9.8],[11,1,1,16,22,2844.5,242.21],[11,0,0,10,63,488.7,22.95],[11,2,2,15,27,155.0,6.54],[11,2,7,1,19,550.59,26.06],[11,1,2,16,4,1501.08,116.43],[11,2,6,11,2,2082.0,84.84],[11,2,2,11,77,838.45,18.56],[11,2,3,18,10,477.0,29.6],[11,1,1,6,84,2237.5,7.28],[12,0,8,10,63,23.8,0.48],[12,0,0,5,80,812.5,55.92],[12,0,1,1,19,4725.0,96.78],[12,2,6,1,56,718.08,35.12],[12,2,5,18,10,493.0,29.98],[12,1,7,5,80,48.75,2.92],[12,0,0,14,26,230.85,7.46],[12,1,5,13,88,808.0,80.65],[12,2,1,6,87,120.0,0.75],[13,0,2,11,1,479.75,43.9],[13,1,0,16,4,1503.6,138.69],[13,2,3,15,28,2775.05,85.46],[13,2,6,1,19,5510.59,477.9],[13,2,7,10,47,1326.22,47.46],[13,0,3,6,84,629.5,1.15],[13,2,6,12,67,500.0,38.64],[13,2,6,5,70,696.0,41.89],[13,2,4,2,48,1434.0,6.2],[14,0,4,16,4,601.83,55.26],[14,1,0,10,63,154.4,4.41],[14,2,0,14,26,1288.39,1.27],[14,1,6,17,65,4666.94,232.42],[14,0,6,1,19,1536.8,78.09],[14,0,1,5,70,570.0,24.39],[14,1,8,16,4,3815.25,95.75],[14,0,1,6,87,412.35,22.76],[14,1,1,11,77,534.85,2.01],[14,2,0,11,2,813.36,4.03],[14,1,2,11,2,375.5,36.13],[14,0,1,1,56,1404.45,96.5],[15,1,3,5,80,3160.6,299.09],[15,1,0,16,4,472.5,13.42],[15,0,6,6,87,642.0,16.72],[15,0,3,1,19,3436.44,272.47],[15,1,5,16,22,2545.0,152.3],[15,0,0,10,25,93.5,4.98],[15,1,3,0,61,706.0,22.57],[16,0,3,18,18,655.0,16.56],[16,0,1,10,63,1624.5,89.9],[16,0,6,17,13,1890.5,96.65],[16,2,0,16,4,1459.0,110.11],[16,0,5,5,80,736.0,69.19],[16,2,0,17,13,2311.7,31.43],[16,0,5,1,56,1912.85,117.33],[16,0,8,6,84,1590.56,79.3],[16,2,2,17,65,1631.48,130.79],[16,2,1,18,51,252.0,1.39],[16,0,2,10,25,88.0,7.7],[16,2,5,10,47,55.2,2.38],[16,2,2,17,65,1644.6,138.17],[16,2,2,11,1,320.0,11.99],[17,0,3,2,48,2917.0,155.64],[17,0,2,16,22,4337.0,328.74],[17,2,5,1,19,2286.0,145.45],[17,2,3,2,73,28.0,1.59],[17,0,2,5,80,1684.27,65.06],[17,1,8,1,19,344.0,11.19],[17,2,0,1,19,2030.4,96.43],[17,0,3,16,22,868.75,48.2],[17,2,0,1,19,6635.27,351.53],[17,0,2,16,4,96.5,6.79],[17,2,1,6,84,975.88,73.16],[17,2,8,0,11,12.5,1.1],[17,2,3,10,47,1488.0,70.09],[17,2,0,13,88,399.85,23.79],[17,1,7,1,19,2158.0,126.66],[17,2,0,18,69,1468.93,137.44],[17,1,3,15,7,3026.85,97.09],[17,1,3,5,70,2942.81,257.26],[17,1,5,18,69,2278.4,27.33],[17,0,3,10,25,18.4,1.36],[18,0,4,10,63,1692.8,59.78],[18,2,6,10,47,833.0,65.48],[18,2,1,0,11,477.0,19.76],[18,0,7,16,22,250.8,1.23],[18,0,8,0,61,932.0,90.85],[18,1,2,12,67,2684.4,72.19],[18,0,6,1,19,4705.5,411.88],[18,2,8,16,4,1064.5,13.32],[18,1,4,2,73,4581.0,424.3],[18,2,0,11,77,975.0,54.42],[18,1,7,1,56,735.0,25.22],[18,2,1,2,73,1112.0,56.46],[18,1,6,18,15,931.5,38.24],[18,1,2,1,19,2966.5,100.22],[18,1,2,11,2,660.0,58.43],[18,1,7,16,4,2048.21,188.85],[19,0,4,16,4,1096.2,109.11],[19,0,4,18,69,1630.0,143.28],[19,2,4,13,88,160.0,12.04],[19,1,4,15,28,2058.46,175.32],[19,0,3,6,87,336.8,0.82],[19,1,4,15,28,310.0,19.58],[19,1,3,16,4,709.55,32.37],[19,2,2,6,87,611.3,8.5],[19,0,6,16,22,1500.0,88.01],[19,0,3,0,11,150.0,2.84],[19,2,5,2,73,1209.0,5.64],[19,2,7,15,27,70.0,1.25],[19,1,0,15,28,605.0,51.87],[19,1,3,2,48,2090.0,120.27],[19,0,2,1,19,6379.4,162.75],[19,2,6,2,48,750.5,32.45],[19,1,3,0,52,30.0,1.27],[19,0,0,16,22,863.43,44.15],[19,2,3,13,88,427.5,26.29],[19,1,3,10,63,663.1,32.96],[19,1,0,12,67,670.0,53.05],[19,2,0,6,87,452.9,38.11],[19,0,2,15,28,858.0,38.19],[19,1,1,11,77,539.5,3.51],[19,1,0,0,61,686.7,63.77],[20,1,3,15,66,365.89,8.29],[20,0,0,5,80,1936.0,176.48],[20,1,2,16,4,1835.7,151.52],[20,2,3,11,1,514.4,39.92],[20,0,0,15,27,137.5,1.36],[20,2,3,2,73,2255.5,15.55],[20,1,3,17,65,799.2,13.6],[20,2,6,0,11,644.8,31.51],[20,1,1,10,47,637.5,76.33],[20,2,8,10,63,560.0,17.95],[20,1,3,18,10,711.0,2.17],[20,1,0,5,80,1407.5,27.2],[20,1,2,18,10,220.0,3.26],[20,2,2,15,28,2362.25,23.39],[20,1,0,10,47,110.0,2.5],[20,1,8,17,65,458.75,30.85],[20,1,7,16,22,74.4,3.26],[20,1,6,0,52,781.0,49.56],[20,2,8,14,26,57.8,2.7],[20,0,3,17,13,1098.46,27.19],[20,2,0,1,19,1408.0,74.6],[20,0,8,15,7,224.0,16.16],[20,2,7,16,22,2233.0,208.5],[20,1,8,2,48,1303.19,32.82],[20,1,7,1,19,4813.5,353.07],[20,0,3,16,22,248.0,1.26],[20,1,7,0,52,2220.0,217.86],[20,0,7,18,18,2772.0,185.48],[21,2,1,1,19,4288.85,117.61],[21,2,6,16,22,4895.44,8.81],[21,2,1,5,80,940.5,65.53],[21,2,0,11,55,1196.0,46.0],[21,1,7,13,88,686.0,20.31],[21,1,1,16,22,2769.0,197.3],[21,0,2,2,48,295.38,44.84],[21,0,1,6,87,586.0,0.75],[21,1,7,14,57,2633.9,202.24],[21,2,6,1,19,4680.9,79.46],[21,0,1,15,28,616.5,59.11],[21,1,1,10,63,645.0,28.71],[21,0,1,15,66,361.0,32.99],[21,1,1,12,67,622.35,4.62],[21,1,8,1,19,6750.0,754.26],[21,2,5,0,61,76.0,3.17],[21,1,0,18,10,1500.0,123.83],[21,0,3,18,18,1966.81,74.36],[21,2,5,6,84,270.0,29.17],[21,0,3,10,25,1030.0,47.09],[21,0,3,17,13,1286.8,47.84],[21,2,6,17,65,3232.8,84.74],[21,1,1,2,73,1754.5,0.17],[21,0,6,15,28,60.0,3.2],[21,1,0,2,73,732.6,29.59],[21,1,2,17,13,1773.0,48.22],[21,0,3,13,88,591.6,8.72],[21,2,6,18,18,817.88,46.62],[21,1,7,16,22,810.0,59.41],[21,1,1,1,56,3055.0,53.05],[21,0,7,0,11,305.0,0.33],[21,1,7,18,18,3740.0,278.96],[21,2,2,18,51,45.0,4.13],[21,1,1,10,25,266.0,10.98],[21,1,3,10,63,406.4,29.93],[22,1,0,11,77,360.0,15.67],[22,1,3,1,19,5218.0,258.64],[22,1,1,11,55,300.0,24.95],[22,1,6,5,70,232.08,18.44],[22,1,7,17,65,498.1,6.19],[0,2,3,20,33,1119.9,81.91],[0,2,7,20,31,1101.2,66.29],[1,2,2,20,44,1414.8,84.81],[2,0,5,20,44,1050.6,0.12],[2,1,5,9,35,2645.0,168.22],[2,0,2,9,35,1762.0,47.3],[2,1,3,18,36,516.8,41.76],[3,1,7,18,36,240.4,4.73],[3,1,2,18,36,144.0,3.43],[3,0,2,20,44,1649.0,12.75],[3,1,2,4,49,1786.88,52.84],[3,1,6,9,35,2036.16,42.11],[3,1,1,4,49,3354.0,15.66],[4,0,5,18,3,480.0,41.95],[4,2,0,20,44,1167.68,34.88],[5,2,3,9,35,1366.4,124.12],[5,1,0,4,49,399.0,20.39],[5,2,7,9,35,1313.82,35.03],[5,2,2,20,44,112.0,7.99],[5,2,7,18,3,899.0,34.24],[5,1,3,4,9,1832.8,47.42],[5,0,5,20,33,2122.92,184.41],[6,0,0,20,45,400.0,34.82],[6,2,2,4,9,802.0,2.4],[6,2,8,4,9,966.8,23.65],[6,1,6,4,49,9194.56,370.61],[6,1,2,9,35,1441.38,56.63],[6,1,3,4,9,1892.25,44.17],[7,2,5,4,49,1078.0,4.07],[7,1,0,18,3,407.7,25.36],[7,2,0,20,44,1538.7,148.61],[8,2,0,18,36,230.4,16.37],[8,2,7,20,33,180.48,4.41],[8,1,3,20,45,1584.0,64.45],[8,1,0,20,33,1272.0,30.53],[8,1,6,20,33,3163.2,210.19],[9,0,2,4,9,851.2,62.89],[9,2,2,4,40,278.0,4.65],[9,1,7,20,33,575.0,29.75],[9,1,3,20,44,1412.0,102.02],[9,1,5,9,35,2048.5,16.74],[9,2,2,4,49,147.9,7.13],[9,2,1,9,35,2381.05,62.78],[10,1,7,20,44,1504.5,48.17],[10,0,1,20,33,880.5,83.22],[11,1,0,18,3,2142.9,72.97],[11,1,7,4,49,639.9,7.15],[11,0,0,9,35,2519.0,33.97],[11,2,2,4,49,2465.25,188.99],[12,2,3,4,49,1101.0,44.77],[12,0,6,20,33,2285.0,58.3],[12,1,0,4,49,4109.7,379.13],[12,1,3,20,33,353.2,8.11],[13,0,0,4,49,2697.5,154.68],[13,2,2,4,49,1260.0,91.05],[13,2,1,4,40,57.5,0.94],[13,1,3,18,36,758.5,23.73],[13,0,2,20,45,2720.05,158.44],[13,1,3,20,33,2054.0,179.61],[13,2,8,9,35,1446.0,142.33],[14,2,6,9,35,562.6,17.55],[14,1,3,18,36,45.0,0.9],[14,1,8,9,35,4960.9,296.43],[15,0,2,20,45,805.42,45.52],[15,2,5,9,35,2864.5,220.31],[15,1,8,20,33,378.0,3.52],[15,2,3,18,3,1641.0,21.74],[15,0,2,9,35,1233.48,89.93],[15,1,7,4,49,638.5,57.75],[16,2,7,20,45,1850.0,141.06],[16,1,8,9,35,997.0,44.1],[16,2,3,18,3,228.0,10.96],[16,2,2,4,9,3118.0,243.73],[16,1,0,18,3,319.2,23.72],[16,1,3,18,36,1080.0,61.53],[17,1,2,18,3,1477.0,146.32],[17,0,1,20,44,720.0,42.13],[17,2,0,20,31,387.5,1.51],[17,2,2,18,3,191.1,4.52],[17,0,2,20,33,2341.36,26.52],[17,0,1,18,36,446.6,2.33],[18,2,1,4,40,187.0,4.33],[18,0,7,20,45,852.0,31.22],[18,1,4,20,44,2826.0,163.97],[18,0,8,18,36,1764.0,154.72],[18,2,2,20,45,1938.38,59.28],[18,1,3,20,45,211.2,2.71],[19,1,3,20,33,441.15,30.26],[19,1,3,18,3,282.0,3.04],[19,1,2,9,35,10835.24,603.54],[19,2,4,20,44,122.4,1.21],[19,0,3,20,33,934.5,62.09],[19,1,1,9,35,6200.55,580.91],[20,2,2,4,9,1447.5,48.83],[20,1,1,20,45,1122.8,19.8],[20,1,3,18,3,390.0,29.61],[20,2,5,18,36,920.6,54.15],[20,2,5,4,9,1025.33,52.92],[20,2,1,4,9,4422.0,74.44],[20,1,8,18,3,4441.25,23.72],[20,0,4,20,45,1659.53,27.91],[20,2,7,20,33,1762.7,105.36],[20,0,2,20,33,265.35,2.08],[20,2,0,4,9,717.5,32.27],[20,0,0,20,33,912.0,37.97],[20,0,1,4,9,1014.0,14.01],[20,0,1,9,35,2023.38,91.51],[21,1,7,20,44,1885.0,73.91],[21,2,1,20,45,243.18,23.6],[21,1,8,18,3,491.5,33.8],[21,0,0,4,9,877.72,52.52],[21,1,0,20,45,3090.0,65.0],[21,1,5,4,9,1309.5,70.58],[21,2,6,4,9,525.0,24.12],[21,1,6,20,33,1727.5,120.92],[21,1,2,9,35,1342.95,81.73],[22,0,7,20,44,189.42,12.91],[22,0,0,20,44,484.5,0.93],[0,1,3,3,32,1552.6,65.83],[0,1,2,3,32,1444.8,58.17],[0,1,2,3,85,517.8,13.97],[0,1,3,3,58,448.0,3.05],[1,2,7,3,64,819.0,12.76],[1,0,7,3,14,2169.0,79.7],[1,1,5,3,58,497.52,6.4],[1,1,0,3,78,1296.0,1.35],[2,1,3,3,64,349.5,29.76],[4,2,3,3,20,814.42,3.1],[5,1,4,3,59,9210.9,890.78],[5,0,1,3,58,863.28,45.03],[5,2,8,3,20,166.0,13.99],[6,0,6,3,59,1830.78,108.04],[6,2,1,3,20,224.83,21.48],[6,0,2,3,85,1707.84,44.12],[6,0,7,3,58,1194.27,99.23],[6,2,5,3,29,1020.0,24.5],[7,1,3,3,64,914.4,68.66],[8,0,3,3,14,216.0,11.93],[8,1,7,3,64,1472.0,64.33],[8,1,1,3,59,889.7,71.07],[9,1,3,3,14,912.0,65.99],[9,1,6,3,78,190.0,46.77],[9,1,6,3,20,525.3,3.53],[10,0,1,3,32,1946.52,68.65],[11,1,1,3,64,965.0,60.43],[11,0,2,3,20,310.0,3.01],[12,0,6,3,85,142.5,13.41],[12,0,0,3,58,807.38,62.52],[12,2,3,3,78,1130.4,79.4],[13,2,3,3,64,560.0,50.97],[13,0,5,3,59,2761.94,201.29],[13,1,2,3,85,1371.8,0.14],[13,0,3,3,32,1535.0,12.41],[13,1,3,3,58,636.0,45.54],[13,1,4,3,64,372.37,14.25],[13,2,4,3,20,1779.2,176.81],[14,1,3,3,29,318.83,7.14],[14,1,6,3,59,1227.02,105.81],[14,1,3,3,29,801.1,33.75],[15,0,0,3,32,862.5,15.8],[15,0,5,3,59,595.5,4.78],[15,2,0,3,29,3424.0,210.8],[15,1,7,3,58,550.0,9.53],[15,2,3,3,20,287.8,10.83],[16,1,3,3,59,1296.75,58.33],[16,2,1,3,29,1498.35,1.63],[17,2,7,3,32,236.25,5.32],[17,1,6,3,29,224.0,3.01],[17,1,3,3,32,1442.5,124.98],[17,0,7,3,59,1531.08,110.87],[17,0,5,3,29,722.5,28.23],[17,0,5,3,58,314.76,21.49],[17,0,3,3,85,1193.01,55.23],[18,0,6,3,85,140.0,4.87],[18,0,0,3,64,602.4,47.38],[18,1,3,3,78,1974.0,81.83],[18,2,0,3,78,1432.71,29.78],[18,2,2,3,78,827.55,35.43],[18,0,4,3,64,2603.0,160.55],[19,1,6,3,59,1920.6,191.27],[19,0,0,3,64,1955.12,38.06],[19,0,0,3,32,3127.5,4.99],[19,1,0,3,85,33.75,1.66],[19,2,2,3,32,932.05,36.71],[19,1,8,3,85,342.0,13.72],[19,0,3,3,59,768.75,33.05],[19,0,5,3,59,537.5,21.19],[20,2,4,3,32,742.5,62.74],[20,0,2,3,32,475.15,2.27],[20,2,3,3,85,619.5,47.59],[20,1,5,3,29,131.75,4.98],[20,0,7,3,59,1119.9,104.47],[20,1,0,3,14,108.0,0.21],[20,1,0,3,32,15810.0,193.37],[20,0,1,3,58,1353.6,34.76],[21,1,8,3,32,1402.0,6.27],[21,0,1,3,14,405.75,29.99],[21,0,2,3,29,273.6,8.34],[21,0,2,3,32,1332.0,67.26],[21,1,1,3,64,1838.0,85.8],[22,1,7,3,59,2027.08,81.75],[0,2,7,19,62,584.0,48.29],[0,0,4,19,86,642.2,4.56],[1,1,5,19,72,48.0,4.54],[1,1,5,19,62,1456.0,98.03],[1,1,3,19,62,1887.6,147.26],[2,2,7,19,53,3741.3,257.62],[2,1,1,19,46,424.0,0.56],[2,1,7,19,74,336.0,17.52],[2,1,0,19,62,2094.3,74.16],[2,2,0,19,62,2835.0,150.15],[2,0,5,19,46,288.0,12.69],[3,0,8,19,68,5275.71,214.27],[3,1,3,19,72,4578.43,191.67],[3,2,3,19,53,934.5,84.21],[4,1,3,19,86,2296.0,23.29],[4,2,2,19,62,1618.88,142.08],[4,0,6,19,72,141.6,8.63],[5,1,7,19,72,2390.4,195.68],[5,1,2,19,34,338.0,20.12],[5,1,0,19,72,691.2,30.96],[5,2,0,19,68,2556.95,126.56],[5,2,0,19,34,442.0,30.34],[5,2,1,19,68,2505.6,89.16],[6,0,0,19,62,3868.6,12.51],[6,0,2,19,34,102.4,0.2],[6,1,2,19,72,485.0,4.34],[7,1,3,19,68,4924.13,86.53],[7,1,2,19,53,1755.0,73.02],[7,0,7,19,68,2018.5,140.26],[8,0,0,19,86,956.67,60.18],[8,2,2,19,62,10495.6,708.95],[8,2,0,19,41,147.0,7.48],[8,1,6,19,86,668.8,15.28],[9,2,3,19,86,1388.5,59.13],[9,2,5,19,68,4707.54,367.63],[10,1,5,19,30,392.2,3.35],[10,0,3,19,46,417.2,24.91],[10,1,7,19,41,210.0,11.92],[11,2,5,19,68,2944.4,252.49],[11,2,3,19,62,1234.05,13.75],[11,0,4,19,62,890.0,58.98],[11,1,3,19,79,764.3,37.6],[11,1,8,19,79,569.0,25.41],[11,1,0,19,43,317.75,13.73],[12,1,7,19,30,72.0,4.42],[12,1,2,19,53,565.5,5.24],[12,0,7,19,86,1180.88,16.34],[12,2,0,19,62,2388.5,44.42],[12,0,3,19,34,479.8,45.13],[12,1,7,19,68,1483.0,48.77],[12,0,4,19,68,6475.4,200.24],[12,1,0,19,68,6375.0,544.08],[12,1,0,19,30,4807.0,116.53],[12,1,3,19,30,1402.5,18.53],[13,1,3,19,75,1393.24,94.8],[13,2,7,19,68,1185.75,107.46],[14,0,5,19,30,604.21,57.15],[14,1,1,19,68,4371.6,352.69],[14,0,7,19,34,1701.0,111.29],[14,1,2,19,46,125.0,1.28],[14,1,0,19,46,1295.0,26.31],[14,2,6,19,68,5256.5,388.98],[14,0,0,19,53,1261.88,26.61],[14,2,2,19,30,1287.4,76.13],[15,2,2,19,86,2071.2,139.34],[15,2,7,19,86,996.0,102.55],[15,0,2,19,68,1638.4,65.1],[15,2,7,19,53,1893.0,135.63],[15,1,5,19,74,180.4,2.96],[15,1,4,19,68,4451.7,52.41],[15,0,0,19,68,2827.9,167.05],[15,2,4,19,68,2205.75,24.49],[15,1,7,19,43,844.25,51.44],[15,0,7,19,68,1570.0,74.58],[15,0,2,19,86,468.45,21.72],[16,1,5,19,43,536.4,45.97],[16,1,3,19,86,1416.0,81.88],[16,0,2,19,68,2196.0,232.55],[16,1,7,19,72,1990.0,73.21],[16,0,5,19,68,3082.0,8.19],[17,1,4,19,62,507.0,18.66],[17,0,6,19,75,228.0,20.25],[17,2,1,19,74,2775.0,237.34],[18,2,1,19,53,1411.0,45.53],[18,2,1,19,68,40.0,14.62],[18,1,3,19,30,8446.45,719.78],[18,1,2,19,62,1140.0,37.52],[18,0,0,19,72,678.0,36.68],[18,2,5,19,79,237.9,7.0],[18,2,3,19,68,4931.92,487.57],[18,0,7,19,62,2984.0,174.05],[18,0,2,19,53,2227.89,170.97],[18,1,3,19,86,3523.4,14.93],[19,0,5,19,46,98.4,1.93],[19,2,3,19,68,892.64,23.1],[19,2,7,19,46,36.0,0.53],[19,1,3,19,43,1378.07,90.97],[19,2,8,19,62,11380.0,280.61],[19,0,0,19,68,2753.1,116.13],[19,2,2,19,86,1924.25,162.95],[20,1,2,19,30,456.0,33.68],[20,1,6,19,68,4011.75,400.81],[20,2,5,19,53,848.0,144.38],[20,2,2,19,72,439.0,12.96],[20,1,1,19,68,720.9,657.54],[20,2,0,19,68,1809.75,211.22],[20,1,2,19,62,3574.8,61.14],[21,2,0,19,74,69.6,4.27],[21,2,1,19,62,903.75,55.12],[21,0,3,19,68,1811.1,141.16],[21,2,2,19,75,326.0,14.91],[21,1,2,19,30,329.69,25.19],[21,1,3,19,46,1575.0,11.65],[21,1,6,19,68,12615.05,830.75],[21,1,5,19,68,2393.5,227.22],[21,2,1,19,86,8902.5,606.19],[21,0,7,19,53,539.4,40.32],[21,2,3,19,30,200.0,18.84],[21,2,3,19,30,510.0,14.01],[22,0,0,19,68,4330.4,30.09],[22,1,6,19,86,928.75,44.72],[22,1,0,19,62,1255.72,8.53]],"cat":[[0,0,0,9744.64],[0,0,1,8035.56],[0,0,2,3546.59],[0,0,3,10465.31],[0,0,4,2961.26],[0,0,5,7314.4],[0,0,6,3760.12],[0,0,7,4262.02],[0,1,0,18648.7],[0,1,1,7619.72],[0,1,2,11709.73],[0,1,3,14410.84],[0,1,4,4177.26],[0,1,5,9327.88],[0,1,6,5549.96],[0,1,7,5329.12],[0,2,0,19525.66],[0,2,1,2245.1],[0,2,2,14429.23],[0,2,3,16104.3],[0,2,4,2369.4],[0,2,5,12171.38],[0,2,6,4575.7],[0,2,7,9800.08],[1,0,0,15812.88],[1,0,1,23273.78],[1,0,2,28987.24],[1,0,3,45004.54],[1,0,4,17069.3],[1,0,5,15732.14],[1,0,6,13751.42],[1,0,7,20672.43],[1,1,0,46031.62],[1,1,1,16457.65],[1,1,2,27205.54],[1,1,3,39021.45],[1,1,4,21048.17],[1,1,5,40449.93],[1,1,6,20386.45],[1,1,7,26544.9],[1,2,0,42079.8],[1,2,1,15637.16],[1,2,2,26464.96],[1,2,3,31361.65],[1,2,4,18754.35],[1,2,5,24793.04],[1,2,6,20802.9],[1,2,7,19741.88],[2,0,0,32184.15],[2,0,1,8365.39],[2,0,2,17731.87],[2,0,3,23047.92],[2,0,4,9556.95],[2,0,5,8092.25],[2,0,6,6714.5],[2,0,7,12753.27],[2,1,0,53940.27],[2,1,1,14785.32],[2,1,2,25345.33],[2,1,3,37811.12],[2,1,4,16219.89],[2,1,5,34502.77],[2,1,6,15783.33],[2,1,7,21240.65],[2,2,0,29900.45],[2,2,1,9627.4],[2,2,2,11936.72],[2,2,3,17280.15],[2,2,4,3588.0],[2,2,5,10638.57],[2,2,6,8660.2],[2,2,7,10917.38]],"cats":["Beverages","Condiments","Confections","Dairy Products","Grains/Cereals","Meat/Poultry","Produce","Seafood"],"emps":["Nancy Davolio","Andrew Fuller","Janet Leverling","Margaret Peacock","Steven Buchanan","Michael Suyama","Robert King","Laura Callahan","Anne Dodsworth"],"ships":["Speedy Express","United Package","Federal Shipping"],"countries":["Argentina","Austria","Belgium","Brazil","Canada","Denmark","Finland","France","Germany","Ireland","Italy","Mexico","Norway","Poland","Portugal","Spain","Sweden","Switzerland","UK","USA","Venezuela"]};
 /* 2. Northwind Power BI report: orders [monthIdx from Jul 1996, shipper, employee, country, customer, revenue, freight]; cat [year-1996, shipper, category, revenue] */
-let nwY=-1,nwS=-1;const NWM=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],nwYear=o=>Math.floor((o[0]+6)/12);
-$("#nwYears").innerHTML=[["-1","All years"],["0","1996"],["1","1997"],["2","1998"]].map(([k,v])=>`<button class="chip" type="button" data-y="${k}" aria-pressed="${k==="-1"}">${v}</button>`).join("");
-$("#nwShip").innerHTML='<option value="-1">All shippers</option>'+NW.ships.map((s,i)=>`<option value="${i}">${s}</option>`).join("");
+let nwY=-1,nwS=-1;const NWM=LANG==="en"?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]:[...Array(12)].map((_,i)=>new Intl.DateTimeFormat(LOC,{month:"short",timeZone:"UTC"}).format(Date.UTC(2000,i,15)).replace(".","")),nwYear=o=>Math.floor((o[0]+6)/12);
+$("#nwYears").innerHTML=[["-1",t("All years")],["0","1996"],["1","1997"],["2","1998"]].map(([k,v])=>`<button class="chip" type="button" data-y="${k}" aria-pressed="${k==="-1"}">${v}</button>`).join("");
+$("#nwShip").innerHTML='<option value="-1">'+t("All shippers")+'</option>'+NW.ships.map((s,i)=>`<option value="${i}">${s}</option>`).join("");
 $("#nwYears").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;nwY=+b.dataset.y;$$("#nwYears button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawSales()});
 $("#nwShip").addEventListener("change",e=>{nwS=+e.target.value;drawSales()});
-const usd=v=>"$"+(v>=1e6?(v/1e6).toFixed(2)+"M":v>=1e3?(v/1e3).toFixed(v>=1e5?0:1)+"k":Math.round(v));
+const usd=v=>"$"+dn(v>=1e6?(v/1e6).toFixed(2)+"M":v>=1e3?(v/1e3).toFixed(v>=1e5?0:1)+"k":Math.round(v));
 function drawSales(){const c=C(),rows=NW.orders.filter(o=>(nwY<0||nwYear(o)===nwY)&&(nwS<0||o[1]===nwS));
   const rev=rows.reduce((s,o)=>s+o[5],0),n=rows.length,cust=new Set(rows.map(o=>o[4])).size,fs=n?rows.reduce((s,o)=>s+o[6]/o[5],0)/n:0;
-  $("#salesKpis").innerHTML=[["Revenue",usd(rev)],["Orders",fmt(n)],["Avg order value",usd(n?rev/n:0)],["Revenue per customer",usd(cust?rev/cust:0)],["Avg freight share",(100*fs).toFixed(1)+"%"]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+  $("#salesKpis").innerHTML=[["Revenue",usd(rev)],["Orders",fmt(n)],["Avg order value",usd(n?rev/n:0)],["Revenue per customer",usd(cust?rev/cust:0)],["Avg freight share",pct((100*fs).toFixed(1))]].map(k=>`<div><span>${t(k[0])}</span><b>${k[1]}</b></div>`).join("");
   const lo=nwY<0?0:nwY===0?0:nwY*12-6,hi=nwY<0?22:nwY===0?5:Math.min(22,nwY*12+5),lab=[],mv=[];
   for(let i=lo;i<=hi;i++){lab.push(NWM[(i+6)%12]+(nwY<0?" "+String(1996+Math.floor((i+6)/12)).slice(2):""));mv.push(0)}
   rows.forEach(o=>{if(o[0]>=lo&&o[0]<=hi)mv[o[0]-lo]+=o[5]});
-  mk("cMonth",{type:"line",data:{labels:lab,datasets:[{label:"Revenue",data:mv,borderColor:c.accent,backgroundColor:alpha(c.accent,.12),fill:true,pointRadius:2.5,tension:.35,borderWidth:2}]},
-    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>"Revenue: $"+fmt(Math.round(x.raw))}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>usd(v)}},x:{grid:{display:false}}}}});
+  mk("cMonth",{type:"line",data:{labels:lab,datasets:[{label:t("Revenue"),data:mv,borderColor:c.accent,backgroundColor:alpha(c.accent,.12),fill:true,pointRadius:2.5,tension:.35,borderWidth:2}]},
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>t("Revenue: {v}",{v:"$"+fmt(Math.round(x.raw))})}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>usd(v)}},x:{grid:{display:false}}}}});
   const cat=NW.cats.map(()=>0);NW.cat.forEach(r=>{if((nwY<0||r[0]===nwY)&&(nwS<0||r[1]===nwS))cat[r[2]]+=r[3]});const ci=cat.map((v,i)=>i).sort((a,b)=>cat[b]-cat[a]);
   mk("cCat",{type:"bar",data:{labels:ci.map(i=>NW.cats[i]),datasets:[{data:ci.map(i=>cat[i]),backgroundColor:ci.map((i,k)=>k?alpha(c.accent,.45):c.accent),borderRadius:5,maxBarThickness:16}]},
     options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>"$"+fmt(Math.round(x.raw))}}},scales:{x:{ticks:{callback:v=>usd(v)}},y:{grid:{display:false},ticks:{color:c.ink}}}}});
@@ -1351,31 +1390,31 @@ function drawSales(){const c=C(),rows=NW.orders.filter(o=>(nwY<0||nwYear(o)===nw
 const BANKS=[["OTP Bank","Hungary",26,3.92,1.8,43,3.5,17,140,.7893,1,.6546,1],["Bank Pekao","Poland",21,4.13,1,38.5,3.5,17.5,160,.7887,2,.5183,3],["PKO Bank Polski","Poland",16.8,4.12,1,38,3.8,17.9,150,.7382,3,.5007,5],["UniCredit","Italy",17.6,2.6,.9,40,2.7,17.6,140,.6926,4,.4546,9],["Intesa Sanpaolo","Italy",17,2.3,1.2,43,2.6,13.6,155,.6699,5,.5145,4],["Nordea","Finland",16.8,1.8,.6,41,.9,15.7,150,.6541,6,.4593,8],["KBC Group","Belgium",16,2.1,1,47,1.8,15,140,.6152,7,.4935,6],["DNB","Norway",18,1.8,.5,36,.9,18.5,125,.5919,8,.453,10],["Danske Bank","Denmark",13,2,.5,48,1.5,18.4,140,.5919,9,.4046,11],["CaixaBank","Spain",16,3.1,.5,41,2.7,12.4,165,.5586,10,.3796,16],["Erste Group","Austria",16,2.9,.9,52,2.3,14.6,140,.5431,11,.4604,7],["Barclays","United Kingdom",10.6,3,1,63,1.1,13.8,137,.5285,12,.5519,2],["Banco Santander","Spain",14.9,3,.8,44,3,12.3,150,.4909,13,.4034,12],["BBVA","Spain",17,4,.6,43,3.4,12.7,135,.4283,14,.4026,14],["Lloyds Banking Group","United Kingdom",13.2,2.9,.4,52,1.5,14.1,135,.4137,15,.4031,13],["Commerzbank","Germany",7.5,1.9,.5,61,1,14.8,135,.3624,16,.4004,15],["ING Group","Netherlands",13,1.6,.4,54,1.6,14.7,131,.2819,17,.3377,19],["BNP Paribas","France",10,1.5,.5,61,1.4,13.2,120,.1821,18,.3456,18],["Deutsche Bank","Germany",7.4,1.4,.7,74,1.4,13.7,120,.177,19,.3618,17],["Credit Agricole","France",10.5,1.3,.4,60,2.5,11.6,115,.0611,20,.2136,20],["Societe Generale","France",5,1.2,.4,71,3,13.2,115,.0222,21,.1307,21]];
 let bankSort={k:"rank",dir:"asc"};
 const bankM=seg("bank",()=>{drawBanks();bankTable()});
-[...new Set(BANKS.map(b=>b[1]))].sort().forEach(c=>$("#bankCountry").insertAdjacentHTML("beforeend",`<option>${c}</option>`));
+[...new Set(BANKS.map(b=>b[1]))].sort().forEach(c=>$("#bankCountry").insertAdjacentHTML("beforeend",`<option value="${c}">${t(c)}</option>`));
 $("#bankCountry").addEventListener("change",()=>{drawBanks();bankTable()});$("#bankSearch").addEventListener("input",bankTable);
 $$("#bankTbl th.sort").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;bankSort={k,dir:bankSort.k===k&&bankSort.dir==="asc"?"desc":"asc"};bankTable()}));
 function bankRows(){const m2=bankM()==="m2";return BANKS.map(b=>({bank:b[0],country:b[1],nim:b[3],cir:b[5],npl:b[6],cet1:b[7],nsfr:b[8],score:m2?b[11]:b[9],rank:m2?b[12]:b[10],shift:m2?b[10]-b[12]:b[12]-b[10]}))}
 function bankTable(){const cf=$("#bankCountry").value,q=$("#bankSearch").value.trim().toLowerCase(),{k,dir}=bankSort;
   const rows=bankRows().filter(r=>(!cf||r.country===cf)&&(!q||r.bank.toLowerCase().includes(q))).sort((a,b)=>(typeof a[k]==="string"?a[k].localeCompare(b[k]):a[k]-b[k])*(dir==="asc"?1:-1));
   $$("#bankTbl th.sort").forEach(th=>th.dataset.dir=th.dataset.k===k?dir:"");
-  $("#bankTbl tbody").innerHTML=rows.length?rows.map(r=>`<tr><td class="r">${r.rank}</td><td>${r.bank}</td><td>${r.country}</td><td class="r"><b>${r.score.toFixed(3)}</b></td><td class="r">${r.nim.toFixed(2)}</td><td class="r">${r.cir}</td><td class="r">${r.npl}</td><td class="r">${r.cet1}</td><td class="r">${r.nsfr}</td><td class="r" style="color:${r.shift>0?css("--mint"):r.shift<0?css("--coral"):css("--muted")}">${r.shift>0?"▲ "+r.shift:r.shift<0?"▼ "+(-r.shift):"same"}</td></tr>`).join(""):`<tr><td colspan="10">No bank matches this filter.</td></tr>`}
+  $("#bankTbl tbody").innerHTML=rows.length?rows.map(r=>`<tr><td class="r">${r.rank}</td><td>${r.bank}</td><td>${t(r.country)}</td><td class="r"><b>${dn(r.score.toFixed(3))}</b></td><td class="r">${dn(r.nim.toFixed(2))}</td><td class="r">${dn(r.cir)}</td><td class="r">${dn(r.npl)}</td><td class="r">${dn(r.cet1)}</td><td class="r">${r.nsfr}</td><td class="r" style="color:${r.shift>0?css("--mint"):r.shift<0?css("--coral"):css("--muted")}">${r.shift>0?"▲ "+r.shift:r.shift<0?"▼ "+(-r.shift):t("same")}</td></tr>`).join(""):`<tr><td colspan="10">${t("No bank matches this filter.")}</td></tr>`}
 function drawBanks(){const c=C(),cf=$("#bankCountry").value,rows=bankRows().sort((a,b)=>b.score-a.score);
   mk("cBank",{type:"bar",data:{labels:rows.map(r=>r.bank),datasets:[{data:rows.map(r=>r.score),borderRadius:4,maxBarThickness:14,
     backgroundColor:rows.map((r,i)=>cf?(r.country===cf?c.accent:alpha(c.muted,.22)):(i<3?c.accent:i>=18?c.coral:alpha(c.accent,.32)))}]},
-    options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{title:x=>x[0].label+" · "+rows[x[0].dataIndex].country,label:x=>"Score "+x.raw.toFixed(3)+", rank "+rows[x.dataIndex].rank}}},
-      scales:{x:{min:0,max:.8,ticks:{stepSize:.2}},y:{grid:{display:false},ticks:{color:c.ink,autoSkip:false,font:{size:11.5}}}}}})}
+    options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{title:x=>x[0].label+" · "+t(rows[x[0].dataIndex].country),label:x=>t("Score {s}, rank {r}",{s:dn(x.raw.toFixed(3)),r:rows[x.dataIndex].rank})}}},
+      scales:{x:{min:0,max:.8,ticks:{stepSize:.2,callback:v=>dn(v)}},y:{grid:{display:false},ticks:{color:c.ink,autoSkip:false,font:{size:11.5}}}}}})}
 
 /* 4. BoomBit */
 const BOOMN={sc:"In 2021–2022 revenue grew faster than costs. By 2024 the lines crossed: revenue −8.46%, costs +13.86%.",roe:"ROE fell to a five-year low of 5.55% in 2024 as costs kept rising on falling revenue.",
   liq:"The current ratio fell from 2.15× to 1.23× and the cash ratio from 1.05× to 0.38×. PlayWay's current ratio was 18.66× in 2024.",div:"BoomBit's payout is stop-start (85% in 2022, 0% in 2024). PlayWay pays out steadily, which attracts long-term investors."};
 const boomV=seg("boom",()=>drawBoom());
-function drawBoom(){const v=boomV(),c=C(),Y=["2020","2021","2022","2023","2024"];$("#boomNote").textContent=BOOMN[v];
-  const ln=(l,d,col)=>({label:l,data:d,borderColor:col,backgroundColor:col,borderWidth:2.5,pointRadius:4,pointHoverRadius:6,tension:.3});
-  const pct={y:{ticks:{callback:x=>x+"%"}},x:{grid:{display:false}}},tip=s=>({callbacks:{label:x=>x.dataset.label+": "+x.raw+s}});
-  if(v==="sc")mk("cBoom",{type:"line",data:{labels:Y.slice(1),datasets:[ln("Revenue growth",[70.42,23.03,-16.5,-8.46],c.accent),ln("Cost growth",[8.65,21.1,-0.3,13.86],c.coral)]},options:{plugins:{legend:leg,tooltip:tip("%")},scales:pct}});
-  if(v==="roe")mk("cBoom",{type:"bar",data:{labels:Y,datasets:[{label:"BoomBit ROE",data:[21.83,22.47,12.55,12.96,5.55],backgroundColor:[c.rule,c.rule,c.rule,c.rule,c.coral],borderRadius:6,maxBarThickness:52}]},options:{plugins:{legend:{display:false},tooltip:tip("%")},scales:pct}});
-  if(v==="liq")mk("cBoom",{type:"line",data:{labels:Y,datasets:[ln("Current ratio",[2.15,1.91,1.4,1.17,1.23],c.accent),ln("Cash ratio",[1.05,.89,.7,.52,.38],c.coral)]},options:{plugins:{legend:leg,tooltip:tip("×")},scales:{y:{beginAtZero:true,ticks:{callback:x=>x+"×"}},x:{grid:{display:false}}}}});
-  if(v==="div")mk("cBoom",{type:"bar",data:{labels:Y,datasets:[{label:"BoomBit payout",data:[0,23,85.4,14.3,0],backgroundColor:c.coral,borderRadius:5},{label:"PlayWay payout",data:[27.2,56.5,92.5,101.3,69.7],backgroundColor:c.accent,borderRadius:5}]},options:{plugins:{legend:leg,tooltip:tip("%")},scales:pct}});}
+function drawBoom(){const v=boomV(),c=C(),Y=["2020","2021","2022","2023","2024"];$("#boomNote").textContent=t(BOOMN[v]);
+  const ln=(l,d,col)=>({label:t(l),data:d,borderColor:col,backgroundColor:col,borderWidth:2.5,pointRadius:4,pointHoverRadius:6,tension:.3});
+  const pc={y:{ticks:{callback:x=>pct(x)}},x:{grid:{display:false}}},tip=s=>({callbacks:{label:x=>x.dataset.label+": "+(s==="%"?pct(x.raw):dn(x.raw)+s)}});
+  if(v==="sc")mk("cBoom",{type:"line",data:{labels:Y.slice(1),datasets:[ln("Revenue growth",[70.42,23.03,-16.5,-8.46],c.accent),ln("Cost growth",[8.65,21.1,-0.3,13.86],c.coral)]},options:{plugins:{legend:leg,tooltip:tip("%")},scales:pc}});
+  if(v==="roe")mk("cBoom",{type:"bar",data:{labels:Y,datasets:[{label:t("BoomBit ROE"),data:[21.83,22.47,12.55,12.96,5.55],backgroundColor:[c.rule,c.rule,c.rule,c.rule,c.coral],borderRadius:6,maxBarThickness:52}]},options:{plugins:{legend:{display:false},tooltip:tip("%")},scales:pc}});
+  if(v==="liq")mk("cBoom",{type:"line",data:{labels:Y,datasets:[ln("Current ratio",[2.15,1.91,1.4,1.17,1.23],c.accent),ln("Cash ratio",[1.05,.89,.7,.52,.38],c.coral)]},options:{plugins:{legend:leg,tooltip:tip("×")},scales:{y:{beginAtZero:true,ticks:{callback:x=>dn(x)+"×"}},x:{grid:{display:false}}}}});
+  if(v==="div")mk("cBoom",{type:"bar",data:{labels:Y,datasets:[{label:t("BoomBit payout"),data:[0,23,85.4,14.3,0],backgroundColor:c.coral,borderRadius:5},{label:t("PlayWay payout"),data:[27.2,56.5,92.5,101.3,69.7],backgroundColor:c.accent,borderRadius:5}]},options:{plugins:{legend:leg,tooltip:tip("%")},scales:pc}});}
 
 /* 5. GDP regression, OLS solved here */
 const PROV=[["Adana",36811,166,14.2],["Adiyaman",22849,89.7,11.9],["Agri",16547,19.7,7.4],["Amasya",35618,188.6,14.8],["Ankara",71674,296.8,24.1],["Antalya",60623,236.3,17.1],["Aydin",37733,179.1,15.2],["Bolu",54153,196.2,15.5],["Burdur",42312,216.4,15.4],["Bursa",58845,185.3,15.5],["Canakkale",53232,182.5,17.3],["Cankiri",37461,122.5,12.3],["Corum",31331,167.3,11.8],["Elazig",32192,134.2,14.8],["Erzurum",29852,86.4,12.6],["Gumushane",28765,70.4,13.9],["Hatay",31788,148.1,11.9],["Isparta",41215,200.1,16.8],["Istanbul",86651,211.8,19.6],["Kars",25865,45.8,10.4],["Kastamonu",38742,174.5,12],["Kayseri",45176,187.8,14.7],["Kirklareli",46964,170,14.3],["Kirsehir",39546,169.3,14.4],["Kocaeli",81228,210.5,15.8],["Konya",38268,185.1,14.2],["Kutahya",36437,186.8,13.5],["Malatya",28607,128.7,14],["Manisa",39169,160.2,12.2],["Mardin",24160,70.2,8.8],["Mersin",42461,169.3,14.6],["Mugla",54832,211.7,18.3],["Mus",17439,39.9,8.2],["Nevsehir",38706,185.5,13.5],["Nigde",31908,148.8,12.7],["Ordu",29469,143.1,13.3],["Osmaniye",30198,150.9,12.7],["Rize",39833,156,15.9],["Sakarya",42945,174.1,14.2],["Samsun",35575,165,15.5],["Sanliurfa",17465,58.6,7.8],["Siirt",19799,55.1,9.2],["Sinop",35105,161.2,13.5],["Sivas",35058,151.9,13.3],["Tekirdag",63070,185.2,14.5],["Tokat",29241,148.7,12.8],["Trabzon",36270,150.2,16.1],["Tunceli",38763,111.7,20.2],["Usak",45620,178.2,13.1],["Van",18708,35.4,8.2],["Yalova",52100,175.5,17.6],["Yozgat",30925,149.6,11.5],["Zonguldak",36605,165.7,13.8]];
@@ -1386,15 +1425,15 @@ function ols(rows){const n=rows.length,X=rows.map(r=>[1,r[2],r[3]]),y=rows.map(r
   const beta=b.map((v,i)=>v/A[i][i]),fit=X.map(x=>beta[0]+x[1]*beta[1]+x[2]*beta[2]),my=y.reduce((s,v)=>s+v,0)/n,sst=y.reduce((s,v)=>s+(v-my)**2,0),sse=y.reduce((s,v,i)=>s+(v-fit[i])**2,0),r2=1-sse/sst;
   return{beta,fit,r2,adj:1-(1-r2)*(n-1)/(n-3),n}}
 const gdpV=seg("gdpView",()=>drawGdp());
-$("#gdpOut").addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));b.textContent=b.getAttribute("aria-pressed")==="true"?"Put outliers back":"Remove 3 outliers";drawGdp()});
+$("#gdpOut").addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));b.textContent=t(b.getAttribute("aria-pressed")==="true"?"Put outliers back":"Remove 3 outliers");drawGdp()});
 function drawGdp(){const drop=$("#gdpOut").getAttribute("aria-pressed")==="true",rows=PROV.filter(r=>!drop||!OUT.has(r[0])),m=ols(rows),c=C(),fit=gdpV()==="fit";
-  $("#gdpKpis").innerHTML=[["R²",m.r2.toFixed(3)],["Adjusted R²",m.adj.toFixed(3)],["Per extra car / 1,000",(m.beta[1]>=0?"+":"")+m.beta[1].toFixed(2)+" TL"],["Per +1 pt education",(m.beta[2]>=0?"+":"")+fmt(m.beta[2],0)+" TL"],["Provinces",m.n]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
-  $("#gdpStat").textContent=drop?"Without the 3 outliers the model explains 81% of the variation in GDP per capita.":"With all 53 provinces R² is only 0.68 and the residuals fail the normality test.";
+  $("#gdpKpis").innerHTML=[["R²",dn(m.r2.toFixed(3))],["Adjusted R²",dn(m.adj.toFixed(3))],["Per extra car / 1,000",(m.beta[1]>=0?"+":"")+dn(m.beta[1].toFixed(2))+" TL"],["Per +1 pt education",(m.beta[2]>=0?"+":"")+fmt(m.beta[2],0)+" TL"],["Provinces",m.n]].map(k=>`<div><span>${t(k[0])}</span><b>${k[1]}</b></div>`).join("");
+  $("#gdpStat").textContent=t(drop?"Without the 3 outliers the model explains 81% of the variation in GDP per capita.":"With all 53 provinces R² is only 0.68 and the residuals fail the normality test.");
   const pts=rows.map((r,i)=>({x:fit?m.fit[i]:r[3],y:r[1],name:r[0]})),ds=[{data:pts,backgroundColor:pts.map(p=>OUT.has(p.name)?c.coral:alpha(c.accent,.7)),pointRadius:pts.map(p=>OUT.has(p.name)?7:5),pointHoverRadius:8}];
   if(fit){const v=pts.flatMap(p=>[p.x,p.y]),lo=Math.min(...v),hi=Math.max(...v);ds.push({type:"line",data:[{x:lo,y:lo},{x:hi,y:hi}],borderColor:c.muted,borderDash:[6,5],borderWidth:1.5,pointRadius:0})}
   else{const xs=rows.map(r=>r[3]),a=Math.min(...xs),z=Math.max(...xs),mv=rows.reduce((s,r)=>s+r[2],0)/rows.length,f=x=>m.beta[0]+m.beta[1]*mv+m.beta[2]*x;ds.push({type:"line",data:[{x:a,y:f(a)},{x:z,y:f(z)}],borderColor:c.ink,borderWidth:2,pointRadius:0})}
-  mk("cGdp",{type:"scatter",data:{datasets:ds},options:{plugins:{legend:{display:false},tooltip:{filter:x=>x.datasetIndex===0,callbacks:{label:x=>`${x.raw.name}: ${fmt(x.raw.y)} TL`+(fit?` (model: ${fmt(Math.round(x.raw.x))})`:`, ${x.raw.x}% university graduates`)}}},
-    scales:{x:{title:{display:true,text:fit?"Model prediction (TL)":"Higher-education share (%)"},ticks:{callback:v=>fit?pln(v):v}},y:{title:{display:true,text:"Actual GDP per capita (TL)"},ticks:{callback:v=>pln(v)}}}}})}
+  mk("cGdp",{type:"scatter",data:{datasets:ds},options:{plugins:{legend:{display:false},tooltip:{filter:x=>x.datasetIndex===0,callbacks:{label:x=>fit?t("{name}: {v} TL (model: {m})",{name:x.raw.name,v:fmt(x.raw.y),m:fmt(Math.round(x.raw.x))}):t("{name}: {v} TL, {x}% university graduates",{name:x.raw.name,v:fmt(x.raw.y),x:dn(x.raw.x)})}}},
+    scales:{x:{title:{display:true,text:t(fit?"Model prediction (TL)":"Higher-education share (%)")},ticks:{callback:v=>fit?pln(v):dn(v)}},y:{title:{display:true,text:t("Actual GDP per capita (TL)")},ticks:{callback:v=>pln(v)}}}}})}
 
 /* SQL playground over the course database's sample rows */
 const DB={veh:[[1,"Toyota","Corolla",2022,25000,"In Stock"],[2,"Honda","Civic",2021,23000,"Sold Out"],[3,"Ford","F-150",2023,45000,"In Stock"],[4,"Tesla","Model 3",2024,55000,"In Stock"],[5,"BMW","X5",2022,60000,"Sold Out"]],
@@ -1407,14 +1446,14 @@ const Q=[{sql:"SELECT Brand, Model, [Year], Price\nFROM Vehicles\nWHERE StockSta
  {sql:"SELECT Format(SaleDate, 'yyyy-mm') AS SaleMonth,\n       COUNT(*) AS Deals, SUM(SalePrice) AS Revenue\nFROM Sales\nWHERE SaleDate BETWEEN #2025-01-01# AND #2025-02-28#\nGROUP BY Format(SaleDate, 'yyyy-mm');",cols:["Month","Deals","Revenue"],run:()=>{const g={};DB.sales.forEach(s=>{const k=s[3].slice(0,7);g[k]=g[k]||[0,0];g[k][0]++;g[k][1]+=s[4]});return Object.entries(g).map(([k,v])=>[k,v[0],gbp(v[1])])}}];
 const sqlV=seg("sql",()=>runSql());
 function runSql(){const q=Q[+sqlV()];$("#sqlText").innerHTML=q.sql.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\b(SELECT|FROM|WHERE|INNER JOIN|ON|AND|AS|GROUP BY|COUNT|SUM|BETWEEN|Format)\b/g,'<span class="k">$1</span>');
-  $("#sqlOut thead").innerHTML="<tr>"+q.cols.map(c=>`<th>${c}</th>`).join("")+"</tr>";$("#sqlOut tbody").innerHTML=q.run().map(r=>"<tr>"+r.map(v=>`<td>${v}</td>`).join("")+"</tr>").join("")}
+  $("#sqlOut thead").innerHTML="<tr>"+q.cols.map(c=>`<th>${t(c)}</th>`).join("")+"</tr>";$("#sqlOut tbody").innerHTML=q.run().map(r=>"<tr>"+r.map(v=>`<td>${v}</td>`).join("")+"</tr>").join("")}
 runSql();
 
 /* Power Automate approval logic */
 function runFlow(){const th=+$("#paCat").value,tot=Math.max(0,+$("#paQty").value||0)*Math.max(0,+$("#paPrice").value||0),two=tot>th;
-  const st=[["Submitted","done"],["Total "+fmt(tot)+" PLN","done"],["First approval","on"],["Second approval",two?"on":"skip"],["Approved","done"]];
+  const st=[[t("Submitted"),"done"],[t("Total {v} PLN",{v:fmt(tot)}),"done"],[t("First approval"),"on"],[t("Second approval"),two?"on":"skip"],[t("Approved"),"done"]];
   $("#paFlow").innerHTML=st.map((s,i)=>`<span class="node ${s[1]}">${s[0]}</span>`+(i<st.length-1?'<span class="arrow">→</span>':"")).join("");
-  $("#paNote").textContent=two?`${fmt(tot)} PLN is above the ${fmt(th)} PLN threshold, so two approvers must sign off. If either one rejects, the request is rejected.`:`${fmt(tot)} PLN is not above the ${fmt(th)} PLN threshold, so one approval is enough.`}
+  $("#paNote").textContent=t(two?"{a} PLN is above the {b} PLN threshold, so two approvers must sign off. If either one rejects, the request is rejected.":"{a} PLN is not above the {b} PLN threshold, so one approval is enough.",{a:fmt(tot),b:fmt(th)})}
 ["#paCat","#paQty","#paPrice"].forEach(s=>$(s).addEventListener("input",runFlow));runFlow();
 
 
@@ -1425,7 +1464,7 @@ const ready=()=>root.classList.add("ready");
 /* intro: hello in Turkish, Polish and English, once per visit */
 (()=>{const el=$("#hello");
   if(!root.classList.contains("say-hi")){requestAnimationFrame(()=>requestAnimationFrame(ready));return}
-  const words=["Merhaba","Cześć","Hello"],w=$("#introWord");let i=0,done=false;
+  const words={en:["Merhaba","Cześć","Hello"],tr:["Hello","Cześć","Merhaba"],pl:["Merhaba","Hello","Cześć"]}[LANG],w=$("#introWord");w.textContent=words[0];let i=0,done=false;
   requestAnimationFrame(()=>el.classList.add("show"));
   const t=setInterval(()=>{i++;if(i<words.length)w.textContent=words[i];else finish()},300);
   function finish(){if(done)return;done=true;clearInterval(t);el.classList.add("out");try{sessionStorage.setItem("ag-intro","1")}catch(e){}
@@ -1439,7 +1478,7 @@ const ready=()=>root.classList.add("ready");
 
 /* slide-in menu */
 const menu=(()=>{const b=$("#mBtn"),m=$("#menu"),s=$("#scrim");
-  const set=o=>{b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Close menu":"Open menu");m.classList.toggle("open",o);s.classList.toggle("on",o);m.inert=!o;
+  const set=o=>{b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",t(o?"Close menu":"Open menu"));m.classList.toggle("open",o);s.classList.toggle("on",o);m.inert=!o;
     if(o)setTimeout(()=>m.querySelector("a").focus({preventScroll:true}),350)};
   b.addEventListener("click",()=>set(b.getAttribute("aria-expanded")!=="true"));
   s.addEventListener("click",()=>set(false));
@@ -1457,27 +1496,27 @@ const menu=(()=>{const b=$("#mBtn"),m=$("#menu"),s=$("#scrim");
 
 /* live spreadsheet in the hero (made-up data) */
 (()=>{const sheet=$("#sheet");if(!sheet)return;
-  const SH=[["INV-1041","Northwind Parts",12480,12480,"ok","Match"],["INV-1043","Baltic Logistics",8900,8090,"bad","Diff 810.00"],["INV-1044","Baltic Logistics",2275.5,null,"open","Not in ledger"],
-    ["INV-1044","Baltic Logistics",2275.5,null,"dup","Duplicate"],["INV-1045","Odra Metals",15600,15600,"ok","Paid"],["INV-1047","Silesia Packaging",1980,1980,"ok","Match"]];
+  const SH=[["INV-1041","Northwind Parts",12480,12480,"ok",t("Match")],["INV-1043","Baltic Logistics",8900,8090,"bad",t("Diff {v}",{v:fmt(810,2)})],["INV-1044","Baltic Logistics",2275.5,null,"open",t("Not in ledger")],
+    ["INV-1044","Baltic Logistics",2275.5,null,"dup",t("Duplicate")],["INV-1045","Odra Metals",15600,15600,"ok",t("Paid")],["INV-1047","Silesia Packaging",1980,1980,"ok",t("Match")]];
   const FXS=['=IF(C2=D2,"Match","Diff "&C2-D2)','=IF(C3=D3,"Match","Diff "&C3-D3)','=IF(ISNA(MATCH(A4,Ledger!A:A,0)),"Not in ledger")','=IF(COUNTIFS(A$2:A5,A5,C$2:C5,C5)>1,"Duplicate")','=IF(VLOOKUP(A6,Payments!A:C,3,0)="Y","Paid")','=IF(C7=D7,"Match","Diff "&C7-D7)'];
   const body=$("#shBody"),fx=$("#shFx"),run=$("#shRun"),cur=$("#shCur"),sum=$("#shSum"),r1=$("#shR1"),r2=$("#shR2");
-  body.innerHTML='<tr><td>1</td><td>Invoice</td><td>Vendor</td><td class="n">Statement</td><td class="n">Ledger</td><td>Check</td></tr>'+
+  body.innerHTML=`<tr><td>1</td><td>${t("Invoice")}</td><td>${t("Vendor")}</td><td class="n">${t("Statement")}</td><td class="n">${t("Ledger")}</td><td>${t("Check")}</td></tr>`+
     SH.map((r,i)=>`<tr><td>${i+2}</td><td>${r[0]}</td><td>${r[1]}</td><td class="n">${fmt(r[2],2)}</td><td class="n">${r[3]==null?"":fmt(r[3],2)}</td><td><span class="sh-b ${r[4]}">${r[5]}</span></td></tr>`).join("");
   const rows=[...body.rows].slice(1),badges=rows.map(r=>r.querySelector(".sh-b")),cells=rows.map(r=>r.lastElementChild);
-  const IDLE='<span>Press <strong>Run macro</strong> to check every line</span>',DONE='<strong>6 lines checked · 3 flagged</strong><em>−92% time</em>';
+  const IDLE=t('<span>Press <strong>Run macro</strong> to check every line</span>'),DONE=t('<strong>6 lines checked · 3 flagged</strong><em>−92% time</em>');
   let timers=[],playing=false,visible=false;const at=(ms,f)=>timers.push(setTimeout(f,ms));
   const clear=()=>{rows.forEach(x=>x.classList.remove("scan"));cells.forEach(c=>c.classList.remove("sel"))};
-  function reset(){timers.forEach(clearTimeout);timers=[];playing=false;clear();badges.forEach(b=>b.classList.remove("on"));fx.textContent="Ready";r1.style.transform=r2.style.transform="";sum.innerHTML=IDLE;cur.style.opacity=0}
-  function final(){badges.forEach(b=>b.classList.add("on"));r1.style.transform="scaleX(1)";r2.style.transform="scaleX(.083)";sum.innerHTML=DONE;fx.textContent="Done: 3 exceptions to review"}
+  function reset(){timers.forEach(clearTimeout);timers=[];playing=false;clear();badges.forEach(b=>b.classList.remove("on"));fx.textContent=t("Ready");r1.style.transform=r2.style.transform="";sum.innerHTML=IDLE;cur.style.opacity=0}
+  function final(){badges.forEach(b=>b.classList.add("on"));r1.style.transform="scaleX(1)";r2.style.transform="scaleX(.083)";sum.innerHTML=DONE;fx.textContent=t("Done: 3 exceptions to review")}
   function play(){reset();playing=true;
     const sr=sheet.getBoundingClientRect(),br=run.getBoundingClientRect(),x1=br.left-sr.left+br.width*.42,y1=br.top-sr.top+br.height*.45;
     cur.style.transition="none";cur.style.transform=`translate(${sr.width*.45}px,${sr.height*.55}px)`;
     at(80,()=>{cur.style.transition="";cur.style.opacity=1;cur.style.transform=`translate(${x1}px,${y1}px)`});
-    at(1100,()=>{run.classList.add("press");fx.textContent="Running ReconcileVendor…"});
+    at(1100,()=>{run.classList.add("press");fx.textContent=t("Running ReconcileVendor…")});
     at(1320,()=>run.classList.remove("press"));at(1500,()=>{cur.style.opacity=0});
-    let t=1650;rows.forEach((r,i)=>{at(t,()=>{clear();r.classList.add("scan");cells[i].classList.add("sel");fx.textContent=FXS[i]});at(t+200,()=>badges[i].classList.add("on"));t+=460});
-    at(t,()=>{clear();r1.style.transform="scaleX(1)";r2.style.transform="scaleX(.083)";sum.innerHTML=DONE;fx.textContent="Done: 3 exceptions to review"});
-    at(t+5600,()=>{playing=false;if(visible&&!document.hidden)play()})}
+    let tm=1650;rows.forEach((r,i)=>{at(tm,()=>{clear();r.classList.add("scan");cells[i].classList.add("sel");fx.textContent=FXS[i]});at(tm+200,()=>badges[i].classList.add("on"));tm+=460});
+    at(tm,()=>{clear();r1.style.transform="scaleX(1)";r2.style.transform="scaleX(.083)";sum.innerHTML=DONE;fx.textContent=t("Done: 3 exceptions to review")});
+    at(tm+5600,()=>{playing=false;if(visible&&!document.hidden)play()})}
   if(reduce){final();return}
   const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible&&!playing)play();else if(!visible)reset()},{threshold:.3});
   setTimeout(()=>io.observe(sheet),root.classList.contains("say-hi")?1500:600);
@@ -1488,7 +1527,7 @@ const menu=(()=>{const b=$("#mBtn"),m=$("#menu"),s=$("#scrim");
 (()=>{const ws=$$(".tbl-wrap");if(!ws.length||!("ResizeObserver"in window))return;
   const off=w=>["tabindex","role","aria-label"].forEach(a=>w.removeAttribute(a));
   const ro=new ResizeObserver(es=>es.forEach(e=>{const w=e.target,s=w.scrollWidth>w.clientWidth+1;
-    if(s&&!w.hasAttribute("tabindex")){const h=w.closest(".demo,.src");const t=h&&h.querySelector("h4,h5,b");w.tabIndex=0;w.setAttribute("role","region");w.setAttribute("aria-label",(t?t.textContent.trim()+": ":"")+"table, scrolls sideways")}
+    if(s&&!w.hasAttribute("tabindex")){const h=w.closest(".demo,.src");const h4=h&&h.querySelector("h4,h5,b");w.tabIndex=0;w.setAttribute("role","region");w.setAttribute("aria-label",(h4?h4.textContent.trim()+": ":"")+t("table, scrolls sideways"))}
     else if(!s&&w.hasAttribute("tabindex"))off(w)}));
   ws.forEach(w=>ro.observe(w))})();
 
@@ -1523,19 +1562,20 @@ function openItem(id){const it=document.getElementById(id);if(!it)return;
     ["Sales analytics in Power BI","Power BI · DAX","sales","power bi dax northwind dashboard sales analytics report"],["Bank ranking","R · TOPSIS","banks","r topsis banks ranking europe ratios risk capital"],
     ["BoomBit S.A.","Corporate finance","boombit","corporate finance ratio analysis boombit warsaw stock exchange report"],["GDP model","R · Regression","gdp","r regression econometrics gdp turkey ols statistics"],
     ["Car dealership database","SQL · MS Access","more","sql access database queries"],["Expense approval flow","Power Automate","more","power automate sharepoint approval flow workflow"],
-    ["FinTech in Turkey","Research paper","more","fintech research paper turkey inflation"]].map(x=>({g:"Projects",l:x[0],h:x[1],k:x[3],run:()=>openItem(x[2])}));
+    ["FinTech in Turkey","Research paper","more","fintech research paper turkey inflation"]].map(x=>({g:t("Projects"),l:t(x[0]),h:t(x[1]),k:x[3]+" "+x[0],run:()=>openItem(x[2])}));
   const S=[["About me","about","about profile photo who"],["Experience and education","experience","experience education gates university work skills languages"],["Contact","contact","contact email linkedin hire"]]
-    .map(x=>({g:"Sections",l:x[0],h:"Section",k:x[2],run:()=>openItem(x[1])}));
+    .map(x=>({g:t("Sections"),l:t(x[0]),h:t("Section"),k:x[2]+" "+x[0],run:()=>openItem(x[1])}));
   const A=[{l:"Download CV",h:"PDF",k:"cv resume pdf download",run:()=>open("files/Arda-Guven-CV.pdf","_blank","noopener")},
     {l:"Copy email address",h:"aguven1212@gmail.com",k:"email mail copy contact",run:()=>{copyEmail()}},
     {l:"Switch light or dark theme",h:"Theme",k:"dark light theme mode night",run:()=>$("#themeBtn").click()},
     {l:"Open LinkedIn",h:"linkedin.com",k:"linkedin profile social",run:()=>open("https://linkedin.com/in/arda-guven-890879271","_blank","noopener")},
-    {l:"Open GitHub",h:"github.com/ARGU-12",k:"github code repository source",run:()=>open("https://github.com/ARGU-12","_blank","noopener")}].map(x=>Object.assign(x,{g:"Actions"}));
+    {l:"Open GitHub",h:"github.com/ARGU-12",k:"github code repository source",run:()=>open("https://github.com/ARGU-12","_blank","noopener")},
+    ...[["en","English"],["tr","Türkçe"],["pl","Polski"]].filter(x=>x[0]!==LANG).map(([c,n])=>({l:n,h:t("Language"),k:"language dil język english turkish polish türkçe polski "+c,run:()=>$(`nav [data-lang="${c}"]`).click()}))].map(x=>Object.assign(x,{g:t("Actions"),k:x.k+" "+x.l,l:t(x.l),h:t(x.h)}));
   const ALL=[...I,...S,...A];let cur=[],sel=0;
   const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  function render(){const t=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    cur=ALL.filter(x=>{const s=(x.l+" "+x.h+" "+x.k).toLowerCase();return t.every(w=>s.includes(w))});sel=Math.min(sel,Math.max(0,cur.length-1));
-    if(!cur.length){list.innerHTML='<li class="kempty" role="presentation">Nothing found. Try “risk”, “VBA” or “Python”.</li>';q.removeAttribute("aria-activedescendant");return}
+  function render(){const tk=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    cur=ALL.filter(x=>{const s=(x.l+" "+x.h+" "+x.k).toLowerCase();return tk.every(w=>s.includes(w))});sel=Math.min(sel,Math.max(0,cur.length-1));
+    if(!cur.length){list.innerHTML='<li class="kempty" role="presentation">'+t("Nothing found. Try “risk”, “VBA” or “Python”.")+'</li>';q.removeAttribute("aria-activedescendant");return}
     let g="",h="";cur.forEach((x,i)=>{if(x.g!==g){g=x.g;h+=`<li class="kh" role="presentation">${g}</li>`}
       h+=`<li role="option" id="ko${i}" data-i="${i}" aria-selected="${i===sel}"><span>${esc(x.l)}</span><small>${esc(x.h)}</small></li>`});
     list.innerHTML=h;q.setAttribute("aria-activedescendant","ko"+sel);const s=list.querySelector('[aria-selected="true"]');if(s)s.scrollIntoView({block:"nearest"})}
@@ -1564,7 +1604,7 @@ const fxSd=(a,s,e)=>{let m=0;for(let i=s;i<e;i++)m+=a[i];m/=e-s;let v=0;for(let 
 const fxZ={"0.95":1.6448536269514722,"0.99":2.3263478740408408},fxPhi=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
 function erfc(x){const t=1/(1+.5*Math.abs(x)),y=t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?y:2-y}
 function kupiec(x,T,p){const ph=x/T,l0=(T-x)*Math.log(1-p)+x*Math.log(p),l1=(T-x)*Math.log(1-ph)+(x>0?x*Math.log(ph):0),lr=Math.max(0,-2*(l0-l1));return {lr,p:erfc(Math.sqrt(lr/2))}}
-const fxK=x=>{const a=Math.abs(x);return (x<0?"−":"")+(a>=1e6?(a/1e6).toFixed(2)+"M":a>=1e3?(a/1e3).toFixed(1)+"k":Math.round(a))+" PLN"};
+const fxK=x=>{const a=Math.abs(x);return (x<0?"−":"")+dn(a>=1e6?(a/1e6).toFixed(2)+"M":a>=1e3?(a/1e3).toFixed(1)+"k":Math.round(a))+" PLN"};
 const FXS=[["COVID crash","2020-03-02","2020-03-19","2–19 Mar 2020"],["Invasion of Ukraine","2022-02-18","2022-03-07","18 Feb – 7 Mar 2022"],["Autumn 2022 sell-off","2022-09-12","2022-09-28","12–28 Sep 2022"]];
 const fxM=seg("fxM",()=>fxRun()),fxCv=seg("fxC",()=>fxRun()),fxH=seg("fxH",()=>fxRun()),fxV=seg("fxV",()=>fxRun());let fxT=0;
 $("#fxW").addEventListener("change",()=>fxRun());$("#fxIn").addEventListener("input",()=>{clearTimeout(fxT);fxT=setTimeout(fxRun,150)});
@@ -1581,80 +1621,80 @@ function fxRun(){const D=fxData(),n=D.n,c=C(),cc=[c.accent,c.coral,c.sun,c.mint]
   for(let t=W;t<N;t++){let q;if(m==="hist")q=fxQ(Float64Array.from(L.subarray(t-W,t)).sort(),conf);else if(m==="norm")q=z*fxSd(L,t-W,t);else q=z*ew[t];
     bt[t-W]=q;if(L[t]>q){ex++;if(t>=N-250)ex250++}}
   const T=N-W,exp=T*(1-conf),kp=kupiec(ex,T,1-conf),pass=kp.p>=.05,light=conf===.99?(ex250<=4?"green":ex250<=9?"yellow":"red"):null;
-  const MN={hist:"Historical",norm:"Normal",ewma:"EWMA"}[m],pc=Math.round(conf*100)+"%";
-  $("#fxKpis").innerHTML=[["Invoices in PLN",(book/1e6).toFixed(2)+"M PLN"],[`VaR ${pc}, ${hz===1?"1 day":"10 days"}`,fxK(var1*sq)],["Expected shortfall",fxK(es1*sq)],
-    ["Backtest breaches",`${ex} <small style="font-size:.6em;color:var(--muted)">vs ${exp.toFixed(0)} expected</small>`],
-    ["Kupiec test",`<em class="light ${pass?"l-green":"l-red"}">${pass?"Pass":"Fail"}</em> <small style="font-size:.6em;color:var(--muted)">p = ${kp.p<.001?"<0.001":kp.p.toFixed(2)}</small>`]]
-    .map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  const MN=t({hist:"Historical",norm:"Normal",ewma:"EWMA"}[m]),pc=pct(Math.round(conf*100));
+  $("#fxKpis").innerHTML=[["Invoices in PLN",dn((book/1e6).toFixed(2))+"M PLN"],[`VaR ${pc}, ${t(hz===1?"1 day":"10 days")}`,fxK(var1*sq)],["Expected shortfall",fxK(es1*sq)],
+    ["Backtest breaches",`${ex} <small style="font-size:.6em;color:var(--muted)">${t("vs {n} expected",{n:exp.toFixed(0)})}</small>`],
+    ["Kupiec test",`<em class="light ${pass?"l-green":"l-red"}">${t(pass?"Pass":"Fail")}</em> <small style="font-size:.6em;color:var(--muted)">p = ${dn(kp.p<.001?"<0.001":kp.p.toFixed(2))}</small>`]]
+    .map(x=>`<div><span>${t(x[0])}</span><b>${x[1]}</b></div>`).join("");
   const lab=D.dates.slice(1),tk={maxTicksLimit:7,maxRotation:0,autoSkip:true},ky={callback:x=>fxK(x).replace(" PLN","")};
   let note="";
-  if(view==="bt"){$("#fxTitle").textContent="Backtest: daily loss vs that day's VaR";
+  if(view==="bt"){$("#fxTitle").textContent=t("Backtest: daily loss vs that day's VaR");
     const lb=lab.slice(W),ls=Array.from(L.subarray(W)),br=ls.map((x,i)=>x>bt[i]?x:null);
-    mk("cFx",{type:"line",data:{labels:lb,datasets:[{label:"Daily loss on today's invoices",data:ls,borderColor:alpha(c.muted,.55),borderWidth:1,pointRadius:0},
-      {label:`${MN} VaR ${pc}`,data:Array.from(bt),borderColor:c.accent,borderWidth:1.6,pointRadius:0},
-      {label:"Breach",data:br,showLine:false,pointRadius:3.2,pointBackgroundColor:c.coral,pointBorderColor:c.coral}]},
+    mk("cFx",{type:"line",data:{labels:lb,datasets:[{label:t("Daily loss on today's invoices"),data:ls,borderColor:alpha(c.muted,.55),borderWidth:1,pointRadius:0},
+      {label:t("{m} VaR {p}",{m:MN,p:pc}),data:Array.from(bt),borderColor:c.accent,borderWidth:1.6,pointRadius:0},
+      {label:t("Breach"),data:br,showLine:false,pointRadius:3.2,pointBackgroundColor:c.coral,pointBorderColor:c.coral}]},
       options:{animation:false,interaction:{mode:"index",intersect:false},plugins:{legend:leg,tooltip:{filter:x=>x.raw!=null,callbacks:{label:x=>`${x.dataset.label}: ${fxK(x.raw)}`}}},scales:{x:{ticks:tk,grid:{display:false}},y:{ticks:ky}}}});
-    note=`${MN} VaR at ${pc} was breached on ${ex} of ${T.toLocaleString("en-US")} days, where ${exp.toFixed(0)} were expected. Kupiec p = ${kp.p<.001?"<0.001":kp.p.toFixed(2)}: ${pass?"the breach rate fits the model.":"too many breaches, so this model understates the risk."}`+
-      (light?` Last 250 days: ${ex250} breaches, Basel ${light} zone.`:"")+" The backtest is always 1-day."}
-  else if(view==="dist"){$("#fxTitle").textContent=`Daily profit and loss, last ${W} days`;
+    note=t("{m} VaR at {p} was breached on {x} of {n} days, where {e} were expected.",{m:MN,p:pc,x:ex,n:T.toLocaleString(LOC),e:exp.toFixed(0)})+" "+t("Kupiec p = {k}:",{k:dn(kp.p<.001?"<0.001":kp.p.toFixed(2))})+" "+t(pass?"the breach rate fits the model.":"too many breaches, so this model understates the risk.")+
+      (light?" "+t("Last 250 days: {n} breaches, Basel {z} zone.",{n:ex250,z:t(light)}):"")+" "+t("The backtest is always 1-day.")}
+  else if(view==="dist"){$("#fxTitle").textContent=t("Daily profit and loss, last {n} days",{n:W});
     const lo=srt[0],hi=srt[srt.length-1],nb=28,bw=(hi-lo)/nb||1,cnt=new Array(nb).fill(0);for(const x of win)cnt[Math.min(nb-1,Math.floor((x-lo)/bw))]++;
     mk("cFx",{type:"bar",data:{labels:cnt.map((_,i)=>fxK(lo+(i+.5)*bw).replace(" PLN","")),datasets:[{data:cnt,backgroundColor:cnt.map((_,i)=>lo+(i+.5)*bw>=var1?c.coral:lo+(i+.5)*bw>0?alpha(c.accent,.7):alpha(c.accent,.3)),borderRadius:4,barPercentage:1,categoryPercentage:.92}]},
-      options:{plugins:{legend:{display:false},tooltip:{callbacks:{title:x=>`Around ${x[0].label} PLN`,label:x=>`${x.raw} days`}}},scales:{x:{ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false},title:{display:true,text:"← gains · losses →"}},y:{title:{display:true,text:"days"}}}}});
-    note=`Coral bars are the days that lost more than the ${pc} 1-day VaR (${fxK(var1)}). ${m==="hist"?"Their average is the Expected Shortfall, "+fxK(es1)+".":"The "+MN.toLowerCase()+" model assumes a bell curve; the real tails are fatter."}`}
-  else if(view==="ccy"){$("#fxTitle").textContent="Risk by currency (variance-covariance split)";
+      options:{plugins:{legend:{display:false},tooltip:{callbacks:{title:x=>t("Around {v} PLN",{v:x[0].label}),label:x=>t("{n} days",{n:x.raw})}}},scales:{x:{ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false},title:{display:true,text:t("← gains · losses →")}},y:{title:{display:true,text:t("days")}}}}});
+    note=t("Coral bars are the days that lost more than the {p} 1-day VaR ({v}).",{p:pc,v:fxK(var1)})+" "+(m==="hist"?t("Their average is the Expected Shortfall, {v}.",{v:fxK(es1)}):t("The {m} model assumes a bell curve; the real tails are fatter.",{m:MN.toLocaleLowerCase(LOC)}))}
+  else if(view==="ccy"){$("#fxTitle").textContent=t("Risk by currency (variance-covariance split)");
     const mu=R.map(r=>{let s=0;for(let i=N-W;i<N;i++)s+=r[i];return s/W}),cov=R.map((a,i)=>R.map((b,j)=>{let s=0;for(let t=N-W;t<N;t++)s+=(a[t]-mu[i])*(b[t]-mu[j]);return s/(W-1)}));
     const cw=cov.map(row=>row.reduce((s,x,j)=>s+x*pln[j],0)),sig=Math.sqrt(pln.reduce((s,x,i)=>s+x*cw[i],0))||1;
     const alone=pln.map((x,i)=>z*Math.sqrt(cov[i][i])*Math.abs(x)*sq),part=pln.map((x,i)=>z*x*cw[i]/sig*sq),tot=part.reduce((a,b)=>a+b,0),sum=alone.reduce((a,b)=>a+b,0);
-    mk("cFx",{type:"bar",data:{labels:FXC,datasets:[{label:"VaR on its own",data:alone,backgroundColor:c.rule,borderRadius:6},{label:"Share of the book's VaR",data:part,backgroundColor:cc,borderRadius:6}]},
+    mk("cFx",{type:"bar",data:{labels:FXC,datasets:[{label:t("VaR on its own"),data:alone,backgroundColor:c.rule,borderRadius:6},{label:t("Share of the book's VaR"),data:part,backgroundColor:cc,borderRadius:6}]},
       options:{plugins:{legend:leg,tooltip:{callbacks:{label:x=>`${x.dataset.label}: ${fxK(x.raw)}`}}},scales:{x:{grid:{display:false}},y:{ticks:ky}}}});
     const top=tot>0?Math.round((part[0]+part[1])/tot*100):0;
-    note=`On their own the four currencies would need ${fxK(sum)} of VaR. Together it is ${fxK(tot)}, ${sum>0?Math.round((1-tot/sum)*100):0}% less, because they do not all move at once. EUR and USD carry ${top}% of the risk.`}
-  else{$("#fxTitle").textContent="NBP mid rates, PLN per unit";
+    note=t("On their own the four currencies would need {a} of VaR. Together it is {b}, {c} less, because they do not all move at once. EUR and USD carry {d} of the risk.",{a:fxK(sum),b:fxK(tot),c:pct(sum>0?Math.round((1-tot/sum)*100):0),d:pct(top)})}
+  else{$("#fxTitle").textContent=t("NBP mid rates, PLN per unit");
     mk("cFx",{type:"line",data:{labels:D.dates,datasets:FXC.map((k,i)=>({label:k,data:Array.from(D.rates[i]),borderColor:cc[i],borderWidth:1.5,pointRadius:0}))},
-      options:{animation:false,interaction:{mode:"index",intersect:false},plugins:{legend:leg},scales:{x:{ticks:tk,grid:{display:false}},y:{ticks:{callback:x=>x.toFixed(2)}}}}});
-    note="Every NBP fixing since January 2020. The jumps in March 2020 and February 2022 are the stress scenarios below."}
+      options:{animation:false,interaction:{mode:"index",intersect:false},plugins:{legend:leg},scales:{x:{ticks:tk,grid:{display:false}},y:{ticks:{callback:x=>dn(x.toFixed(2))}}}}});
+    note=t("Every NBP fixing since January 2020. The jumps in March 2020 and February 2022 are the stress scenarios below.")}
   $("#fxNote").textContent=note;
-  const idx=d=>D.dates.indexOf(d),rows=FXS.map(s=>{const a=idx(s[1]),b=idx(s[2]),mv=D.rates.map(r=>r[b]/r[a]-1);return [s[0],s[3],mv,mv.reduce((t,x,k)=>t+x*pln[k],0)]});
-  rows.push(["PLN 10% weaker","Hypothetical",[.1,.1,.1,.1],book*.1]);
-  $("#fxStress tbody").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td>${r[2].map(x=>`<td class="r">${x>=0?"+":"−"}${Math.abs(x*100).toFixed(1)}%</td>`).join("")}<td class="r"><b>${fxK(r[3])}</b></td><td class="r">${var1>0?(r[3]/var1).toFixed(1)+"×":"—"}</td></tr>`).join("")}
+  const idx=d=>D.dates.indexOf(d),rows=FXS.map(s=>{const a=idx(s[1]),b=idx(s[2]),mv=D.rates.map(r=>r[b]/r[a]-1);return [t(s[0]),t(s[3]),mv,mv.reduce((a,x,k)=>a+x*pln[k],0)]});
+  rows.push([t("PLN 10% weaker"),t("Hypothetical"),[.1,.1,.1,.1],book*.1]);
+  $("#fxStress tbody").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td>${r[2].map(x=>`<td class="r">${x>=0?"+":"−"}${pct(Math.abs(x*100).toFixed(1))}</td>`).join("")}<td class="r"><b>${fxK(r[3])}</b></td><td class="r">${var1>0?dn((r[3]/var1).toFixed(1))+"×":"—"}</td></tr>`).join("")}
 
 /* ---------- Credit scorecard ---------- */
 const SCO=501.8622,SCF=28.8539,SCIV=[["Checking account",.639],["Credit history",.254],["Savings",.228],["Loan duration",.155],["Property",.139],["Time in current job",.13],["Other instalment plans",.109],["Purpose",.106],["Loan amount",.104],["Housing",.102]];
 let scCut=542,scPick=[1,1,1,2,1,0,1,0,0],scLast=null;
 const scV=seg("scV",v=>{["app","cut","chk"].forEach(k=>$("#sc"+{app:"App",cut:"Cut",chk:"Chk"}[k]).hidden=k!==v);scRun()});
-$("#scForm").innerHTML=SC.map((v,i)=>`<label class="field" for="scS${i}">${v[0]}<select id="scS${i}" data-i="${i}">${v[1].map((b,j)=>`<option value="${j}"${j===scPick[i]?" selected":""}>${b[0]}</option>`).join("")}</select></label>`).join("");
+$("#scForm").innerHTML=SC.map((v,i)=>`<label class="field" for="scS${i}">${t(v[0])}<select id="scS${i}" data-i="${i}">${v[1].map((b,j)=>`<option value="${j}"${j===scPick[i]?" selected":""}>${t(b[0])}</option>`).join("")}</select></label>`).join("");
 $("#scForm").addEventListener("change",e=>{const s=e.target.closest("select");if(!s)return;scPick[+s.dataset.i]=+s.value;scApp(+s.dataset.i)});
 $("#scSlider").addEventListener("input",e=>{scCut=+e.target.value;$("#scSlideV").textContent=scCut;scCutRun()});
 const scPD=s=>1/(1+Math.exp((s-SCO)/SCF));
 function scApp(changed){const pts=SC.map((v,i)=>v[1][scPick[i]][1]),tot=pts.reduce((a,b)=>a+b,0);
-  $("#scRec").innerHTML=SC.map((v,i)=>`<li${i===changed?' class="chg"':""}><span>${v[0]}</span><b>${pts[i]}</b></li>`).join("");
+  $("#scRec").innerHTML=SC.map((v,i)=>`<li${i===changed?' class="chg"':""}><span>${t(v[0])}</span><b>${pts[i]}</b></li>`).join("");
   const el=$("#scTot"),from=scLast==null?tot:scLast;scLast=tot;
   if(reduce||from===tot)el.textContent=tot;else{const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(tot-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
   const pos=x=>Math.max(0,Math.min(100,(x-440)/190*100))+"%";$("#scNeedle").style.left=pos(tot);$("#scCutMark").style.left=pos(scCut);
-  const ok=tot>=scCut;$("#scPd").textContent=`Chance of default ≈ ${(scPD(tot)*100).toFixed(0)}% · cutoff ${scCut}`;
-  const v=$("#scVerdict");v.textContent=ok?"Approve":"Decline";v.className="verdict "+(ok?"yes":"no")}
+  const ok=tot>=scCut;$("#scPd").textContent=t("Chance of default ≈ {p} · cutoff {c}",{p:pct((scPD(tot)*100).toFixed(0)),c:scCut});
+  const v=$("#scVerdict");v.textContent=t(ok?"Approve":"Decline");v.className="verdict "+(ok?"yes":"no")}
 const scCost=c=>5*SCB.filter(s=>s>=c).length+SCG.filter(s=>s<c).length;
 const cutLine={id:"cutLine",afterDatasetsDraw(ch){const s=ch.scales.x,a=ch.chartArea,pos=(scCut-440)/10-.5,i0=Math.floor(pos),x=s.getPixelForValue(i0)+(s.getPixelForValue(i0+1)-s.getPixelForValue(i0))*(pos-i0),g=ch.ctx;
-  g.save();g.strokeStyle=css("--ink");g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.setLineDash([]);g.fillStyle=css("--ink");g.font="500 12px Inter Tight, sans-serif";g.textAlign=x>a.right-90?"right":"left";g.fillText(" cutoff "+scCut+" ",x,a.top+12);g.restore()}};
+  g.save();g.strokeStyle=css("--ink");g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.setLineDash([]);g.fillStyle=css("--ink");g.font="500 12px Inter Tight, sans-serif";g.textAlign=x>a.right-90?"right":"left";g.fillText(" "+t("cutoff {n}",{n:scCut})+" ",x,a.top+12);g.restore()}};
 function scCutRun(){const c=C(),ab=SCB.filter(s=>s>=scCut).length,ag=SCG.filter(s=>s>=scCut).length,nb=SCB.length,ng=SCG.length,cost=scCost(scCut),base=5*nb;
-  $("#scKpis").innerHTML=[["Approved",`${Math.round((ab+ag)/(nb+ng)*100)}%`],["Bad rate if approved",ab+ag?`${(ab/(ab+ag)*100).toFixed(0)}%`:"—"],["Bad loans stopped",`${Math.round((nb-ab)/nb*100)}%`],["Good customers lost",`${Math.round((ng-ag)/ng*100)}%`],["Cost vs approving all",`${cost<base?"−":"+"}${Math.abs(Math.round((1-cost/base)*100))}%`]]
-    .map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  $("#scKpis").innerHTML=[["Approved",pct(Math.round((ab+ag)/(nb+ng)*100))],["Bad rate if approved",ab+ag?pct((ab/(ab+ag)*100).toFixed(0)):"—"],["Bad loans stopped",pct(Math.round((nb-ab)/nb*100))],["Good customers lost",pct(Math.round((ng-ag)/ng*100))],["Cost vs approving all",(cost<base?"−":"+")+pct(Math.abs(Math.round((1-cost/base)*100)))]]
+    .map(x=>`<div><span>${t(x[0])}</span><b>${x[1]}</b></div>`).join("");
   if(scV()!=="cut")return;
   const B=[];for(let s=440;s<630;s+=10)B.push(s);
   const g=B.map(s=>SCG.filter(x=>x>=s&&x<s+10).length),b=B.map(s=>SCB.filter(x=>x>=s&&x<s+10).length);
-  mk("cScCut",{type:"bar",data:{labels:B.map(s=>s+"–"+(s+9)),datasets:[{label:"Repaid",data:g,backgroundColor:alpha(c.mint,.75),borderRadius:3,stack:"s"},{label:"Went bad",data:b,backgroundColor:c.coral,borderRadius:3,stack:"s"},
-    {type:"line",label:"Cost of wrong decisions",data:B.map(s=>scCost(s+5)),borderColor:c.ink,borderWidth:1.6,pointRadius:0,yAxisID:"y2",tension:.25}]},
-    options:{animation:{duration:reduce?0:300},plugins:{legend:leg},scales:{x:{stacked:true,grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:10}},y:{stacked:true,title:{display:true,text:"test loans"}},y2:{position:"right",grid:{display:false},title:{display:true,text:"cost"}}}},plugins:[cutLine]})}
+  mk("cScCut",{type:"bar",data:{labels:B.map(s=>s+"–"+(s+9)),datasets:[{label:t("Repaid"),data:g,backgroundColor:alpha(c.mint,.75),borderRadius:3,stack:"s"},{label:t("Went bad"),data:b,backgroundColor:c.coral,borderRadius:3,stack:"s"},
+    {type:"line",label:t("Cost of wrong decisions"),data:B.map(s=>scCost(s+5)),borderColor:c.ink,borderWidth:1.6,pointRadius:0,yAxisID:"y2",tension:.25}]},
+    options:{animation:{duration:reduce?0:300},plugins:{legend:leg},scales:{x:{stacked:true,grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:10}},y:{stacked:true,title:{display:true,text:t("test loans")}},y2:{position:"right",grid:{display:false},title:{display:true,text:t("cost")}}}},plugins:[cutLine]})}
 function scChk(){const c=C(),all=[...SCG.map(s=>[s,0]),...SCB.map(s=>[s,1])],th=[...new Set(all.map(x=>x[0]))].sort((a,b)=>b-a);
   const pts=[{x:0,y:0}];th.slice().reverse().forEach(t=>{pts.push({x:SCG.filter(s=>s<=t).length/SCG.length,y:SCB.filter(s=>s<=t).length/SCB.length})});
   let auc=0;SCB.forEach(b=>SCG.forEach(g=>{auc+=b<g?1:b===g?.5:0}));auc/=SCB.length*SCG.length;
   pts.sort((a,b)=>a.x-b.x||a.y-b.y);
-  mk("cScRoc",{type:"scatter",data:{datasets:[{label:`Scorecard (AUC ${auc.toFixed(2)})`,data:pts,showLine:true,borderColor:c.accent,backgroundColor:c.accent,pointRadius:0,borderWidth:2},{label:"Coin flip",data:[{x:0,y:0},{x:1,y:1}],showLine:true,borderColor:c.rule,borderDash:[4,4],pointRadius:0,borderWidth:1.5}]},
-    options:{plugins:{legend:leg},scales:{x:{min:0,max:1,title:{display:true,text:"good customers turned away"},ticks:{callback:v=>Math.round(v*100)+"%"}},y:{min:0,max:1,title:{display:true,text:"bad loans caught"},ticks:{callback:v=>Math.round(v*100)+"%"}}}}});
-  mk("cScIv",{type:"bar",data:{labels:SCIV.map(x=>x[0]),datasets:[{data:SCIV.map(x=>x[1]),backgroundColor:SCIV.map(x=>x[0]==="Property"?c.rule:c.accent),borderRadius:5}]},
-    options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>`IV ${x.raw.toFixed(3)}${x.label==="Property"?" (dropped, not significant)":""}`}}},scales:{x:{grid:{display:false}},y:{grid:{display:false}}}}});
+  mk("cScRoc",{type:"scatter",data:{datasets:[{label:t("Scorecard (AUC {a})",{a:dn(auc.toFixed(2))}),data:pts,showLine:true,borderColor:c.accent,backgroundColor:c.accent,pointRadius:0,borderWidth:2},{label:t("Coin flip"),data:[{x:0,y:0},{x:1,y:1}],showLine:true,borderColor:c.rule,borderDash:[4,4],pointRadius:0,borderWidth:1.5}]},
+    options:{plugins:{legend:leg},scales:{x:{min:0,max:1,title:{display:true,text:t("good customers turned away")},ticks:{callback:v=>pct(Math.round(v*100))}},y:{min:0,max:1,title:{display:true,text:t("bad loans caught")},ticks:{callback:v=>pct(Math.round(v*100))}}}}});
+  mk("cScIv",{type:"bar",data:{labels:SCIV.map(x=>t(x[0])),datasets:[{data:SCIV.map(x=>x[1]),backgroundColor:SCIV.map(x=>x[0]==="Property"?c.rule:c.accent),borderRadius:5}]},
+    options:{indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>`IV ${dn(x.raw.toFixed(3))}${SCIV[x.dataIndex][0]==="Property"?" "+t("(dropped, not significant)"):""}`}}},scales:{x:{grid:{display:false}},y:{grid:{display:false}}}}});
   let h="";for(let s=440;s<640;s+=20){const g=SCG.filter(x=>x>=s&&x<s+20).length,b=SCB.filter(x=>x>=s&&x<s+20).length;if(!g&&!b)continue;const r=b/(g+b);
-    h+=`<tr><td>${s}–${s+19}</td><td class="r">${g+b}</td><td class="r">${b}</td><td><span style="display:inline-block;width:${Math.max(2,r*140)}px;height:8px;border-radius:4px;background:${css("--coral")};vertical-align:middle;margin-right:8px"></span>${Math.round(r*100)}%</td></tr>`}
+    h+=`<tr><td>${s}–${s+19}</td><td class="r">${g+b}</td><td class="r">${b}</td><td><span style="display:inline-block;width:${Math.max(2,r*140)}px;height:8px;border-radius:4px;background:${css("--coral")};vertical-align:middle;margin-right:8px"></span>${pct(Math.round(r*100))}</td></tr>`}
   $("#scBands tbody").innerHTML=h}
 function scRun(){scApp();scCutRun();if(scV()==="chk")scChk()}
 
@@ -1673,37 +1713,38 @@ fromHash();
 /* round 3: mini charts for the hover preview, drawn from the same data as the case studies */
 const PKC={};
 function peekChart(id){if(PKC[id]!==undefined)return PKC[id];let h="";
-  const W=256,H=80,bars=(rows,max,unit)=>{const bh=Math.min(16,(H-8)/rows.length-8);return `<svg viewBox="0 0 ${W} ${H}">`+rows.map(([l,v,cl],i)=>{const y=4+i*(bh+10),w=Math.max(3,(W-130)*v/max);return `<text x="0" y="${y+bh-4}">${l}</text><rect class="${cl}" x="84" y="${y}" width="${w}" height="${bh}" rx="3"/><text x="${90+w}" y="${y+bh-4}">${v}${unit}</text>`}).join("")+"</svg>"};
+  const W=256,H=80,bars=(rows,max,unit)=>{const bh=Math.min(16,(H-8)/rows.length-8);return `<svg viewBox="0 0 ${W} ${H}">`+rows.map(([l,v,cl],i)=>{const y=4+i*(bh+10),w=Math.max(3,(W-130)*v/max);return `<text x="0" y="${y+bh-4}">${l}</text><rect class="${cl}" x="84" y="${y}" width="${w}" height="${bh}" rx="3"/><text x="${90+w}" y="${y+bh-4}">${dn(v)}${unit}</text>`}).join("")+"</svg>"};
   const line=(arr,lab)=>{const mn=Math.min(...arr),mx=Math.max(...arr),pts=arr.map((v,i)=>`${(i/(arr.length-1)*W).toFixed(1)},${(H-14-(v-mn)/(mx-mn)*(H-24)).toFixed(1)}`).join(" ");return `<svg viewBox="0 0 ${W} ${H}"><polyline class="ls" points="${pts}"/><text x="0" y="${H}">${lab[0]}</text><text x="${W}" y="${H}" text-anchor="end">${lab[1]}</text></svg>`};
   try{
-  if(id==="ap")h=bars([["By hand",60,"m"],["With VBA",5,"a"]],60," min");
-  if(id==="gr")h=bars([["By hand",7,"m"],["GR checker",2.5,"a"]],7," min");
-  if(id==="agent")h=bars([["By hand",7,"m"],["GR checker",2.5,"m"],["AI agent",2,"a"]],7," min");
-  if(id==="mail")h=`<div class="flow"><span>Email in</span>→<span>Draft reply</span>→<span>You approve</span></div>`;
+  const mn=" "+t("min");
+  if(id==="ap")h=bars([[t("By hand"),60,"m"],[t("With VBA"),5,"a"]],60,mn);
+  if(id==="gr")h=bars([[t("By hand"),7,"m"],[t("GR checker"),2.5,"a"]],7,mn);
+  if(id==="agent")h=bars([[t("By hand"),7,"m"],[t("GR checker"),2.5,"m"],[t("AI agent"),2,"a"]],7,mn);
+  if(id==="mail")h=`<div class="flow"><span>${t("Email in")}</span>→<span>${t("Draft reply")}</span>→<span>${t("You approve")}</span></div>`;
   if(id==="fx"){const D=fxData(),r=D.rates[0],a=[];for(let i=0;i<D.n;i+=7)a.push(r[i]);h=line(a,["EUR/PLN "+D.dates[0].slice(0,4),D.dates[D.n-1].slice(0,4)+" · NBP"])}
   if(id==="credit"){const b=new Array(19).fill(0),g=new Array(19).fill(0),bin=x=>Math.max(0,Math.min(18,Math.floor((x-440)/10)));SCB.forEach(x=>b[bin(x)]++);SCG.forEach(x=>g[bin(x)]++);const mx=Math.max(...b,...g),bw=W/19,cx=(542-440)/190*W;
-    h=`<svg viewBox="0 0 ${W} ${H}">`+g.map((v,i)=>`<rect class="a" x="${i*bw+1}" y="${H-14-v/mx*(H-20)}" width="${bw/2-1}" height="${v/mx*(H-20)}"/>`).join("")+b.map((v,i)=>`<rect class="c" x="${i*bw+bw/2}" y="${H-14-v/mx*(H-20)}" width="${bw/2-1}" height="${v/mx*(H-20)}"/>`).join("")+`<line class="cut" x1="${cx}" x2="${cx}" y1="0" y2="${H-14}"/><text x="0" y="${H}">good vs bad · test set</text><text x="${W}" y="${H}" text-anchor="end">cutoff 542</text></svg>`}
-  if(id==="sales"){const m=new Array(22).fill(0);NW.orders.forEach(o=>{if(o[0]<22)m[o[0]]+=o[5]});h=line(m,["Monthly revenue","Jul 1996 – Apr 1998"])}
+    h=`<svg viewBox="0 0 ${W} ${H}">`+g.map((v,i)=>`<rect class="a" x="${i*bw+1}" y="${H-14-v/mx*(H-20)}" width="${bw/2-1}" height="${v/mx*(H-20)}"/>`).join("")+b.map((v,i)=>`<rect class="c" x="${i*bw+bw/2}" y="${H-14-v/mx*(H-20)}" width="${bw/2-1}" height="${v/mx*(H-20)}"/>`).join("")+`<line class="cut" x1="${cx}" x2="${cx}" y1="0" y2="${H-14}"/><text x="0" y="${H}">${t("good vs bad · test set")}</text><text x="${W}" y="${H}" text-anchor="end">${t("cutoff {n}",{n:542})}</text></svg>`}
+  if(id==="sales"){const m=new Array(22).fill(0);NW.orders.forEach(o=>{if(o[0]<22)m[o[0]]+=o[5]});h=line(m,[t("Monthly revenue"),t("Jul 1996 – Apr 1998")])}
   if(id==="banks"){const t=[...BANKS].sort((a,b)=>b[9]-a[9]).slice(0,4);h=bars(t.map((r,i)=>[r[0].length>11?r[0].slice(0,10)+"…":r[0],r[9].toFixed(2),i?"m":"a"]),1,"")}
   if(id==="boombit"){const v=[21.83,22.47,12.55,12.96,5.55],bw=W/5;h=`<svg viewBox="0 0 ${W} ${H}">`+v.map((x,i)=>`<rect class="${i===4?"c":"m"}" x="${i*bw+8}" y="${H-14-x/22.47*(H-24)}" width="${bw-16}" height="${x/22.47*(H-24)}" rx="3"/><text x="${i*bw+bw/2}" y="${H}" text-anchor="middle">${2020+i}</text>`).join("")+`<text x="${W}" y="8" text-anchor="end">ROE %</text></svg>`}
   if(id==="gdp"){const xs=PROV.map(r=>r[2]),ys=PROV.map(r=>r[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    h=`<svg viewBox="0 0 ${W} ${H}">`+PROV.map(r=>`<circle class="${OUT.has(r[0])?"c":"a"}" cx="${4+(r[2]-x0)/(x1-x0)*(W-8)}" cy="${H-16-(r[1]-y0)/(y1-y0)*(H-24)}" r="2.6"/>`).join("")+`<text x="0" y="${H}">cars per 1,000 →</text><text x="${W}" y="${H}" text-anchor="end">GDP per capita ↑</text></svg>`}
+    h=`<svg viewBox="0 0 ${W} ${H}">`+PROV.map(r=>`<circle class="${OUT.has(r[0])?"c":"a"}" cx="${4+(r[2]-x0)/(x1-x0)*(W-8)}" cy="${H-16-(r[1]-y0)/(y1-y0)*(H-24)}" r="2.6"/>`).join("")+`<text x="0" y="${H}">${t("cars per 1,000 →")}</text><text x="${W}" y="${H}" text-anchor="end">${t("GDP per capita ↑")}</text></svg>`}
   }catch(e){h=""}
   return PKC[id]=h}
 /* round 3: case study footer with copy link and next project */
 $$("#workList .item").forEach(it=>{const cs=it.querySelector(".case");if(!cs)return;const f=document.createElement("div");f.className="cnext";
-  f.innerHTML=`<button type="button" class="cl"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 0 1-4-4L5 7.5"/></svg>Copy link to this project</button><button type="button" class="nx"><small>Next project</small><b></b></button>`;
+  f.innerHTML=`<button type="button" class="cl"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 0 1-4-4L5 7.5"/></svg>${t("Copy link to this project")}</button><button type="button" class="nx"><small>${t("Next project")}</small><b></b></button>`;
   cs.appendChild(f);
-  f.querySelector(".cl").addEventListener("click",()=>{const u=location.origin+location.pathname+"#"+it.id;try{navigator.clipboard.writeText(u).then(()=>toast("Link copied"),()=>toast(u))}catch(_){toast(u)}});
+  f.querySelector(".cl").addEventListener("click",()=>{const u=location.origin+location.pathname+"#"+it.id;try{navigator.clipboard.writeText(u).then(()=>toast(t("Link copied")),()=>toast(u))}catch(_){toast(u)}});
   const nx=f.querySelector(".nx"),vis=()=>$$("#workList .item").filter(x=>!x.hidden),nextOf=()=>{const v=vis(),i=v.indexOf(it);return v[(i+1)%v.length]};
-  const label=()=>{const n=nextOf(),v=vis();nx.querySelector("small").textContent=v.indexOf(n)<v.indexOf(it)?"Back to the first project":"Next project";nx.querySelector("b").innerHTML=n.querySelector("h3").textContent+' <span aria-hidden="true">→</span>';nx.setAttribute("aria-label","Next project: "+n.querySelector("h3").textContent)};
+  const label=()=>{const n=nextOf(),v=vis();nx.querySelector("small").textContent=t(v.indexOf(n)<v.indexOf(it)?"Back to the first project":"Next project");nx.querySelector("b").innerHTML=n.querySelector("h3").textContent+' <span aria-hidden="true">→</span>';nx.setAttribute("aria-label",t("Next project: {p}",{p:n.querySelector("h3").textContent}))};
   label();$("#wfilter").addEventListener("click",()=>setTimeout(label,0));
   nx.addEventListener("click",()=>{const n=nextOf();if(!n.classList.contains("open"))n.querySelector(".row").click();
     setTimeout(()=>n.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}),60);history.replaceState(null,"","#"+n.id)})});
 
 /* copy email */
-function copyEmail(){const out=$("#copied"),fb=()=>{const r=document.createRange();r.selectNodeContents($("#email"));const s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent="Email selected, press Ctrl+C to copy";toast("Email selected, press Ctrl+C to copy")};
-  try{navigator.clipboard.writeText("aguven1212@gmail.com").then(()=>{out.textContent="Email copied";toast("Email copied: aguven1212@gmail.com")},fb)}catch(_){fb()}}
+function copyEmail(){const out=$("#copied"),fb=()=>{const r=document.createRange();r.selectNodeContents($("#email"));const s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent=t("Email selected, press Ctrl+C to copy");toast(t("Email selected, press Ctrl+C to copy"))};
+  try{navigator.clipboard.writeText("aguven1212@gmail.com").then(()=>{out.textContent=t("Email copied");toast(t("Email copied: {e}",{e:"aguven1212@gmail.com"}))},fb)}catch(_){fb()}}
 $("#copyBtn").addEventListener("click",copyEmail);
 </script>
 </body>
