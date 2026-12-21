@@ -98,6 +98,7 @@ nav.top .lang a[aria-current="true"]{background:var(--ink);color:var(--bg)}
 
 /* intro */
 section.block{padding-block:clamp(72px,11vw,150px)}
+#about{padding-bottom:clamp(24px,4vw,56px)}
 .intro{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:start}
 .statement{font:400 clamp(1.6rem,3.2vw,2.6rem)/1.28 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance;position:sticky;top:40px}
 .statement .w{display:inline-block;transform:translateY(.25em);opacity:.12;transition:transform .8s cubic-bezier(.2,.7,.1,1),opacity .8s}
@@ -695,7 +696,6 @@ html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
   <span>FX VaR 99%, 1 day <b>70.5k PLN</b><em class="nt">backtest passed</em></span>
   <span>Credit scorecard AUC <b>0.80</b><em class="up">▲ vs 0.78 forest</em></span>
   <span>Banks ranked <b>21</b><em class="nt">OTP #1</em></span>
-  <span>GDP model <b>R² 0.81</b></span>
   <span>Northwind revenue <b>$1.27M</b></span>
   <span>BoomBit ROE <b>22.5% → 5.6%</b></span>
 </div></div>
@@ -703,7 +703,7 @@ html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
 <main>
   <section class="block in" id="about">
     <div class="intro">
-      <p class="statement" id="statement">At Gates Corporation my VBA tools cut a vendor reconciliation from about an hour to five minutes, and my GR checker and AI agent take an invoice check from about seven minutes to two. Outside work I build risk models on real market data. Every project below opens into a case study you can try right here.</p>
+      <p class="statement" id="statement">Outside work I build risk models on real market data. Every project below opens into a case study you can try right here.</p>
       <div class="aside">
         <figure class="portrait"><picture><source srcset="files/arda-guven.webp" type="image/webp"><img src="files/arda-guven.jpg" alt="Portrait of Arda Güven" width="569" height="854" loading="lazy" decoding="async"></picture></figure>
         <p class="side">Finance student, Fintech specialization at Wrocław University of Economics (graduating 2027). I focus on financial analysis, risk and finance operations. I work in Excel/VBA, SAP, SQL, Python, R and Power BI, and I care about numbers that hold up when someone checks them.</p>
@@ -712,23 +712,13 @@ html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
     </div>
   </section>
 
-  <div class="band"><div class="in">
-    <p class="eyebrow">In numbers</p>
-    <div class="nums">
-      <div><b data-to="12" data-suf="×">12×</b><span>faster vendor reconciliation with my VBA workflow (tested)</span></div>
-      <div><b data-to="70">70</b><span>invoices a day, each now ~7 → ~2 min with my tools</span></div>
-      <div><b data-to="90" data-suf="%">90%</b><span>lead conversion as Customer Support Intern, 10+ clients a month</span></div>
-      <div><b data-to="21">21</b><span>European banks ranked with two TOPSIS methods in R</span></div>
-    </div>
-  </div></div>
-
   <section class="block in" id="work">
     <div class="work-head">
       <h2>Selected work</h2>
       <p>Each project opens into a short case study: the goal, what I did, the result, and a live preview you can click through. Source files are included where they can be shared.</p>
     </div>
 
-    <div class="wfilter" id="wfilter" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-f="all">All<sup>10</sup></button><button type="button" aria-pressed="false" data-f="auto">Automation &amp; AI<sup>4</sup></button><button type="button" aria-pressed="false" data-f="risk">Risk &amp; credit<sup>3</sup></button><button type="button" aria-pressed="false" data-f="data">Analysis<sup>4</sup></button></div>
+    <div class="wfilter" id="wfilter" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-f="all">All<sup>9</sup></button><button type="button" aria-pressed="false" data-f="auto">Automation &amp; AI<sup>4</sup></button><button type="button" aria-pressed="false" data-f="risk">Risk &amp; credit<sup>3</sup></button><button type="button" aria-pressed="false" data-f="data">Analysis<sup>3</sup></button></div>
 
     <div class="work" id="workList">
 
@@ -1092,66 +1082,7 @@ Average revenue per customer = DIVIDE([Final Income 1], DISTINCTCOUNT(Customers[
         </div></div></div>
       </article>
 
-      <article class="item" id="gdp" data-g="uni" data-cat="data" data-peek="R² 0.81" data-peeksub="GDP per capita across 53 Turkish provinces">
-        <button class="row" aria-expanded="false" aria-controls="gdp-p"><span class="tt"><h3>GDP model</h3><span class="res"><b>R² 0.81</b> GDP per capita across 53 Turkish provinces</span></span><span class="tag"><span class="kind uni">University project</span>R · OLS regression</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg></span></button>
-        <div class="panel" id="gdp-p"><div><div class="case">
-          <div class="case-top">
-            <p class="lead">What explains the wealth gap between Turkish provinces? I modeled GDP per capita with car ownership and the share of university graduates for 53 provinces, found the outliers that broke the model's assumptions, and tested the final model fully.</p>
-            <dl class="meta"><dt>Tools</dt><dd>R, car, lmtest</dd><dt>Model</dt><dd>GDP per capita = β₀ + β₁·cars per 1,000 people + β₂·higher-education share (%)</dd><dt>Tests</dt><dd>Shapiro-Wilk, VIF 2.55, Durbin-Watson 1.882, Breusch-Pagan p = 0.236</dd></dl>
-          </div>
-          <div class="demo">
-            <div class="demo-head">
-              <div><h4>The regression, recomputed live</h4><p id="gdpStat">This page re-estimates the model in your browser.</p></div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-                <div class="seg" data-seg="gdpView"><button type="button" aria-pressed="true" data-v="fit">Actual vs fitted</button><button type="button" aria-pressed="false" data-v="edu">Education vs GDP</button></div>
-                <button class="chip" id="gdpOut" type="button" aria-pressed="false">Remove 3 outliers</button>
-              </div>
-            </div>
-            <div class="mini-kpis" id="gdpKpis" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div>
-            <div class="cbox lg"><canvas id="cGdp" aria-label="Regression scatter plot"></canvas></div>
-            <p class="note" style="margin-top:10px">Coral points are Istanbul, Kocaeli and Tekirdağ. Cook's distance and studentized residuals marked them as outliers.</p>
-          </div>
-          <div class="files"><p class="eyebrow">Files</p>
-            <a class="file" href="files/gdp_ols_model.R" download target="_blank" rel="noopener">R script <small>.R · 4 KB</small></a>
-            <a class="file" href="files/turkey_provinces_gdp.csv" download target="_blank" rel="noopener">Data <small>.csv · 53 provinces</small></a>
-          </div>
-        </div></div></div>
-      </article>
 
-    </div>
-  </section>
-
-  <section class="block in" id="more" style="padding-top:0">
-    <p class="eyebrow">More work</p>
-    <div class="more">
-      <div class="card wide">
-        <span class="tg">SQL · MS Access</span><span class="kind uni">University project</span>
-        <h3>Car dealership database</h3>
-        <p>A normalized five-table database (customers, employees, vehicles, suppliers, sales) with referential integrity, four data-entry forms and two reports. Run the queries:</p>
-        <div class="seg" data-seg="sql" style="align-self:flex-start"><button type="button" aria-pressed="true" data-v="0">In stock</button><button type="button" aria-pressed="false" data-v="1">2022 models sold</button><button type="button" aria-pressed="false" data-v="2">Big early sales</button><button type="button" aria-pressed="false" data-v="3">Monthly revenue</button></div>
-        <pre class="sql" id="sqlText"></pre>
-        <div class="tbl-wrap"><table id="sqlOut"><thead></thead><tbody></tbody></table></div>
-        <p class="note">Sample data from the course database. SQL rewritten from the saved Access queries.</p>
-      </div>
-      <div class="card">
-        <span class="tg">Power Automate · SharePoint</span><span class="kind uni">University project</span>
-        <h3>Expense approval flow</h3>
-        <p>Each request gets a number and a total (quantity × unit price). Above the category threshold it needs a second approver. Try it:</p>
-        <div class="controls" style="margin:0">
-          <label class="field" for="paCat">Category<select id="paCat"><option value="4000">IT equipment · 4,000 PLN</option><option value="1000">Business trip · 1,000 PLN</option></select></label>
-          <label class="field" for="paQty">Qty<input id="paQty" type="number" min="1" value="1" style="width:70px"></label>
-          <label class="field" for="paPrice">Unit price<input id="paPrice" type="number" min="0" value="5000" style="width:100px"></label>
-        </div>
-        <div class="flow" id="paFlow"></div>
-        <p class="note" id="paNote"></p>
-      </div>
-      <div class="card">
-        <span class="tg">Research · FinTech</span><span class="kind uni">University project</span>
-        <h3>FinTech in Turkey</h3>
-        <p>My research paper on how Turkey's FinTech sector kept growing through high inflation and a falling lira (2020–2026), and what that means for the economy.</p>
-        <div class="big">$201.3M<small>FinTech investment in Turkey, H1 2025</small></div>
-        <a class="file" href="files/fintech-in-turkey.pdf" target="_blank" rel="noopener" style="align-self:flex-start">Read the paper <small>.pdf · 6 pages</small></a>
-      </div>
     </div>
   </section>
 
@@ -1416,47 +1347,6 @@ function drawBoom(){const v=boomV(),c=C(),Y=["2020","2021","2022","2023","2024"]
   if(v==="liq")mk("cBoom",{type:"line",data:{labels:Y,datasets:[ln("Current ratio",[2.15,1.91,1.4,1.17,1.23],c.accent),ln("Cash ratio",[1.05,.89,.7,.52,.38],c.coral)]},options:{plugins:{legend:leg,tooltip:tip("×")},scales:{y:{beginAtZero:true,ticks:{callback:x=>dn(x)+"×"}},x:{grid:{display:false}}}}});
   if(v==="div")mk("cBoom",{type:"bar",data:{labels:Y,datasets:[{label:t("BoomBit payout"),data:[0,23,85.4,14.3,0],backgroundColor:c.coral,borderRadius:5},{label:t("PlayWay payout"),data:[27.2,56.5,92.5,101.3,69.7],backgroundColor:c.accent,borderRadius:5}]},options:{plugins:{legend:leg,tooltip:tip("%")},scales:pc}});}
 
-/* 5. GDP regression, OLS solved here */
-const PROV=[["Adana",36811,166,14.2],["Adiyaman",22849,89.7,11.9],["Agri",16547,19.7,7.4],["Amasya",35618,188.6,14.8],["Ankara",71674,296.8,24.1],["Antalya",60623,236.3,17.1],["Aydin",37733,179.1,15.2],["Bolu",54153,196.2,15.5],["Burdur",42312,216.4,15.4],["Bursa",58845,185.3,15.5],["Canakkale",53232,182.5,17.3],["Cankiri",37461,122.5,12.3],["Corum",31331,167.3,11.8],["Elazig",32192,134.2,14.8],["Erzurum",29852,86.4,12.6],["Gumushane",28765,70.4,13.9],["Hatay",31788,148.1,11.9],["Isparta",41215,200.1,16.8],["Istanbul",86651,211.8,19.6],["Kars",25865,45.8,10.4],["Kastamonu",38742,174.5,12],["Kayseri",45176,187.8,14.7],["Kirklareli",46964,170,14.3],["Kirsehir",39546,169.3,14.4],["Kocaeli",81228,210.5,15.8],["Konya",38268,185.1,14.2],["Kutahya",36437,186.8,13.5],["Malatya",28607,128.7,14],["Manisa",39169,160.2,12.2],["Mardin",24160,70.2,8.8],["Mersin",42461,169.3,14.6],["Mugla",54832,211.7,18.3],["Mus",17439,39.9,8.2],["Nevsehir",38706,185.5,13.5],["Nigde",31908,148.8,12.7],["Ordu",29469,143.1,13.3],["Osmaniye",30198,150.9,12.7],["Rize",39833,156,15.9],["Sakarya",42945,174.1,14.2],["Samsun",35575,165,15.5],["Sanliurfa",17465,58.6,7.8],["Siirt",19799,55.1,9.2],["Sinop",35105,161.2,13.5],["Sivas",35058,151.9,13.3],["Tekirdag",63070,185.2,14.5],["Tokat",29241,148.7,12.8],["Trabzon",36270,150.2,16.1],["Tunceli",38763,111.7,20.2],["Usak",45620,178.2,13.1],["Van",18708,35.4,8.2],["Yalova",52100,175.5,17.6],["Yozgat",30925,149.6,11.5],["Zonguldak",36605,165.7,13.8]];
-const OUT=new Set(["Istanbul","Kocaeli","Tekirdag"]);
-function ols(rows){const n=rows.length,X=rows.map(r=>[1,r[2],r[3]]),y=rows.map(r=>r[1]),A=[[0,0,0],[0,0,0],[0,0,0]],b=[0,0,0];
-  X.forEach((x,i)=>{for(let j=0;j<3;j++){b[j]+=x[j]*y[i];for(let k=0;k<3;k++)A[j][k]+=x[j]*x[k]}});
-  for(let i=0;i<3;i++)for(let r=0;r<3;r++)if(r!==i){const f=A[r][i]/A[i][i];for(let k=0;k<3;k++)A[r][k]-=f*A[i][k];b[r]-=f*b[i]}
-  const beta=b.map((v,i)=>v/A[i][i]),fit=X.map(x=>beta[0]+x[1]*beta[1]+x[2]*beta[2]),my=y.reduce((s,v)=>s+v,0)/n,sst=y.reduce((s,v)=>s+(v-my)**2,0),sse=y.reduce((s,v,i)=>s+(v-fit[i])**2,0),r2=1-sse/sst;
-  return{beta,fit,r2,adj:1-(1-r2)*(n-1)/(n-3),n}}
-const gdpV=seg("gdpView",()=>drawGdp());
-$("#gdpOut").addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));b.textContent=t(b.getAttribute("aria-pressed")==="true"?"Put outliers back":"Remove 3 outliers");drawGdp()});
-function drawGdp(){const drop=$("#gdpOut").getAttribute("aria-pressed")==="true",rows=PROV.filter(r=>!drop||!OUT.has(r[0])),m=ols(rows),c=C(),fit=gdpV()==="fit";
-  $("#gdpKpis").innerHTML=[["R²",dn(m.r2.toFixed(3))],["Adjusted R²",dn(m.adj.toFixed(3))],["Per extra car / 1,000",(m.beta[1]>=0?"+":"")+dn(m.beta[1].toFixed(2))+" TL"],["Per +1 pt education",(m.beta[2]>=0?"+":"")+fmt(m.beta[2],0)+" TL"],["Provinces",m.n]].map(k=>`<div><span>${t(k[0])}</span><b>${k[1]}</b></div>`).join("");
-  $("#gdpStat").textContent=t(drop?"Without the 3 outliers the model explains 81% of the variation in GDP per capita.":"With all 53 provinces R² is only 0.68 and the residuals fail the normality test.");
-  const pts=rows.map((r,i)=>({x:fit?m.fit[i]:r[3],y:r[1],name:r[0]})),ds=[{data:pts,backgroundColor:pts.map(p=>OUT.has(p.name)?c.coral:alpha(c.accent,.7)),pointRadius:pts.map(p=>OUT.has(p.name)?7:5),pointHoverRadius:8}];
-  if(fit){const v=pts.flatMap(p=>[p.x,p.y]),lo=Math.min(...v),hi=Math.max(...v);ds.push({type:"line",data:[{x:lo,y:lo},{x:hi,y:hi}],borderColor:c.muted,borderDash:[6,5],borderWidth:1.5,pointRadius:0})}
-  else{const xs=rows.map(r=>r[3]),a=Math.min(...xs),z=Math.max(...xs),mv=rows.reduce((s,r)=>s+r[2],0)/rows.length,f=x=>m.beta[0]+m.beta[1]*mv+m.beta[2]*x;ds.push({type:"line",data:[{x:a,y:f(a)},{x:z,y:f(z)}],borderColor:c.ink,borderWidth:2,pointRadius:0})}
-  mk("cGdp",{type:"scatter",data:{datasets:ds},options:{plugins:{legend:{display:false},tooltip:{filter:x=>x.datasetIndex===0,callbacks:{label:x=>fit?t("{name}: {v} TL (model: {m})",{name:x.raw.name,v:fmt(x.raw.y),m:fmt(Math.round(x.raw.x))}):t("{name}: {v} TL, {x}% university graduates",{name:x.raw.name,v:fmt(x.raw.y),x:dn(x.raw.x)})}}},
-    scales:{x:{title:{display:true,text:t(fit?"Model prediction (TL)":"Higher-education share (%)")},ticks:{callback:v=>fit?pln(v):dn(v)}},y:{title:{display:true,text:t("Actual GDP per capita (TL)")},ticks:{callback:v=>pln(v)}}}}})}
-
-/* SQL playground over the course database's sample rows */
-const DB={veh:[[1,"Toyota","Corolla",2022,25000,"In Stock"],[2,"Honda","Civic",2021,23000,"Sold Out"],[3,"Ford","F-150",2023,45000,"In Stock"],[4,"Tesla","Model 3",2024,55000,"In Stock"],[5,"BMW","X5",2022,60000,"Sold Out"]],
-  cust:{101:"John Doe",102:"Jane Smith",103:"Alex Johnson",104:"Lisa Brown",105:"Tom Harris"},
-  sales:[[201,1,101,"2025-01-10",25000],[202,2,102,"2025-01-12",23000],[203,5,104,"2025-01-15",60000],[204,4,103,"2025-01-17",55000],[205,3,105,"2025-01-18",44000],[206,3,102,"2025-02-01",50000],[207,5,104,"2025-02-12",35000]]};
-const V=id=>DB.veh.find(v=>v[0]===id),gbp=n=>"£"+fmt(n);
-const Q=[{sql:"SELECT Brand, Model, [Year], Price\nFROM Vehicles\nWHERE StockStatus = 'In Stock';",cols:["Brand","Model","Year","Price"],run:()=>DB.veh.filter(v=>v[5]==="In Stock").map(v=>[v[1],v[2],v[3],gbp(v[4])])},
- {sql:"SELECT v.Brand, v.Model, s.SaleDate, s.SalePrice\nFROM Sales AS s\nINNER JOIN Vehicles AS v ON s.VehicleID = v.VehicleID\nWHERE v.[Year] = 2022;",cols:["Brand","Model","Sale date","Sale price"],run:()=>DB.sales.filter(s=>V(s[1])[3]===2022).map(s=>[V(s[1])[1],V(s[1])[2],s[3],gbp(s[4])])},
- {sql:"SELECT c.Name, v.Brand, v.Model, s.SaleDate, s.SalePrice\nFROM (Sales AS s\nINNER JOIN Vehicles AS v ON s.VehicleID = v.VehicleID)\nINNER JOIN Customers AS c ON s.CustomerID = c.CustomerID\nWHERE s.SaleDate < #2025-01-18# AND s.SalePrice > 30000;",cols:["Customer","Brand","Model","Sale date","Sale price"],run:()=>DB.sales.filter(s=>s[3]<"2025-01-18"&&s[4]>30000).map(s=>[DB.cust[s[2]],V(s[1])[1],V(s[1])[2],s[3],gbp(s[4])])},
- {sql:"SELECT Format(SaleDate, 'yyyy-mm') AS SaleMonth,\n       COUNT(*) AS Deals, SUM(SalePrice) AS Revenue\nFROM Sales\nWHERE SaleDate BETWEEN #2025-01-01# AND #2025-02-28#\nGROUP BY Format(SaleDate, 'yyyy-mm');",cols:["Month","Deals","Revenue"],run:()=>{const g={};DB.sales.forEach(s=>{const k=s[3].slice(0,7);g[k]=g[k]||[0,0];g[k][0]++;g[k][1]+=s[4]});return Object.entries(g).map(([k,v])=>[k,v[0],gbp(v[1])])}}];
-const sqlV=seg("sql",()=>runSql());
-function runSql(){const q=Q[+sqlV()];$("#sqlText").innerHTML=q.sql.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\b(SELECT|FROM|WHERE|INNER JOIN|ON|AND|AS|GROUP BY|COUNT|SUM|BETWEEN|Format)\b/g,'<span class="k">$1</span>');
-  $("#sqlOut thead").innerHTML="<tr>"+q.cols.map(c=>`<th>${t(c)}</th>`).join("")+"</tr>";$("#sqlOut tbody").innerHTML=q.run().map(r=>"<tr>"+r.map(v=>`<td>${v}</td>`).join("")+"</tr>").join("")}
-runSql();
-
-/* Power Automate approval logic */
-function runFlow(){const th=+$("#paCat").value,tot=Math.max(0,+$("#paQty").value||0)*Math.max(0,+$("#paPrice").value||0),two=tot>th;
-  const st=[[t("Submitted"),"done"],[t("Total {v} PLN",{v:fmt(tot)}),"done"],[t("First approval"),"on"],[t("Second approval"),two?"on":"skip"],[t("Approved"),"done"]];
-  $("#paFlow").innerHTML=st.map((s,i)=>`<span class="node ${s[1]}">${s[0]}</span>`+(i<st.length-1?'<span class="arrow">→</span>':"")).join("");
-  $("#paNote").textContent=t(two?"{a} PLN is above the {b} PLN threshold, so two approvers must sign off. If either one rejects, the request is rejected.":"{a} PLN is not above the {b} PLN threshold, so one approval is enough.",{a:fmt(tot),b:fmt(th)})}
-["#paCat","#paQty","#paPrice"].forEach(s=>$(s).addEventListener("input",runFlow));runFlow();
-
-
 /* ================= 2026-12 upgrade ================= */
 const toast=msg=>{const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)};
 const ready=()=>root.classList.add("ready");
@@ -1560,9 +1450,7 @@ function openItem(id){const it=document.getElementById(id);if(!it)return;
     ["FX risk monitor","Python · Value at Risk","fx","fx currency foreign exchange risk var value at risk python excel nbp backtest stress expected shortfall"],
     ["Credit scorecard","Python · Credit risk","credit","credit risk scorecard logistic regression python machine learning auc loans default"],
     ["Sales analytics in Power BI","Power BI · DAX","sales","power bi dax northwind dashboard sales analytics report"],["Bank ranking","R · TOPSIS","banks","r topsis banks ranking europe ratios risk capital"],
-    ["BoomBit S.A.","Corporate finance","boombit","corporate finance ratio analysis boombit warsaw stock exchange report"],["GDP model","R · Regression","gdp","r regression econometrics gdp turkey ols statistics"],
-    ["Car dealership database","SQL · MS Access","more","sql access database queries"],["Expense approval flow","Power Automate","more","power automate sharepoint approval flow workflow"],
-    ["FinTech in Turkey","Research paper","more","fintech research paper turkey inflation"]].map(x=>({g:t("Projects"),l:t(x[0]),h:t(x[1]),k:x[3]+" "+x[0],run:()=>openItem(x[2])}));
+    ["BoomBit S.A.","Corporate finance","boombit","corporate finance ratio analysis boombit warsaw stock exchange report"]].map(x=>({g:t("Projects"),l:t(x[0]),h:t(x[1]),k:x[3]+" "+x[0],run:()=>openItem(x[2])}));
   const S=[["About me","about","about profile photo who"],["Experience and education","experience","experience education gates university work skills languages"],["Contact","contact","contact email linkedin hire"]]
     .map(x=>({g:t("Sections"),l:t(x[0]),h:t("Section"),k:x[2]+" "+x[0],run:()=>openItem(x[1])}));
   const A=[{l:"Download CV",h:"PDF",k:"cv resume pdf download",run:()=>open("files/Arda-Guven-CV.pdf","_blank","noopener")},
@@ -1699,7 +1587,7 @@ function scChk(){const c=C(),all=[...SCG.map(s=>[s,0]),...SCB.map(s=>[s,1])],th=
 function scRun(){scApp();scCutRun();if(scV()==="chk")scChk()}
 
 /* accordion */
-const drawers={mail:()=>{},agent:drawGates,gr:()=>{},ap:drawVba,sales:drawSales,banks:()=>{drawBanks();bankTable()},boombit:drawBoom,gdp:drawGdp,fx:fxRun,credit:scRun};
+const drawers={mail:()=>{},agent:drawGates,gr:()=>{},ap:drawVba,sales:drawSales,banks:()=>{drawBanks();bankTable()},boombit:drawBoom,fx:fxRun,credit:scRun};
 bankTable();
 $$(".item .row").forEach(row=>row.addEventListener("click",()=>{const it=row.closest(".item"),open=!it.classList.contains("open");it.classList.toggle("open",open);row.setAttribute("aria-expanded",String(open));if(open)drawers[it.id]()}));
 function redrawOpen(){$$(".item.open").forEach(it=>drawers[it.id]())}
@@ -1727,7 +1615,7 @@ function peekChart(id){if(PKC[id]!==undefined)return PKC[id];let h="";
   if(id==="sales"){const m=new Array(22).fill(0);NW.orders.forEach(o=>{if(o[0]<22)m[o[0]]+=o[5]});h=line(m,[t("Monthly revenue"),t("Jul 1996 – Apr 1998")])}
   if(id==="banks"){const t=[...BANKS].sort((a,b)=>b[9]-a[9]).slice(0,4);h=bars(t.map((r,i)=>[r[0].length>11?r[0].slice(0,10)+"…":r[0],r[9].toFixed(2),i?"m":"a"]),1,"")}
   if(id==="boombit"){const v=[21.83,22.47,12.55,12.96,5.55],bw=W/5;h=`<svg viewBox="0 0 ${W} ${H}">`+v.map((x,i)=>`<rect class="${i===4?"c":"m"}" x="${i*bw+8}" y="${H-14-x/22.47*(H-24)}" width="${bw-16}" height="${x/22.47*(H-24)}" rx="3"/><text x="${i*bw+bw/2}" y="${H}" text-anchor="middle">${2020+i}</text>`).join("")+`<text x="${W}" y="8" text-anchor="end">ROE %</text></svg>`}
-  if(id==="gdp"){const xs=PROV.map(r=>r[2]),ys=PROV.map(r=>r[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  if(id==="gdp"&&typeof PROV!=="undefined"){const xs=PROV.map(r=>r[2]),ys=PROV.map(r=>r[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
     h=`<svg viewBox="0 0 ${W} ${H}">`+PROV.map(r=>`<circle class="${OUT.has(r[0])?"c":"a"}" cx="${4+(r[2]-x0)/(x1-x0)*(W-8)}" cy="${H-16-(r[1]-y0)/(y1-y0)*(H-24)}" r="2.6"/>`).join("")+`<text x="0" y="${H}">${t("cars per 1,000 →")}</text><text x="${W}" y="${H}" text-anchor="end">${t("GDP per capita ↑")}</text></svg>`}
   }catch(e){h=""}
   return PKC[id]=h}

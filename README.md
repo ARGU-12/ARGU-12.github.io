@@ -1,6 +1,6 @@
 # Arda Güven · Portfolio
 
-One-page portfolio with interactive case studies: Excel VBA automation and AI agents in Accounts Payable, risk models built on real public data, Power BI, R, SQL and corporate finance. Every chart and demo runs in the browser.
+One-page portfolio with interactive case studies: Excel VBA automation and AI agents in Accounts Payable, risk models built on real public data, Power BI, R and corporate finance. Every chart and demo runs in the browser.
 
 Live at **https://argu-12.github.io/**
 
@@ -31,7 +31,7 @@ Live at **https://argu-12.github.io/**
 
 ## Handy details
 
-- Direct links open a case study, e.g. `/#fx`, `/#credit`, `/#ap`, `/#banks`, `/#boombit`, `/#gdp`.
+- Direct links open a case study, e.g. `/#fx`, `/#credit`, `/#ap`, `/#banks`, `/#boombit`.
 - Press `Ctrl K` (or `⌘ K`, or `/`) to search the page.
 - Printing the page (Ctrl P) gives a clean summary without the demos.
 - Light and dark themes. The page also follows "reduce motion" in the system settings.
