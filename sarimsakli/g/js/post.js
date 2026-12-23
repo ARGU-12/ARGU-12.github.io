@@ -1,0 +1,15 @@
+// Sarımsaklı: guessed zebra crossings, e-scooters by the shops and the beach, and a choice of where to start.
+'use strict';
+{ const i0 = RD.init; RD.init = function () { zebra0(); const Z = W.zeb; W.zeb = []; const near = (x, z) => { const r = W.nearRoad(x, z, 2, 1); return !!r; }; for (const [x, z, dx, dz, w] of Z) if (near(x, z) && W.cov(x, z) === 10) XDC.push([x, z, Math.atan2(dz, dx), w, -1, 0]); i0(); }; }
+ZB.ranks = function () {
+  const add = (x, z, a, n, id) => { for (let k = 0; k < n; k++) { const X = x + Math.cos(a) * (k - (n - 1) / 2) * .75, Z = z - Math.sin(a) * (k - (n - 1) / 2) * .75, v = W.cov(X, Z); if (v === 12 || v === 10 || v === 15 || W.h(X, Z) < .3) continue; ZB.S.push({ x: X, z: Z, a: a + (hash(id, k) - .5) * .3, id: 'es' + id + '_' + k, c: null }); } };
+  const [hx, hz] = G.home0, F = FWD(MAP.look), R_ = RIGHT(MAP.look); for (const s of [-1, 1]) add(hx + F[0] * 4.5 + R_[0] * s * 7.4, hz + F[1] * 4.5 + R_[1] * s * 7.4, MAP.look, 3, s < 0 ? 90001 : 90002); ZB.L.forEach((p, i) => { const [x, z, nx, nz] = p.d; add(x + nx * 2.2 + nz * 5.2, z + nz * 2.2 - nx * 5.2, Math.atan2(nx, nz), 3, 1000 + i); }); for (let k = 0; k < 9; k++) add(-560 + k * 150, 168 + (k % 3) * 6, 0, 3, 2000 + k);
+};
+ZB.tick = function (dt) { if ((ZB.t = (ZB.t || 0) - dt) > 0 || G.mode !== 'play') return; ZB.t = .7; if (!ZB.rk) { ZB.rk = 1; ZB.ranks(); } const V = new Set(G.vehicles); for (const s of ZB.S) { const d = Math.hypot(s.x - P.x, s.z - P.z); if (s.c && (!V.has(s.c) || s.c.gone)) s.c = null; if (!s.c && d < 130 && !(s.cd > G.t)) { const c = s.c = mkCar('escoot', s.x, s.z, s.a, VEH.escoot.c[0], s.id); c.rent = 1; c.free = 0; G.vehicles.push(c); } else if (s.c && s.c !== G.car && d > 190 && Math.hypot(s.c.x - P.x, s.c.z - P.z) > 150) { const c = s.c; c.gone = 1; G.vehicles = G.vehicles.filter(v => v !== c); s.c = null; } } };
+{ const t0 = DRV.tick; DRV.tick = function (dt) { t0.call(this, dt); RD.tick(); ZB.tick(dt); }; }
+{ const o0 = outdoors; outdoors = function (v) { o0(v); for (const m of PL.grp) m.visible = v; }; }
+{ // where to start: Altınova with the helicopter, or the beach
+  const d = document.createElement('div'); d.className = 'lang st'; const go = (i, first) => { for (const b of d.children) b.setAttribute('aria-pressed', String(+b.dataset.i === i)); if (first || G.mode !== 'title') return; const [x, z, y] = i ? [-128, 211, 1.35] : [...G.home0, MAP.look]; P.x = x; P.z = z; W.push(P, .5); P.y = W.ground(P.x, P.z); P.yaw = G.look.yaw = y; MAP.hello = i ? 'Sarımsaklı plajı' : 'Altınova, Ayvalık'; settle(); };
+  [['Altınova', 'Altınova'], ['Sarımsaklı plajı', 'Sarımsaklı beach']].forEach(([a, b], i) => { const e = document.createElement('button'); e.type = 'button'; e.dataset.i = i; e._pl = a; e._en = b; e.textContent = a; e.onclick = () => go(i); d.append(e); }); go(0, 1); $('title').insertBefore(d, $('play'));
+  const s = document.createElement('style'); s.textContent = '#title .lang.st{position:static;align-self:flex-start;margin:0 0 14px;order:0}#title .lang.st button{padding:4px 16px}'; document.head.append(s);
+}
