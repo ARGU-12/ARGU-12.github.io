@@ -40,7 +40,7 @@ MVX.tumble = function (dt) {
 }; }
 { const t0 = DRV.tick; DRV.tick = function (dt) {
   t0.call(this, dt); if (MVX.ghosts.length) MVX.ghosts = MVX.ghosts.filter(c => { if (c === G.car || c.gone || !(c.ghost > 0) || MVX.sp(c) < .4) { c.ghost = 0; return false; } const o = G.car, k = this.ct; G.car = c; this.ct = G.t - dt; try { this.runOver(); } finally { G.car = o; this.ct = k; } return true; }); // an empty car still makes people hop aside
-  if (!MVX.on) { MVX.on = 1; if (MVX.TR) { const p = MAP.pads[MAP.pads.length - 1], h = G.vehicles.find(v => v.kind === 'heli' && Math.hypot(v.x - p[0], v.z - p[1]) < 2); if (h) h.yaw = MAP.look + 2.55; let b = null, bd = 12; for (const e of W.edges) { const l = e.len || 1, dx = (e.bx - e.ax) / l, dz = (e.bz - e.az) / l, s = clamp((p[0] - e.ax) * dx + (p[1] - e.az) * dz, 0, l), d = Math.hypot(e.ax + dx * s - p[0], e.az + dz * s - p[1]); if (d < bd) { bd = d; b = e; } } if (b) b.blk = 1; } }
+  if (!MVX.on) { MVX.on = 1; if (MVX.TR) for (const p of MAP.pads) if (p[2] > 1) { const h = G.vehicles.find(v => v.kind === 'heli' && Math.hypot(v.x - p[0], v.z - p[1]) < 2); if (h) h.yaw = p[3]; let b = null, bd = 9; for (const e of W.edges) { const l = e.len || 1, dx = (e.bx - e.ax) / l, dz = (e.bz - e.az) / l, s = clamp((p[0] - e.ax) * dx + (p[1] - e.az) * dz, 0, l), d = Math.hypot(e.ax + dx * s - p[0], e.az + dz * s - p[1]); if (d < bd) { bd = d; b = e; } } if (b) b.blk = 1; } }
   if (touch) MVX.pad(dt);
 }; }
 // ---------- steering wheel and pedals ----------
