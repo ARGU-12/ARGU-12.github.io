@@ -122,6 +122,26 @@ LD.b = 62; window.LDI = { a: 'g/load1.webp?v=2fe864ab' }; LD.show('wroclaw');
 #joy{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(7,42,54,.3);left:90px;top:calc(100% - 100px);opacity:.55}#joy.on{opacity:1}#knob{position:absolute;inset:32px;border-radius:50%;background:rgba(255,255,255,.85)}
 .touch #tl{top:calc(12px + env(safe-area-inset-top));bottom:auto;width:124px}.touch #mini{width:124px;height:124px;border-width:3px}.touch #street{font-size:15px;margin-top:-10px}.touch #gauge{right:auto;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));text-align:center}.touch #gbig{font-size:38px}.touch #gsm{font-size:14px}.touch #act{bottom:34%}.touch #act kbd{display:none}.touch #cash{font-size:26px}.touch #job{top:auto;bottom:calc(34% + 56px);max-width:88vw;font-size:16px;width:max-content}.touch #toasts{top:calc(196px + env(safe-area-inset-top))}
 @media(orientation:landscape){.touch #act{bottom:20%}.touch #toasts{top:14px;width:min(340px,40vw)}.touch #job{bottom:auto;top:12px;max-width:44vw}.touch #job:not([hidden])~#toasts{top:60px}}
+/* a phone on its side */
+@media(orientation:landscape) and (max-height:500px){
+.touch{--sr:max(14px,env(safe-area-inset-right));--sl:max(14px,env(safe-area-inset-left));--b:clamp(44px,17vh,58px);--m:clamp(84px,33vh,124px)}
+.touch #tl{left:var(--sl);top:calc(8px + env(safe-area-inset-top));width:var(--m)}.touch #mini{width:var(--m);height:var(--m)}.touch #street{font-size:13px;padding:3px 6px;margin-top:-8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.touch .bars{gap:3px;margin-top:4px}.touch .bars div{height:5px}
+.touch #joy{width:96px;height:96px;margin:-48px;left:calc(var(--sl) + var(--m)/2);top:calc(100% - 58px - env(safe-area-inset-bottom)/2)}.touch #knob{inset:27px}
+.touch #t-menu,.touch #t-map,.touch #t-edit{top:calc(8px + env(safe-area-inset-top));width:58px!important;height:36px!important;font-size:14px}.touch #t-menu{right:var(--sr)}.touch #t-map{right:calc(var(--sr) + 64px)}.touch #t-edit{display:none}
+.touch #spawn{top:calc(8px + env(safe-area-inset-top));right:calc(var(--sr) + 128px)}.touch #spawn button{min-height:36px;padding:3px 10px}
+.touch #tr{top:calc(48px + env(safe-area-inset-top));right:var(--sr);display:flex;gap:10px;align-items:baseline}.touch #cash{font-size:20px}.touch #clock{font-size:16px}
+.touch #pad #t-jump,.touch #pad #t-dive,.touch #pad #t-eat,.touch #pad #t-gun,.touch #pad #t-aim{width:var(--b);height:var(--b);font-size:13px}
+.touch #t-jump,.touch #t-dive{bottom:calc(12px + env(safe-area-inset-bottom)/2)}.touch #t-gun,.touch #t-eat{bottom:calc(20px + var(--b) + env(safe-area-inset-bottom)/2)}.touch #t-jump,.touch #t-gun{right:var(--sr)}.touch #t-dive,.touch #t-eat{right:calc(var(--sr) + var(--b) + 10px)}
+.touch #t-fire{width:64px!important;height:64px!important;right:calc(var(--sr) + var(--b)*2 + 24px);bottom:14px}.touch #t-aim{right:calc(var(--sr) + var(--b)*2 + 32px);bottom:86px}
+.touch #gauge{bottom:calc(6px + env(safe-area-inset-bottom)/2)}.touch #tach{width:clamp(84px,34vh,120px)!important;height:clamp(84px,34vh,120px)!important}
+.touch #act{bottom:calc(14px + env(safe-area-inset-bottom)/2);min-height:44px}.touch #gauge:not([hidden])~#act{left:calc(50% + clamp(84px,34vh,120px)/2 + 10px);transform:none}
+.touch #qst{left:calc(var(--sl) + var(--m) + 12px)!important;top:calc(8px + env(safe-area-inset-top))!important;max-width:min(250px,30vw);padding:5px 10px}.touch #qst b{font-size:14px}.touch #qst span{font-size:15px;line-height:1.2}.touch #qst .g{font-size:17px}.touch #qst .n{font-size:20px}
+.touch #toasts,body.q.touch #toasts{top:calc(94px + env(safe-area-inset-top))!important;width:min(300px,36vw)}.touch .toast{padding:3px 10px}.touch .toast b{font-size:14px}.touch .toast span{font-size:12.5px}
+.touch #sub{bottom:calc(clamp(84px,34vh,120px) + 14px)!important;width:46vw!important;font-size:16px}.touch #dsc{top:calc(8px + env(safe-area-inset-top))}
+.touch #title{padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left))}.touch #title p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.touch #dlg{max-height:calc(100dvh - 16px);overflow:auto;bottom:calc(6px + env(safe-area-inset-bottom)/2)}
+}
+@media(orientation:portrait){.touch #gauge:not([hidden])~#act{bottom:calc(118px + env(safe-area-inset-bottom))}.touch #tach{width:90px;height:90px}}
 </style>
 <div id="hud" hidden>
 <div id="water"></div><div id="hurt"></div><div id="cross"></div><div id="hit"></div>
@@ -193,7 +213,7 @@ const MAP = {
     await Promise.all([0, 1, 2, 3].map(async () => { while (Q.length) await one(Q.shift()); }));
     const net = window.fetch.bind(window); window.fetch = (u, o) => { const a = typeof u === 'string' && ASSET[u]; if (!a) return net(u, o); const R = new Response(a.b); if (!a.u) delete ASSET[u]; return Promise.resolve(R); };
     THREE.DefaultLoadingManager.setURLModifier(u => ASSET[u]?.u || u);
-    for (const u of ["g/js/world.js?v=93a6b69a", "g/js/real.js?v=9565393c", "g/js/gfx.js?v=9c1e3df6", "g/js/people.js?v=91951335", "g/js/sound.js?v=2e2ed396", "g/js/actors.js?v=66393e3b", "g/js/gt.js?v=7e13e202", "g/js/mu.js?v=9f171fb3", "g/js/pl.js?v=1f2a24fb", "g/js/wr.js?v=95132298", "g/js/rd.js?v=641de878", "g/js/xm.js?v=c0e072f1", "g/js/ry.js?v=65908bf1", "g/js/game.js?v=7b823a6d", "g/js/drive.js?v=c9b20477", "g/js/veh.js?v=3afe13d5", "g/js/td.js?v=c04c4114", "g/js/tm.js?v=aa2ec10e", "g/js/zb.js?v=89f9e205", "g/js/xd.js?v=ca2baf4f", "g/js/rt.js?v=27e0314f", "g/js/sn.js?v=7a2d9285", "g/js/pw.js?v=0673ccc2", "g/js/qs.js?v=57783d04", "g/js/dr.js?v=2b6526f5", "g/js/lg.js?v=bf836e8a", "g/js/nv.js?v=b17f69ae", "g/js/calm.js?v=5c7b8052", "g/js/editor.js?v=4f20300e"]) await new Promise((ok, no) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = () => no(new Error('Part of the game did not load. Check your connection and reload.')); document.body.append(e); });
+    for (const u of ["g/js/world.js?v=93a6b69a", "g/js/real.js?v=9565393c", "g/js/gfx.js?v=9c1e3df6", "g/js/people.js?v=91951335", "g/js/sound.js?v=2e2ed396", "g/js/actors.js?v=66393e3b", "g/js/gt.js?v=7e13e202", "g/js/mu.js?v=9f171fb3", "g/js/pl.js?v=1f2a24fb", "g/js/wr.js?v=95132298", "g/js/rd.js?v=641de878", "g/js/xm.js?v=94a55911", "g/js/ry.js?v=65908bf1", "g/js/game.js?v=8f06276a", "g/js/drive.js?v=c9b20477", "g/js/veh.js?v=3afe13d5", "g/js/td.js?v=c04c4114", "g/js/tm.js?v=aa2ec10e", "g/js/zb.js?v=89f9e205", "g/js/xd.js?v=ca2baf4f", "g/js/rt.js?v=27e0314f", "g/js/sn.js?v=7a2d9285", "g/js/pw.js?v=0673ccc2", "g/js/qs.js?v=57783d04", "g/js/dr.js?v=2b6526f5", "g/js/lg.js?v=bf836e8a", "g/js/nv.js?v=b17f69ae", "g/js/calm.js?v=5c7b8052", "g/js/editor.js?v=4f20300e"]) await new Promise((ok, no) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = () => no(new Error('Part of the game did not load. Check your connection and reload.')); document.body.append(e); });
   } catch (e) { console.error(e); say(0, e.message); $('load').classList.add('bad'); }
 })();
 </script>

@@ -40,6 +40,7 @@ async function boot() {
   if (LITE) { liteTidy(); addEventListener('pagehide', () => { try { localStorage.removeItem('lite-try'); } catch (e) { } }); $('view').addEventListener('webglcontextlost', e => { e.preventDefault(); save(); let n = 0; try { n = +sessionStorage.getItem('gl-lost') || 0; sessionStorage.setItem('gl-lost', n + 1); } catch (x) { n = 9; } addEventListener('pagehide', () => { try { localStorage.setItem('lite-try', 1); } catch (x) { } }); if (n < 2) location.reload(); else { $('load').className = 'bad'; $('load').hidden = false; $('ltxt').textContent = 'This phone ran out of memory. Close other apps and tabs, then open the game again.'; } }); }
   Av.load(G.scene).catch(e => console.warn('people not available', e)); G.mode = 'title'; $('load').classList.add('done'); $('title').hidden = false; $('play').focus(); G.last = performance.now(); if (!G.manual) requestAnimationFrame(frame);
 }
+for (const e of ['orientationchange', 'pageshow']) addEventListener(e, () => { for (const t of [60, 300, 800]) setTimeout(() => { scrollTo(0, 0); if (G.r) resize(); if (G.mode === 'map') drawMap(); }, t); }); visualViewport?.addEventListener('resize', () => { if (G.r) resize(); });
 function resize() { const w = innerWidth, h = innerHeight; if (GFX.on) GFX.size(w, h); else { G.r.setPixelRatio(G.pr); G.r.setSize(w, h, false); } G.cam.aspect = w / h; G.cam.updateProjectionMatrix(); FX.pts && (FX.pts.material.uniforms.h.value = h * G.pr); }
 
 // ---------- places: signs, kiosks, fun fair, piers ----------
