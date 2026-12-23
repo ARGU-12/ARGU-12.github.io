@@ -57,3 +57,17 @@ Au.scene = function (cic, wind, t, k) {
 };
 // ---- the train ----
 Au.train = function (q) { if (!this.ready) return; const c = this.c, t = c.currentTime, d = q ? Math.hypot(q.x - P.x, q.z - P.z) : 1e9; if (!q || d > 420 || !Snd.on) { if (this.tn) { this.tn.g.setTargetAtTime(0, t, .3); this.tn.stop(t + 1.5); this.tn = null; } return; } if (!this.tn) { const f = this.tnF = c.createBiquadFilter(), p = this.tnP = c.createStereoPanner?.(); f.type = 'lowpass'; p ? (f.connect(p), p.connect(this.out)) : f.connect(this.out); f.connect(this.rev); this.tn = this.loop('train', f); } const v = q.v / 24; this.tn.g.setTargetAtTime((.08 + 1.5 * v) / (1 + (d / 26) ** 1.5), t, .15); this.tn.r.setTargetAtTime(.45 + .6 * v, t, .2); this.tnF.frequency.setTargetAtTime(9000 / (1 + d * .05), t, .1); const dx = q.x - P.x, dz = q.z - P.z; this.tnP?.pan.setTargetAtTime(clamp((dx * Math.cos(G.look.yaw) - dz * Math.sin(G.look.yaw)) / (d + 8), -.9, .9), t, .1); };
+
+// Phones: play even with the ring switch on silent, and wake the sound again after a call, a lock or a tab change.
+(() => {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
+  let el = null; const wake = () => {
+    if (Snd.on === false) return;
+    if (!navigator.audioSession && !el && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) { const n = 4000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), s = (o, t) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); }; s(0, 'RIFF'); v.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44); el = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); el.loop = true; el.setAttribute('playsinline', ''); }
+    if (el && el.paused) el.play().catch(() => { });
+    if (!Snd.c && typeof G !== 'undefined' && G.mode && G.mode !== 'load') try { Snd.init(); } catch (e) { }
+    if (Snd.c && Snd.c.state !== 'running') Snd.c.resume().catch(() => { });
+  };
+  for (const e of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(e, wake, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (el) el.pause(); } else wake(); });
+})();
