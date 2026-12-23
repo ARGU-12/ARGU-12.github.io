@@ -2446,6 +2446,7 @@ const MAP = {
   const $ = id => document.getElementById(id), say = (p, t) => { $('bar').style.width = p + '%'; $('ltxt').textContent = t; };
   try {
     if (!window.THREE) throw new Error('The 3D library did not load.');
+    { const c = document.createElement('canvas').getContext('webgl2'); if (!c) throw new Error('This browser can’t show 3D graphics. Open the link in Chrome, Edge, Firefox or Safari, on a laptop if you can.'); c.getExtension('WEBGL_lose_context')?.loseContext(); }
     if (!window.DecompressionStream) throw new Error('This browser is too old for the game. Please update it, or use a current Chrome, Edge, Firefox or Safari.');
     $('titlep').textContent = MAP.text; $('titles').textContent = MAP.small;
     const M = new Map(); for (const s of document.querySelectorAll('script[data-f]')) { const m = M.get(s.dataset.f) || { dataset: { ...s.dataset }, p: [] }; m.p.push(s.textContent); M.set(s.dataset.f, m); s.remove(); } const L = [...M.values()]; let k = 0;
