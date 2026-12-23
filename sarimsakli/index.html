@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>GTA Sarımsaklı</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sarımsaklı">
+
 <meta name="description" content="Ayvalık kıyısı tarayıcıda, birebir ölçekte: Altınova, Sarımsaklı plajı, Küçükköy ve Şeytan Sofrası. Koş, sür, uç, yüz, insanlarla konuş ve görevlerini yap. Kurulum yok, tıkla ve oyna.">
 <meta property="og:title" content="GTA Sarımsaklı">
 <meta property="og:description" content="Ayvalık kıyısı tarayıcıda, birebir ölçekte: Altınova, Sarımsaklı plajı, Küçükköy ve Şeytan Sofrası. Koş, sür, uç, yüz, insanlarla konuş ve görevlerini yap. Kurulum yok, tıkla ve oyna.">
@@ -190,7 +197,7 @@ LD.b = 62; window.LDI = { a: 'g/load1.webp?v=6b959911', b: 'g/load2.webp?v=2f313
 <script src="g/three.min.js?v=ccabb6c3"></script>
 <script>'use strict';
 const MAP = {
-    id: 'sarimsakli', file: 'world.json', size: 3230000, start: [39.273083, 26.690416], look: -2.924, split: 2, home: [1986, -298], poles: [[1986, -298], [10404, 5587], [6700, 6500]], pads: [[10419.5, 5597.5, 1], [1926, -298], [-150, 215], [1480, -1900], [-2098, -2030], [6900, 6250]], towns: [['Altınova', 10404, 5587], ['Altınova sahili', 6905, 6235], ['Sarımsaklı', 30, 30], ['Küçükköy', 1789, -2062]], save: 'gta-sarimsakli-v1', ls: 'sarimsakli-buildings', db: 'buildings', cur: '₺', title: 'GTA Sarımsaklı', label: 'Altınova, Sarımsaklı ve Küçükköy haritası', hello: 'Küçükköy, Balıkesir', load: ['Shaping hills and coast', 'Planting pines and olives', 'Opening the beach'], arms: 'Sarımsaklı Semt Pazarı',
+    id: 'sarimsakli', file: 'world.json', size: 3230000, start: [39.273083, 26.690416], look: -2.924, fly: 1, split: 2, home: [1986, -298], poles: [[1986, -298], [10404, 5587], [6700, 6500]], pads: [[10419.5, 5597.5, 1], [1926, -298], [-150, 215], [1480, -1900], [-2098, -2030], [6900, 6250], [1990.5, -278.3, 2]], towns: [['Altınova', 10404, 5587], ['Altınova sahili', 6905, 6235], ['Sarımsaklı', 30, 30], ['Küçükköy', 1789, -2062]], save: 'gta-sarimsakli-v1', ls: 'sarimsakli-buildings', db: 'buildings', cur: '₺', title: 'GTA Sarımsaklı', label: 'Altınova, Sarımsaklı ve Küçükköy haritası', hello: 'Küçükköy, Balıkesir', load: ['Shaping hills and coast', 'Planting pines and olives', 'Opening the beach'], arms: 'Sarımsaklı Semt Pazarı',
     quests: 1, hour: 10.5, camps: [],
     text: 'The real coast at true scale, 18 by 11.5 km: Altınova and its shore, Sarımsaklı and its beach, old Küçükköy and Şeytan Sofrası, with 13,500 mapped buildings. Talk to people, do their quests, race round Altınova, swim, fly over the bay.', textPl: 'Gerçek sahil, birebir ölçekte, 18’e 11,5 km: Altınova ve sahili, Sarımsaklı plajı, eski Küçükköy ve Şeytan Sofrası, haritadan 13.500 bina. İnsanlarla konuş, Fatma Teyze’ye yardım et, Altınova turunda yarış, denize gir, körfezin üstünde uç.',
     small: 'Map data © OpenStreetMap contributors and Microsoft. Floors, colours, hills and the fields around Altınova are estimated: press B at any building to correct it.', smallPl: 'Harita verisi © OpenStreetMap katkıcıları ve Microsoft. Kat sayıları, renkler, tepeler ve Altınova çevresindeki tarlalar tahminîdir: yanlış bir bina görürsen önünde B’ye bas ve düzelt.',
@@ -209,7 +216,7 @@ const MAP = {
     await Promise.all([0, 1, 2, 3].map(async () => { while (Q.length) await one(Q.shift()); }));
     const net = window.fetch.bind(window); window.fetch = (u, o) => { const a = typeof u === 'string' && ASSET[u]; if (!a) return net(u, o); const R = new Response(a.b); if (!a.u) delete ASSET[u]; return Promise.resolve(R); };
     THREE.DefaultLoadingManager.setURLModifier(u => ASSET[u]?.u || u);
-    for (const u of ["g/js/world.js?v=2413e877", "g/js/real.js?v=9565393c", "g/js/gfx.js?v=9c1e3df6", "g/js/people.js?v=91951335", "g/js/sound.js?v=311dd2dc", "g/js/actors.js?v=66393e3b", "g/js/gt.js?v=7e13e202", "g/js/mu.js?v=9f171fb3", "g/js/pre.js?v=25ee999b", "g/js/game.js?v=7fdb3037", "g/js/drive.js?v=e03baad7", "g/js/veh.js?v=3afe13d5", "g/js/rt.js?v=27e0314f", "g/js/post.js?v=b1915697", "g/js/qf.js?v=c673a86a", "g/js/qs.js?v=4dc9bee0", "g/js/dr.js?v=8b850ade", "g/js/lg.js?v=f7651098", "g/js/nv.js?v=6d399a45", "g/js/calm.js?v=5c7b8052", "g/js/editor.js?v=4f20300e"]) await new Promise((ok, no) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = () => no(new Error(ER[2])); document.body.append(e); });
+    for (const u of ["g/js/world.js?v=2413e877", "g/js/real.js?v=9565393c", "g/js/gfx.js?v=9c1e3df6", "g/js/people.js?v=91951335", "g/js/sound.js?v=311dd2dc", "g/js/actors.js?v=66393e3b", "g/js/gt.js?v=7e13e202", "g/js/mu.js?v=9f171fb3", "g/js/pre.js?v=25ee999b", "g/js/game.js?v=c20ea17e", "g/js/drive.js?v=e03baad7", "g/js/veh.js?v=3afe13d5", "g/js/rt.js?v=27e0314f", "g/js/post.js?v=c27625da", "g/js/qf.js?v=c673a86a", "g/js/qs.js?v=4dc9bee0", "g/js/dr.js?v=4261627a", "g/js/lg.js?v=fd75ecbd", "g/js/nv.js?v=6d399a45", "g/js/calm.js?v=5c7b8052", "g/js/mv.js?v=5c442b86", "g/js/editor.js?v=4f20300e"]) await new Promise((ok, no) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = () => no(new Error(ER[2])); document.body.append(e); });
   } catch (e) { console.error(e); say(0, e.message); $('load').classList.add('bad'); }
 })();
 </script>

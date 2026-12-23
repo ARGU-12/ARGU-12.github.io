@@ -164,7 +164,7 @@ Engine is smoking|Motordan duman çıkıyor
 Get it fixed at the petrol station, or take another car|Benzinlikte tamir ettir veya başka araba al
 Isar GT, 405 kW|Isar GT, 405 kW
 Behind the wheel|Direksiyondasın
-Brake slides the tail, View changes the camera|Fren arkayı kaydırır, Kamera görüşü değiştirir
+Drift slides the tail, View changes the camera|Drift arkayı kaydırır, Kamera görüşü değiştirir
 Space slides the tail, V changes the camera, C looks back, L is the lights|Boşluk arkayı kaydırır, V kamera, C arkaya bak, L farlar
 Boat|Tekne
 Use the stick to steer|Çubukla yön ver

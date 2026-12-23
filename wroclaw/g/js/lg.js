@@ -177,7 +177,7 @@ Engine is smoking|Silnik dymi
 Get it fixed at the petrol station, or take another car|Napraw auto na stacji albo weź inne
 Isar GT, 405 kW|Isar GT, 405 kW
 Behind the wheel|Za kierownicą
-Brake slides the tail, View changes the camera|Ręczny zarzuca tyłem, Widok zmienia kamerę
+Drift slides the tail, View changes the camera|Drift zarzuca tyłem, Widok zmienia kamerę
 Space slides the tail, V changes the camera, C looks back, L is the lights|Spacja zarzuca tyłem, V zmienia kamerę, C patrzy do tyłu, L włącza światła
 Boat|Łódź
 Use the stick to steer|Steruj drążkiem
