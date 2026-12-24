@@ -110,9 +110,9 @@ SO.snap = function () { GFX.draw(.001); const v = G.r.domElement, w = v.width, h
 // ---------- one city together: everybody tells a relay where they are, and the relay tells the others ----------
 const NT = { MAX: 8, P: new Map(), EMO: ['👋', '😂', '❤️', '🔥', '🎄', '🏁'], n: 0 };
 NT.ask = function (code) { panel(SO.L('Graj ze znajomymi', 'Play with friends'), '', b => { b.append(el('p', '', code ? SO.L('Dołączasz do miasta znajomych. Zobaczycie się na ulicy, w autach i na mapie.', 'You are joining your friends’ city. You will see each other in the street, in cars and on the map.') : SO.L('Wyślij link, a znajomi pojawią się w Twoim Wrocławiu. Do 8 osób, bez konta. Miasto działa, dopóki ktoś w nim jest.', 'Send the link and your friends appear in your Wrocław. Up to 8 people, no account. The city lasts as long as somebody is in it.'))); const nm = SO.nameRow(b), w = el('div', 'sbt'), k = el('button', 'btn r', code ? SO.L('Dołącz', 'Join') : SO.L('Otwórz miasto', 'Open the city')); k.onclick = () => { nm.save(); closePanel(); NT.join(code || Array.from(crypto.getRandomValues(new Uint8Array(8)), v => 'abcdefghjkmnpqrstuvwxyz23456789'[v % 31]).join(''), !code); }; w.append(k); b.append(w, el('p', 'note', SO.L('Kto ma link, ten wejdzie, więc wysyłaj go tylko osobom, które znasz.', 'Anyone with the link can walk in, so only send it to people you know.'))); }); };
-// Messages go through two free public relays at once (MQTT over a web socket), locked with a key made from the room code in the link.
+// Messages go through several free public relays at once (MQTT over a web socket), locked with a key made from the room code in the link.
 // No direct link between players, so it also works on mobile networks, and nobody has to stay in the game to keep the city open.
-NT.B = () => window.NT_TEST || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+NT.B = () => window.NT_TEST || ['wss://mqtt.eclipseprojects.io/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 NT.hash = t => crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
 NT.up = () => !!NT.S?.some(k => k.ok);
 NT.join = async function (room, fresh) {

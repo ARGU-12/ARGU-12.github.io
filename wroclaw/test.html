@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>GTA Wrocław: test połączenia</title><style>body{font:18px/1.5 system-ui,sans-serif;background:#0b2a35;color:#fff;margin:0;padding:28px 20px;max-width:560px}h1{font-size:26px;margin:0 0 6px}p{margin:0 0 14px}li{margin:6px 0}b{color:#ffd45e}a{color:#fff}</style></head><body><h1>Test połączenia</h1><p>Connection check for playing with friends</p><ul id="o"></ul><p id="r">Sprawdzam… / Checking…</p><p><a href="./">GTA Wrocław</a></p><script>
 const NT={P:new Map()},SO={note:t=>{},L:a=>a};NT.bar=()=>{};NT.gone=()=>{};NT.invite=()=>{};NT.check=a=>a;NT.put=()=>{};
-NT.B = () => window.NT_TEST || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+NT.B = () => window.NT_TEST || ['wss://mqtt.eclipseprojects.io/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 NT.hash = t => crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
 NT.up = () => !!NT.S?.some(k => k.ok);
 NT.join = async function (room, fresh) {
@@ -27,7 +27,7 @@ NT.drop = function () { const S = NT.S; NT.S = null; NT.key = null; clearTimeout
 NT.leave = function () { if (NT.room && NT.S) NT.say({ bye: NT.id }); NT.room = null; NT.drop(); for (const id of [...NT.P.keys()]) NT.gone(id, 1); NT.bar(); };
 const o=document.getElementById('o'),r=document.getElementById('r'),T0=performance.now(),got={};
 (async()=>{const room='check'+Math.random().toString(36).slice(2,8);const line=(t)=>{const l=document.createElement('li');l.textContent=t;o.append(l)};
-let ok=0;for(const u of NT.B()){const h=new URL(u).hostname;const old=NT.B;NT.B=()=>[u];const t0=performance.now();await NT.join(room,false);let at=0;const g0=NT.check;let back=0;NT.check=a=>{if(a&&a[0]==='ping')back=performance.now();return null};while(performance.now()-t0<9000&&!NT.up())await new Promise(f=>setTimeout(f,50));const up=NT.up()?performance.now()-t0:0;let t1=performance.now();if(up){await new Promise(f=>setTimeout(f,200));t1=performance.now();NT.say({s:['ping'],n:1});while(performance.now()-t1<5000&&!back)await new Promise(f=>setTimeout(f,20))}
-line(h+': '+(up?back?'OK, '+Math.round(up)+' ms do połączenia, '+Math.round(back-t1)+' ms tam i z powrotem':'połączono, brak odpowiedzi / connected, no answer':'brak połączenia / no connection'));if(up&&back)ok++;NT.leave();NT.check=g0;NT.B=old;}
+let ok=0;const back={};NT.check=a=>null;const g=NT.got;await NT.join(room,false);const S=NT.S,t0=performance.now();const up=new Map();while(performance.now()-t0<9000&&up.size<S.length){for(const k of S)if(k.ok&&!up.has(k))up.set(k,performance.now()-t0);await new Promise(f=>setTimeout(f,30))}
+for(const k of S){const h=new URL(k.u).hostname;if(!k.ok){line(h+': brak połączenia / no connection');continue}let at=0;NT.S=[k];NT.check=a=>{if(a&&a[0]===h)at=performance.now();return null};const t1=performance.now();NT.say({s:[h],n:1});while(performance.now()-t1<4000&&!at)await new Promise(f=>setTimeout(f,10));line(h+': '+(at?'OK, '+Math.round(up.get(k))+' ms do połączenia, '+Math.round(at-t1)+' ms tam i z powrotem':'połączono, brak odpowiedzi / connected, no answer'));if(at)ok++}NT.S=S;NT.leave();
 r.innerHTML=ok?'<b>Działa / It works</b>':'<b>Nie działa na tym internecie / Does not work on this internet</b>';r.id='done';})();
 </script></body></html>
