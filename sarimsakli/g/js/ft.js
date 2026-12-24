@@ -1,0 +1,24 @@
+// Fast travel: tap anywhere on the map and go there; the best known sights as buttons.
+'use strict';
+const FT = { L: [], t: (en, pl, tr) => typeof MVX !== 'undefined' ? MVX.L(en, pl, tr) : en };
+FT.busy = () => G.job || G.combat > 0 || typeof DR !== 'undefined' && DR.R || typeof QS !== 'undefined' && QS.a || typeof SO !== 'undefined' && SO.D;
+FT.go = function (x, z, yaw) {
+  if (FT.busy()) return; let f = $('ftf'); if (!f) { f = el('div'); f.id = 'ftf'; document.body.append(f); } f.className = 'on'; closePanel(); clearWay();
+  setTimeout(() => { travel({ x, z }); if (yaw === undefined) { const n = W.nearRoad(P.x, P.z, 8, 10); yaw = n ? Math.atan2(-(n.e.bx - n.e.ax), -(n.e.bz - n.e.az)) : 0; } P.yaw = G.look.yaw = yaw; G.look.pitch = -.03; G.cut = true; setTimeout(() => f.className = '', 260); }, 180);
+};
+FT.name = (x, z) => { const n = W.nearRoad(x, z, 6, 1); if (n && n.d < 70 && n.e.r.n) return n.e.r.n; let b = null, d = 400; for (const p of G.places) if (p.n) { const e = Math.hypot(p.x - x, p.z - z); if (e < d) { d = e; b = p.n; } } return b || FT.t('This spot', 'To miejsce', 'Bu nokta'); };
+FT.dist = d => d < 1000 ? `${Math.round(d)} m` : `${(d / 1000).toFixed(1)} km`;
+{ const s = document.createElement('style'); s.textContent = `#ftf{position:fixed;inset:0;background:#0c1a20;opacity:0;pointer-events:none;transition:opacity .16s;z-index:40}#ftf.on{opacity:1}
+#mapi .ftg{background:var(--red,#c8402e);color:#fff}#fts{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:9px 14px 0;background:var(--sand);flex:none}#fts::-webkit-scrollbar{display:none}
+#fts button{flex:none;border:0;border-radius:99px;padding:8px 14px;min-height:38px;font:600 15px "Barlow Semi Condensed",Arial,sans-serif;background:#fff;color:#13292f;cursor:pointer}#fts button:focus-visible{outline:3px solid #19a7ad}#fts b{flex:none;align-self:center;font:700 15px "Barlow Semi Condensed",Arial,sans-serif;color:#13292f}#fts[hidden]{display:none}
+@media (max-height:430px){#fts{padding-top:6px}#fts button{min-height:32px;padding:5px 12px;font-size:14px}}`; document.head.append(s); }
+{ const m0 = mapInfo; mapInfo = function () {
+  m0(); const b = $('mapi'); let r = $('fts'); if (!r && FT.L.length) { r = el('div'); r.id = 'fts'; $('mapbar').before(r); } if (typeof SO !== 'undefined' && SO.D) { if (r) r.hidden = true; return; }
+  if (r) { r.hidden = !!FT.busy(); if (r._l !== (LG?.en ? 1 : 0)) { r._l = LG?.en ? 1 : 0; r.replaceChildren(el('b', '', FT.t('Travel to', 'Przenieś do', 'Git'))); for (const q of FT.L) { const k = el('button', '', FT.t(q.en, q.pl, q.en)); k.onclick = () => FT.go(q.x, q.z, q.yaw); r.append(k); } } }
+  const s = MV.sel, w = !s && G.way; if (!s && !w) { if (!FT.busy()) { const q = b.querySelector('span'); if (q) q.textContent = FT.t(touch ? 'Tap anywhere to travel there' : 'Click anywhere to travel there', touch ? 'Dotknij mapy, żeby się tam przenieść' : 'Kliknij mapę, żeby się tam przenieść', touch ? 'Gitmek için haritaya dokun' : 'Gitmek için haritaya tıkla'); } return; }
+  const e = s?.so, t = e ? [e.x, e.z] : s ? s.d ? [s.d[0] + s.d[2] * 2.5, s.d[1] + s.d[3] * 2.5] : [s.x, s.z] : [w.x, w.z], d = Math.hypot(t[0] - P.x, t[1] - P.z); b.replaceChildren(el('b', '', s ? s.n : FT.name(...t)), el('span', '', FT.dist(d)));
+  const g = el('button', 'btn ftg', FT.t('Travel here', 'Przenieś mnie', 'Buraya git')); g.disabled = !!FT.busy(); g.onclick = () => FT.go(t[0], t[1], e?.yaw); b.append(g); if (g.disabled) b.append(el('span', '', FT.t('Finish the current task first', 'Najpierw skończ zadanie', 'Önce görevi bitir')));
+  const k = el('button', 'btn', w ? FT.t('Clear route', 'Usuń trasę', 'Rotayı sil') : FT.t('Guide me', 'Prowadź', 'Yol göster')); k.onclick = () => { if (w) { clearWay(); mapInfo(); drawMap(); } else { setWay(...t); closePanel(); } }; if (!w || !G.job) b.append(k);
+}; }
+if (typeof LM !== 'undefined' && LM.on) { const at = n => { const q = S3.go.find(e => e[0] === n); return [q[2], q[3], q[4], q[5]]; }; FT.L = [['Rynek', 'Rynek', 74, 60, 0, 30], ['Zoo', 'Zoo', ...at('ZOO Wrocław')], ['Centennial Hall', 'Hala Stulecia', ...at('Hala Stulecia')], ['Cathedral Island', 'Ostrów Tumski', 932, -487, 1005, -484], ...['Panorama Racławicka', 'Hydropolis', 'Dworzec Główny', 'Ogród Japoński', 'Most Grunwaldzki', 'Sky Tower', 'Muzeum Narodowe', 'Most Tumski', 'Business Garden'].map(n => [{ 'Dworzec Główny': 'Main station', 'Ogród Japoński': 'Japanese Garden', 'Most Grunwaldzki': 'Grunwald Bridge', 'Muzeum Narodowe': 'National Museum', 'Most Tumski': 'Tumski Bridge' }[n] || n, n, ...at(n)])].map(([en, pl, x, z, a, b]) => ({ en, pl, x, z, yaw: Math.atan2(-(a - x), -(b - z)) })); }
+if (typeof NV !== 'undefined' && NV.vis) $('mapc').addEventListener('pointerup', () => { const A = G.places; if (!A) return; G.places = A.filter(NV.vis); setTimeout(() => { G.places = A; }); }, true); // a tap only picks places that are drawn, otherwise the exact spot
