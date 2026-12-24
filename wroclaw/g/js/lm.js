@@ -5,7 +5,7 @@
 const LM = { on: PO && MAP.id === 'wroclaw', L: [], sp: [], lo: typeof LITE !== 'undefined' && LITE };
 LM.I = { gd: [14332, 14211, 14327, 14329, 14331, 14334, 14336, 14322, 14323, 14324, 14325, 14326, 14330, 14333], ka: [664], fe: [647], re: [13498, 13499, 13500, 13501, 13502, 13503, 13504, 13505], mo: [8917, 8818], op: [13512, 13513, 13514, 13518, 13521, 13510, 13511, 13515, 13516, 13517], nf: [13445, 13447, 13448, 13452], ht: [14213, 14214, 14215, 14216, 14217, 14218, 14220, 14221, 14222, 14223, 14224], un: [10846] };
 if (LM.on) {
-  { const l0 = W.load; W.load = async function (...a) { await l0.apply(this, a); const by = new Map(W.blds.map((b, i) => [i, b])); LM.b = by; const all = []; for (const k in LM.I) for (const i of LM.I[k]) { const b = by.get(i); if (!b) { console.warn('lm', i); continue; } if (k === 'un') b.h = 20; b.s0 = b.s; b.s = 'lm'; b.lm = k; all.push(b); } LM.all = all; }; }
+  { const l0 = W.load; W.load = async function (...a) { await l0.apply(this, a); const by = new Map(W.blds.map((b, i) => [i, b])); LM.b = by; const all = []; for (const k in LM.I) for (const i of LM.I[k]) { const b = by.get(i); if (!b) { console.warn('lm', i); continue; } if (k === 'un') b.h = 20; if (LM.hh?.[i]) b.h = LM.hh[i]; b.s0 = b.s; b.s = 'lm'; b.lm = k; all.push(b); } LM.all = all; }; }
   { const t0 = W.topOf; W.topOf = b => b.s === 'lm' && !b.h ? b.y + ({ ka: 23, fe: 21, mo: b.i === 8818 ? 15.5 : 19.5 }[b.lm] || 18) : t0(b); }
   PL.L.lm = () => { };
   { const e0 = W.emitPL; W.emitPL = function (G, b) { if (b.s === 'lm') return; return e0.call(this, G, b); }; }

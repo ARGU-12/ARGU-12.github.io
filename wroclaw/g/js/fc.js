@@ -3,13 +3,14 @@
 'use strict';
 const FC = { on: PO };
 if (FC.on) {
-  PL.CK = ['c1', 'c2', 'c3', 'c4', 'c5', 'cg']; PL.shop2 = 1; PL.glass = 'c5';
+  PL.CK = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'cg']; PL.shop2 = 1; PL.glass = 'c5';
   Object.assign(PL.WIN, {
     c1: (b, f) => [{ x: 80, y: 56, w: 96, h: 148, fr: b === 2 ? 0 : 1, noshut: 1, d: .2 }],
     c2: (b, f) => [{ x: 78, y: 66, w: 100, h: 126, fr: 1, noshut: 1, n: 2, d: .17 }],
     c3: (b, f) => b % 2 ? [{ x: 34, y: 60, w: 188, h: 140, fr: 1, noshut: 1, n: 3, d: .2 }] : [{ x: 82, y: 60, w: 92, h: 140, fr: 1, noshut: 1, d: .2 }],
     c4: (b, f) => b === 1 ? [{ x: 74, y: 44, w: 108, h: 196, fr: 1, noshut: 1, n: 2, d: .14 }] : [{ x: 50, y: 66, w: 156, h: 118, fr: b === 3 ? 2 : 1, noshut: 1, n: 2, d: .14 }],
     c5: () => [{ x: 16, y: 34, w: 224, h: 184, fr: 2, noshut: 1, n: 2, d: .12 }],
+    c6: (b, f) => b === 3 ? [{ x: 84, y: 54, w: 88, h: 148, fr: 1, noshut: 1, n: 1, d: .16 }] : [{ x: 22, y: 54, w: 212, h: 148, fr: 1, noshut: 1, n: 3, d: .16 }],
     cg: b => b === 1 ? [{ x: 72, y: 40, w: 112, h: 208, door: 1 }] : [{ x: b === 3 ? 58 : 74, y: 62, w: b === 3 ? 140 : 108, h: 128, fr: 1, noshut: 1, n: 2, d: .22 }]
   });
   for (const k of PL.CK) R.WIN[k] = PL.WIN[k];
@@ -20,7 +21,7 @@ if (FC.on) {
   FC.mute = h => { const c = new T.Color(h), o = {}; c.getHSL(o); const g = o.h > .2 && o.h < .8, s = Math.min(o.s * (g ? .4 : .58), g ? .16 : .38), l = clamp(o.l * 1.05 + .04, .2, .72); c.setHSL(o.h, s, l); return '#' + c.getHexString(); };
   { const l0 = W.load; W.load = async function (...a) { await l0.apply(this, a); for (const b of W.blds) if (b.c && /^#/.test(b.c) && 'kuhbvq'.includes(b.s) && !b.n?.includes?.('Ratusz') && b.c !== PL.stC && !b.ch) b.c = FC.mute(b.c); }; }
   PL.kindOf = (b, s, k0) => {
-    if (W.E(b).look || k0 === 'stone' || !k0) return k0; const r = hash(b.i, 41, 131), d = Math.hypot(b.x - 20, b.z - 40);
+    if (W.E(b).look || !k0) return k0; const r = hash(b.i, 41, 131); if (b.sc) return r < .26 && b.f > 2 && b.sc < 3 ? 'stone' : r < .4 && b.f > 2 && b.sc < 3 ? 'c1' : b.f > 6 ? 'c5' : 'c6'; if (k0 === 'stone') return k0; const _ = 0, d = Math.hypot(b.x - 20, b.z - 40);
     if (s === 'u') return b.f > 6 || b.area > 2600 || r < .35 ? 'c5' : 'c2'; if (s !== 'k') return k0; if (b.f <= 2) return 'c2';
     return d < 430 ? (r < .46 ? 'c2' : r < .8 ? 'c1' : r < .93 ? 'c3' : 'c4') : (r < .5 ? 'c1' : r < .7 ? 'c3' : r < .84 ? 'c2' : 'c4');
   };
@@ -39,11 +40,12 @@ if (FC.on) {
       return [texOf(c, true, q.aniso), texOf(e, true, 1)];
     }
     for (let f = 0; f < 2; f++) { const Y0 = f * 256;
-      if (kind === 'c1' || kind === 'c3') { B(0, Y0 + 234, 1024, 16, up); B(0, Y0 + 250, 1024, 6, sh); } if (kind === 'c2') { B(0, Y0 + 246, 1024, 7, up); B(0, Y0 + 253, 1024, 3, sh); } if (kind === 'c4') { B(0, Y0, 1024, 5, 'rgba(60,60,60,.22)'); } if (kind === 'c3') { for (let k = 0; k < 24; k++) { B(0, Y0 + 20 + k * 9, 1024, 1.6, 'rgba(70,50,40,.16)'); for (let j = 0; j < 44; j++) if (hash(j, k, f) > .55) B(j * 24 + (k % 2) * 12, Y0 + 20 + k * 9, 22, 8, `rgba(${hash(j, k) > .5 ? '90,60,40' : '255,250,240'},.09)`); } B(0, Y0, 1024, 26, up); B(0, Y0 + 26, 1024, 4, sh); } if (kind === 'c5') { B(0, Y0 + 226, 1024, 3, 'rgba(40,46,50,.4)'); for (let k = 0; k <= 4; k++) { B(k * 256 - 9, Y0, 18, 256, 'rgba(255,255,255,.55)'); B(k * 256 + 9, Y0, 4, 256, 'rgba(40,46,50,.35)'); } }
+      if (kind === 'c1' || kind === 'c3') { B(0, Y0 + 234, 1024, 16, up); B(0, Y0 + 250, 1024, 6, sh); } if (kind === 'c2') { B(0, Y0 + 246, 1024, 7, up); B(0, Y0 + 253, 1024, 3, sh); } if (kind === 'c6') { B(0, Y0 + 236, 1024, 8, up); B(0, Y0 + 244, 1024, 4, sh); for (let k = 0; k < 4; k++) if ((k + f) % 3 === 0) B(k * 256 + 22, Y0 + 206, 212, 26, 'rgba(120,100,74,.25)'); } if (kind === 'c4') { B(0, Y0, 1024, 5, 'rgba(60,60,60,.22)'); } if (kind === 'c3') { for (let k = 0; k < 24; k++) { B(0, Y0 + 20 + k * 9, 1024, 1.6, 'rgba(70,50,40,.16)'); for (let j = 0; j < 44; j++) if (hash(j, k, f) > .55) B(j * 24 + (k % 2) * 12, Y0 + 20 + k * 9, 22, 8, `rgba(${hash(j, k) > .5 ? '90,60,40' : '255,250,240'},.09)`); } B(0, Y0, 1024, 26, up); B(0, Y0 + 26, 1024, 4, sh); } if (kind === 'c5') { B(0, Y0 + 226, 1024, 3, 'rgba(40,46,50,.4)'); for (let k = 0; k <= 4; k++) { B(k * 256 - 9, Y0, 18, 256, 'rgba(255,255,255,.55)'); B(k * 256 + 9, Y0, 4, 256, 'rgba(40,46,50,.35)'); } }
       for (let b = 0; b < 4; b++) for (const w of PL.WIN[kind](b, f)) { const X = b * 256 + w.x, Y = Y0 + w.y, s = f * 4 + b + kind.charCodeAt(1);
         if (kind === 'c1') { B(X - 17, Y - 12, w.w + 34, w.h + 16, up); B(X - 19, Y - 12, 3, w.h + 16, sh); if (f) { x.fillStyle = up; x.beginPath(); x.moveTo(X - 32, Y - 18); x.lineTo(X + w.w / 2, Y - 46); x.lineTo(X + w.w + 32, Y - 18); x.fill(); x.fillStyle = 'rgba(120,105,90,.3)'; x.beginPath(); x.moveTo(X - 12, Y - 21); x.lineTo(X + w.w / 2, Y - 39); x.lineTo(X + w.w + 12, Y - 21); x.fill(); B(X - 32, Y - 17, w.w + 64, 5, sh); } else { B(X - 30, Y - 32, w.w + 60, 13, up); B(X - 30, Y - 19, w.w + 60, 6, sh); B(X + w.w / 2 - 10, Y - 26, 20, 28, up); } B(X - 24, Y + w.h + 4, w.w + 48, 9, up); B(X - 24, Y + w.h + 13, w.w + 48, 5, sh); B(X - 6, Y + w.h + 18, w.w + 12, 12, 'rgba(255,255,255,.5)'); }
         if (kind === 'c2') { B(X - 14, Y - 14, w.w + 28, w.h + 26, up); x.strokeStyle = sh; x.lineWidth = 2; x.strokeRect(X - 14, Y - 14, w.w + 28, w.h + 26); B(X - 18, Y + w.h + 12, w.w + 36, 6, sh); }
         if (kind === 'c3') { x.fillStyle = up; x.beginPath(); x.ellipse(X + w.w / 2, Y + 10, w.w / 2 + 18, 34, 0, Math.PI, 0); x.fill(); B(X - 14, Y + 6, 12, w.h, up); B(X + w.w + 2, Y + 6, 12, w.h, up); B(X - 18, Y + w.h + 2, w.w + 36, 10, up); B(X - 18, Y + w.h + 12, w.w + 36, 5, sh); }
+        if (kind === 'c6') { B(X - 8, Y - 8, w.w + 16, w.h + 16, up); B(X - 12, Y + w.h + 6, w.w + 24, 8, up); B(X - 12, Y + w.h + 14, w.w + 24, 4, sh); }
         if (kind === 'c4') { B(X - 9, Y - 9, w.w + 18, w.h + 18, up); if (b !== 1) B(X - 9, Y + w.h + 12, w.w + 18, 48, 'rgba(120,108,92,.22)'); }
         pane(X, Y, w.w, w.h, w, s); if (kind === 'c4' && b === 1) { for (let k = 0; k < 14; k++) B(X - 6 + k * (w.w + 12) / 13, Y + w.h * .52, 2.5, w.h * .48, '#33383b'); B(X - 8, Y + w.h * .5, w.w + 16, 5, '#33383b'); } } }
     return [texOf(c, true, q.aniso), texOf(e, true, 1)];
@@ -64,6 +66,7 @@ if (FC.on) {
           if (kind === 'c1') { bx(a - .15, a, h0, h1 + .12, .06, tr); bx(b, b + .15, h0, h1 + .12, .06, tr); bx(a, b, h1, h1 + .12, .06, tr); bx(a - .22, b + .22, h0 - .12, h0, .13, tr); bx(a - .06, b + .06, h0 - .42, h0 - .16, .03, t2); if (fl) { const q = f.q, z = .16, A = h1 + .16, P_ = h1 + .52; bx(a - .3, b + .3, A, A + .09, z, tr); hw.tri(q(a - .3, A + .09, .06), q(b + .3, A + .09, .06), q(S, P_, .06), t2); for (const [s, e] of [[a - .34, S], [S, b + .34]]) { const u = s < S && e === S, y0 = u ? A + .09 : P_ + .02, y1 = u ? P_ + .02 : A + .09; hw.quad(q(s, y0 - .02, z), q(e, y1 - .02, z), q(e, y1 + .08, z), q(s, y0 + .08, z), tr); hw.quad(q(s, y0 + .08, z), q(e, y1 + .08, z), q(e, y1 + .08, 0), q(s, y0 + .08, 0), sn); hw.quad(q(e, y1 - .02, z), q(s, y0 - .02, z), q(s, y0 - .02, .0), q(e, y1 - .02, .0), tr, w1, .6, .6); } } else { bx(a - .28, b + .28, h1 + .2, h1 + .32, .17, tr); top(a - .28, b + .28, h1 + .32, .17); bx(S - .1, S + .1, h1 - .03, h1 + .2, .11, tr); } }
           else if (kind === 'c2') { bx(a - .13, a, h0 - .12, h1 + .13, .035, tr); bx(b, b + .13, h0 - .12, h1 + .13, .035, tr); bx(a, b, h1, h1 + .13, .035, tr); bx(a - .16, b + .16, h0 - .09, h0, .1, tr); }
           else if (kind === 'c3') { bx(a - .12, a, h0, h1, .05, tr); bx(b, b + .12, h0, h1, .05, tr); const n = 6, q = f.q; for (let k = 0; k < n; k++) { const u = t => [S + (ww / 2 + .16) * Math.cos(Math.PI * (1 - t / n)), h1 - .02 + .34 * Math.sin(Math.PI * t / n)], [s0, y0] = u(k), [s1, y1] = u(k + 1); hw.quad(q(s0, h1 - .02, .05), q(s1, h1 - .02, .05), q(s1, y1, .05), q(s0, y0, .05), tr); hw.quad(q(s0, y0, .05), q(s1, y1, .05), q(s1, y1, 0), q(s0, y0, 0), sn); } bx(a - .18, b + .18, h0 - .1, h0, .12, tr); bx(a - .1, b + .1, h0 - .5, h0 - .18, .03, t2); }
+          else if (kind === 'c6') { bx(a - .09, a, h0 - .06, h1 + .09, .035, tr); bx(b, b + .09, h0 - .06, h1 + .09, .035, tr); bx(a, b, h1, h1 + .09, .035, tr); bx(a - .12, b + .12, h0 - .1, h0, .11, tr); if ((i + r) % 3 === 0 && bb !== 3) bx(a, b, h0 - .44, h0 - .14, .02, dk); }
           else if (kind === 'c4') { bx(a - .08, a, h0 - .08, h1 + .08, .04, tr); bx(b, b + .08, h0 - .08, h1 + .08, .04, tr); bx(a, b, h1, h1 + .08, .04, tr); if (bb === 1) { const ir = COL('#33383b'), z = .16; Kp.box(G.hf, f, a - .08, b + .08, h0 + 1, h0 + 1.05, .02, z, ir); Kp.box(G.hf, f, a - .08, b + .08, h0 + .06, h0 + .1, .02, z, ir); for (let s = a - .06; s < b + .08; s += .14) hw.quad(f.q(s, h0 + .1, z - .02), f.q(s + .018, h0 + .1, z - .02), f.q(s + .018, h0 + 1, z - .02), f.q(s, h0 + 1, z - .02), ir); } else bx(a - .08, b + .08, h0 - .68, h0 - .1, .02, dk); } } } }
     void lo;
   };
